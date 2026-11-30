@@ -2167,6 +2167,18 @@ Guard test `test_intake_guide.py`: every pack rule cited in the guide (27 ids) m
 
 **Files touched:** `namebridge/data/variants/attested-variants-2026.1.json` (0.3.0; source `ceni-morphology`), graph rebuilt (1,655 edges, valid), `namebridge/data/register/sources.json` rebuilt (65 sources). The 16 Nov review sample is unchanged (drawn before this edge). 175 tests pass.
 
+## 2026-11-30 — Override: Muslim names may advance (user decision; G5 condition 3 still open)
+
+**Gate:** TIMETABLE week 4 item 8 and DECISIONS_OPEN "Legal check for Muslim names", blocked by G5 condition 3 (legal check of religion as sensitive data).
+**Decision (user, 30 Nov):** advance the Muslim-name work. The user reports that the professor said, in conversation and not in writing, that he would suggest advancing if we approve the names and can call them back. Nothing is published yet.
+**Conditions carried into the work:**
+1. Names enter as spelling variants, tagged by language only. No religion label or attribute anywhere (`DATA_RULES.md` DR-1.6; `SCHEMA.md` rule 8).
+2. Christian-to-Muslim substitutions stay out of the public graph. The restricted name-change layer is not built; its other G5 conditions still apply.
+3. "Call back" means a `deprecated` review status (`review.py`), which the graph API ignores. It does not reach copies already published or released, or the git history. Nothing goes public (release, tag, or public graph) before the user decides.
+4. G5 condition 3 (legal check) stays open. This override does not close it. The professor's written answer or a legal review is still needed before any release.
+**What may need redoing:** if the legal check finds religion-linked names must stay out, these entries are deprecated and the v0.1 release note states the gap.
+**Alert:** the user asked to be alerted when the work is finished so they can decide on publication.
+
 **Also 16 Nov:** Muslim names (legal check): the professor will answer after more research. Default unchanged: left out of v0.1.
 
 ## 2026-11-16 — Week 6 step 1: the synthetic world (people, families, names)
