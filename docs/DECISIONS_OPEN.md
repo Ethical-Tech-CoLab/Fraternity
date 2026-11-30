@@ -101,6 +101,8 @@ The Dzaleka-era inter-agency SOP (CPSS, 2019) says: "IF IN DOUBT STOP!! AND CONF
 
 *16 Nov 2026: the professor will answer later, after researching it further.*
 
+*30 Nov 2026: the user has advanced this work (`RESEARCH_LOG.md`, 30 Nov override), based on the professor's conditional remark, relayed and not in writing: he would suggest advancing if the names are approved and can be called back. The legal check is still open, and nothing is published until the user decides.*
+
 Many people in the corridor carry Muslim names (Hassan / Hasani, Fatuma / Fatima, Juma). A list of such names can reveal religion, which is sensitive data under Malawi's Data Protection Act. When the professor allowed the restricted name-change layer (G5), one condition was a legal check before religion-linked names are used.
 
 *Proposed deadline: a decision by 7 Dec lets the check finish before the v0.1 release (14–18 Dec). Otherwise the names stay out, and the release note says so.*
