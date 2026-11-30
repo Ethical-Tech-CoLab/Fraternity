@@ -2207,6 +2207,15 @@ Guard test `test_intake_guide.py`: every pack rule cited in the guide (27 ids) m
 **Not accessed:** the Hasani/Hassan pair has no primary source found. Kiswahili name dictionaries and civil name lists exist in principle, but none was found in open form via Tavily.
 **Conclusion:** no source found so far attests the variant relation Fatima↔Fatuma or Hasan↔Hasani. The gate for item 8 stays as it was. Possible next: ask the user for library access to a Swahili personal-name dictionary, or for a linguist to check the two pairs.
 
+## 2026-11-30 — Muslim names: open-access dictionary check (no data added)
+
+**Checked in full text:**
+- Madan (1903), *Swahili-English Dictionary*, Oxford Clarendon Press (archive.org, public domain). *Juma* only (the day name, "Friday"). No *Fatuma*, *Fatima*, *Hasani* or *Hassan*.
+- Rechenbach (1967), already logged: no entries.
+**Found, not accessible:**
+- Zawawi, Sharifa (1993), *What's in a name? = Unaitwaje? : a Swahili book of names* (archive.org). This is the right kind of source: a Swahili names book. The full text is borrow-only (HTTP 401 on the open text), so it could not be read here.
+**Next:** the user can borrow the Zawawi book from a library, or send a scan or excerpt they have legal access to. Then the same check applies: attested relation, not a religion label, DR-1 for any aggregate counts.
+
 **Also 16 Nov:** Muslim names (legal check): the professor will answer after more research. Default unchanged: left out of v0.1.
 
 ## 2026-11-16 — Week 6 step 1: the synthetic world (people, families, names)
