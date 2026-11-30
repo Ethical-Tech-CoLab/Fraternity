@@ -2179,6 +2179,18 @@ Guard test `test_intake_guide.py`: every pack rule cited in the guide (27 ids) m
 **What may need redoing:** if the legal check finds religion-linked names must stay out, these entries are deprecated and the v0.1 release note states the gap.
 **Alert:** the user asked to be alerted when the work is finished so they can decide on publication.
 
+## 2026-11-30 — Muslim names: primary-source check (option 3 chosen by user; no data added)
+
+**Scope:** the three pairs in TIMETABLE item 8 (Hassan/Hasani, Fatima/Fatuma) and Juma. Option 3 chosen: no data change until a primary Swahili source supports the relation.
+**Primary source checked:** Rechenbach et al. (1967), *Swahili-English Dictionary*, Catholic University of America Press (full text, local copy, 29,552 lines). Result:
+- *Juma* appears as "jumaa, ijumaa: Friday" with "pr. n. masc." (a personal name). It is a day-of-birth name, not a variant of another name in the list: **dropped** from this change.
+- *Fatuma* and *Fatima*: no headword. No entry links them.
+- *Hasani* and *Hassan*: no headword. *hasanati* is cross-referenced to *hisani* ("kindness"), which is a different word.
+**Secondary and weak sources, not sufficient:** Behind the Name (Fatuma "form of Fatima used East Africa", citing Ahmed 1999); Wiktionary (a wiki, pointer only); a children's-books site (Hasani as the Swahili form of Hassan; commercial); Hinnebusch & Mirza, *Swahili: A Foundation for Speaking, Reading, and Writing* (Fatuma and Hasani used as Swahili names in exercises, read via search snippet only, not the full text).
+**Conclusion:** the 1967 dictionary does not attest the variant relations. No edge added. The pairs stay in TIMETABLE item 8 as open.
+**Next primary sources to try:** a Swahili personal-name dictionary or a civil or electoral name list (aggregate only, DR-1), or a Swahili translation of a neutral text with the names as given names.
+**Still open:** G5 condition 3 (legal check), and no publication before the user decides.
+
 **Also 16 Nov:** Muslim names (legal check): the professor will answer after more research. Default unchanged: left out of v0.1.
 
 ## 2026-11-16 — Week 6 step 1: the synthetic world (people, families, names)
