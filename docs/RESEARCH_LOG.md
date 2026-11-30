@@ -2191,6 +2191,22 @@ Guard test `test_intake_guide.py`: every pack rule cited in the guide (27 ids) m
 **Next primary sources to try:** a Swahili personal-name dictionary or a civil or electoral name list (aggregate only, DR-1), or a Swahili translation of a neutral text with the names as given names.
 **Still open:** G5 condition 3 (legal check), and no publication before the user decides.
 
+## 2026-11-30 — Muslim names: source inventory via Tavily (no data added)
+
+**Request:** user asked for available sources (option 3). Searches run Nov 30; full texts read where the PDF could be downloaded.
+**Read in full, not sufficient for the three pairs:**
+- Lusekelo & Mtenga (2020), "Historicity of personal names in Tanzania: the case of the names in the Rombo-Chagga community", *Int. J. Modern Anthropology* 2(13): 100–121, open access (ata.org.tn). No Fatuma, Hasani or Hassan. Its names are grouped by religion ("Islamic name", "Christian name"); the groupings are not used in NameBridge (`DATA_RULES.md` DR-1.6).
+- Buberwa, "Kiswahili Personal Names Selection in Tanzania: A Sociolinguistic Analysis", *Kiswahili* (Institute of Kiswahili Research, UDSM); full text downloaded (ajol 165997). No Fatuma, Hasani or Hassan. It discusses name selection, not variant relations.
+**Read in full, useful for usage only:**
+- Hamad (2015), "Gender construction and stereotyping in Zanzibar Kiswahili naming system", MA dissertation, University of Dodoma (repository.udom.ac.tz). It attests *Fatuma* as a Swahili female name and *Juma* as a male name. It also records that *Juma* takes the prefixes Bi-, Mwana- and Mwa- to form female names (*Bijuma*, *Mwanajuma*, *Mwajuma*). That is a Swahili derivation, not a link to Fatima or Hassan. It contains a family example with real names: not recorded here (DR-1.4).
+**Found, not usable:**
+- Rechenbach (1967) dictionary (already checked, no entries for the pairs).
+- Textbook Hinnebusch & Mirza (1979/1998): attests Fatuma and Hasani as names in exercises. Only an unofficial PDF copy was found.
+- IEBC Kenya voter register (2017), a public PDF with names of individual voters and an ethnicity column. Not used: it is personal data about named individuals and the rules forbid keeping it (DR-1; ethnicity banned).
+- Behind the Name, Wiktionary, Namepedia, babynamespedia, and children's-name sites: commercial or wiki sources, pointers only.
+**Not accessed:** the Hasani/Hassan pair has no primary source found. Kiswahili name dictionaries and civil name lists exist in principle, but none was found in open form via Tavily.
+**Conclusion:** no source found so far attests the variant relation Fatima↔Fatuma or Hasan↔Hasani. The gate for item 8 stays as it was. Possible next: ask the user for library access to a Swahili personal-name dictionary, or for a linguist to check the two pairs.
+
 **Also 16 Nov:** Muslim names (legal check): the professor will answer after more research. Default unchanged: left out of v0.1.
 
 ## 2026-11-16 — Week 6 step 1: the synthetic world (people, families, names)
