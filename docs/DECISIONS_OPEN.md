@@ -2,7 +2,7 @@
 
 *NameBridge · NYU independent study · meeting brief. Prepared 9 Nov 2026, updated 16 Nov, 23 Nov and 3 Dec 2026 (status of G4, deadlines, "when in doubt, stop"), from the gates table in `TIMETABLE.md` and `GATE_EXAMPLES.md`.*
 
-Six questions only the professor can settle (the summary for the meeting is `docs/BRIEF_PROFESSOR_2026-12-03.md`). Everything already decided has been left out. Each item says what is being decided, why it matters, the options, and what we do if nothing changes. **All people in the examples are invented.** When a decision is made, it is recorded in `TIMETABLE.md` and removed from this page.
+Questions only the professor can settle (five still open; G4 and "when in doubt, stop" are decided by the user) (the summary for the meeting is `docs/BRIEF_PROFESSOR_2026-12-03.md`). Everything already decided has been left out. Each item says what is being decided, why it matters, the options, and what we do if nothing changes. **All people in the examples are invented.** When a decision is made, it is recorded in `TIMETABLE.md` and removed from this page.
 
 | Decision | What it changes | Needed by | Default if undecided |
 | --- | --- | --- | --- |
@@ -137,8 +137,3 @@ So far NameBridge uses only the Python standard library. Two pieces of the plan 
 **Options:** (a) standard library only: we write what we need, slower, fewer risks of a changing dependency; (b) an existing open-source library, pinned to a version, recorded in the licence register; (c) both: the standard library for the core, a library only for the comparison baseline.
 
 > **For the professor:** may we use an external open-source library for the research version, and if so, which ones? Our recommendation is (c).
-
-## Frozen seed — for information (3 Dec 2026)
-
-The first seed (20261123) failed one realism check (the chance band for a DRC male-name pool, 0.0324 against 0.0316). Under a rule we wrote down before running any new seed, the next seed (20261124) was used, and it passed all checks. Both runs are logged in `RESEARCH_LOG.md`. The seed rule is in the same log. No decision is needed unless you object to the rule.
-

@@ -23,7 +23,7 @@
 - **Options:** (a) report look-alikes as a separate stratum, not counted as right or wrong, and do not use the new check; (b) answer the new check after item 1 is decided.
 - **We need:** the reporting rule for the v0.1 report, and your view on whether to use the redo.
 
-## 3. Error costs (G4): how bad is each kind of mistake?
+## 3. Error costs (G4): how bad is each kind of mistake? (decided by you, 23 Nov)
 - **What it is:** the system can make two kinds of mistake: missing a real relative, or wrongly linking two people. We need a ratio between them and a minimum accuracy.
 - **What we use now:** the ratios we chose on 26 Oct, until you answer. A change means regenerating the benchmark.
 - **Status:** decided by you on 23 Nov 2026 (the 26 Oct ratios are kept, `RESEARCH_LOG.md`). Not yet approved by the professor. No change is requested here; the professor's approval is pending.
@@ -36,15 +36,8 @@
 - **What it is:** whether these names may enter the database at all (religion is sensitive data).
 - **What we need:** an answer by 7 Dec. If there is no answer by 14–18 Dec, they stay out of v0.1.
 
-## 6. Frozen seed (for information)
-- The benchmark uses a fixed random seed. The first seed failed one check, so we used the next one, under a rule we wrote before running it. Nothing else to decide.
-
-## 7. Dependencies for the baseline
+## 6. Dependencies for the baseline
 - **What it is:** the project uses only Python's built-in tools. Two planned pieces may need an outside library: Double Metaphone (a phonetic matching method) and Splink (probabilistic linkage).
 - **What we need:** yes or no to outside libraries for the research version. Our suggestion: built-in tools for the core, an outside library only for the comparison baseline.
-
-## For information: how access works (built 3 Dec)
-- Reviewers see a minimum view of each case. Sensitive fields open one at a time, for a caseworker, with a written reason, and every opening is logged. `read` returns only the minimum view.
-- **We need:** nothing, unless you want a different rule.
 
 A timeline of everything done so far is in `docs/TIMELINE_SO_FAR.md`.
