@@ -1,6 +1,14 @@
 # NameBridge — decisions needed from the professor (brief, 3 Dec 2026)
 
-One page. Each item says what changed, what we did in the meantime, and what we need. Full detail: `DECISIONS_OPEN.md`, `TIMETABLE.md` (gates), `RESEARCH_LOG.md`.
+## Background (for a quick reminder)
+
+- **What NameBridge is:** a research prototype for finding relatives across borders in the Great Lakes refugee corridor (Burundi, Rwanda, DR Congo, with the Dzaleka camp in Malawi as the focus). A caseworker records a name as it was written or heard; the system proposes possible matches with the evidence for each, and a person decides. It never confirms a match on a name alone.
+- **Where it comes from:** the NYU independent study with Prof. Yorke Rhodes. The earlier situation research on refugee camps is in `CONCEPT.md` and `docs/DZALEKA_SITUATION_RESEARCH.md`. The work this semester is the NameBridge concept (`docs/CONCEPT-IDEA.md`) and its timetable (`docs/TIMETABLE.md`).
+- **Data this semester:** synthetic only. People, families and records are invented by a generator, using naming patterns from public sources. No real person's record is used (`docs/SCOPE.md` §4).
+- **The benchmark:** a synthetic world of about 31,000 invented people and 88,000 records, with 18,000 search queries, used to measure the system. It is frozen (seed 20261124), and it passed its realism checks.
+- **Look-alike pairs:** two different invented people who share a name or sound alike. They are the hardest case, because a name alone cannot separate them.
+- **Gates (G1–G10):** decisions that only the professor can make, which block some work until he answers. The full table is in `TIMETABLE.md`.
+- **Where we are (week 7 of 9):** the access controls, the audit log, the name-only baseline, the sound comparison, the IPA check, the decision corrections and the pair view are built and tested on synthetic data (276 tests pass). The sound comparison did not beat spelling on the benchmark. The 300-pair human check was done once (23 Nov) and redone on a new set (3 Dec), which is still waiting for an answer.
 
 ## 1. Age and birth year (G10, new, 3 Dec)
 - **Problem:** many adults do not know their exact birth year. Our benchmark and review page treat it as exact. A rule in the look-alike design depended on it.
