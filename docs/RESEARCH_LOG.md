@@ -2423,3 +2423,7 @@ Researched with Tavily (web sources, not official texts read in full). Summary a
 **Done:** (1) the field-name guard refuses religion stems (`faith`, `muslim`, `musulman`, `islam`, besides the existing `religio`); (2) one value in `data/profiles/bi-ceni-2026.1.json` containing a religion label was replaced by `[ocultado]` (count only recorded here; the value is not written in this log); (3) `tests/test_no_religion.py` fails if any religion label or field returns to `data/`. Counts only are reported by the test. Suite: 282 pass.
 
 **Consequence:** the legal check (G5 condition 3) is not pursued, because religion data is not processed. Variant spellings of names (e.g. Hassan / Hasani) stay in the graph without any religion label. The publication decision stays with the user (`DECISIONS_OPEN.md`).
+
+## 2026-12-03 — Sound comparison with a set of readings: result
+
+Set of readings (up to 6 per name, fewest confusion alternatives first), 944 dev queries with the answer in the pool, `build/sound_eval_set_1000.json`. recall@20: spelling 0.789, sound alone 0.764, average 0.782; recall@1: 0.623 / 0.614 / 0.626. The set of readings does not change the single-reading result (0.764). Limits as before: the benchmark's by-ear errors use the same rules, so the test is partly circular. Next step would need real ear-written names, which we do not have this semester.
