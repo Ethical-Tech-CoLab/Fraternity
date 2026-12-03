@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Generator parameters for the synthetic benchmark (BENCHMARK_PROTOCOL.md §2). Every parameter has a value, a source and a confidence level (§2.4). 'varied' parameters are swept in the sensitivity runs over 'range'; 'value' is the default run. Parameters without a source are marked confidence 'none' and are always varied.",
   "reference_year": 2026,
-  "seed": 20261123,
+  "seed": 20261124,
   "params": {
     "people": {
       "value": 31200,
@@ -632,7 +632,9 @@
       "F6_listed_element_frequencies": {
         "limit": 0.02,
         "kind": "by_construction",
-        "compare": "for each slot, frequencies of profile-drawn elements vs the profile counts (restricted to listed elements)"
+        "compare": "for each slot, frequencies of profile-drawn elements vs the profile counts (restricted to listed elements)",
+        "band_quantile": 0.995,
+        "band_draws": 2000
       },
       "F7_provinces": {
         "limit": 0.02,
@@ -661,6 +663,13 @@
         "date": "2026-11-16",
         "by": "user decision",
         "change": "F6 (a by-construction check) passes when its value is within the 95% range a perfect sampler shows at the same sample size (200 simulated draws per pool), or under the fixed limit. Reason: the 0.02 limit was below the noise floor for 50-name pools with about 430 draws (DRC male noms: 0.0219 observed, chance median 0.0198). Both verdicts are reported (pass_fixed_limit, pass_within_chance)",
+        "limits_changed": false
+      },
+      {
+        "date": "2026-11-23",
+        "by": "Claude (proposed), user approved on 23 Nov 2026",
+        "change": "F6 band widened from the per-pool 95th percentile of 200 simulated draws to the per-pool 99.5th percentile of 2,000 draws (family-wise band over 10 pools, Bonferroni 0.05/10). The limit 0.02 is unchanged.",
+        "reason": "F6 takes the worst of 10 pools, each against a 95% band, so it fails by design more often than 5%. Diagnostic on 13 generator seeds (seed fixed before the diagnostic, not chosen for a result): F6 outside the band in 2 of 13 (values 0.0324 and 0.0350); the other 11 passed. The values sit around chance, which points to test noise, not a generator bias.",
         "limits_changed": false
       }
     ]
