@@ -30,7 +30,7 @@
 
 ## 4. "When in doubt, stop" (23 Nov)
 - **What it is:** a rule in the code: if the evidence is not strong, the system stops and a person decides. A child is never confirmed on names alone.
-- **What we need:** confirm that this rule applies to every match decision, before the week 8 evaluation (7–11 Dec).
+- **Status:** requested by you on 23 Nov 2026 and implemented in `decision.py`, with tests. Thresholds are set by the caller, not in the code. No change is requested here.
 
 ## 5. Legal check for Muslim names
 - **What it is:** whether these names may enter the database at all (religion is sensitive data).
