@@ -2411,3 +2411,7 @@ Look-alike pairs are reported as a separate stratum marked "not verifiable from 
 **Proposal from the user (3 Dec 2026), to take to the professor:** (1) exact age or date of birth if known; (2) a document as an optional complement; (3) if not known, an approximate age or a range the person accepts, or the intake worker's estimate with its range; (4) matching compares ranges. Recorded as gate G10 (`TIMETABLE.md`) and as an open question (`DECISIONS_OPEN.md`). No code or data changed yet.
 
 **Status of the 300-pair check:** paused, pending the professor's answer on G10 (the user chose to ask him first).
+
+## 2026-12-03 — Legal check (G5 condition 3): religion as sensitive data in the four countries
+
+Researched with Tavily (web sources, not official texts read in full). Summary and open questions: `docs/LEGAL_CHECK_MUSLIM_NAMES.md`. Religion is sensitive in Malawi (DPA 2024 s. 2, s. 16: research and archiving exceptions), Rwanda (Law 058/2021 art. 3(2), art. 10: research exceptions), DR Congo (Digital Code: prohibited in principle; consent or prosecutor only) and Burundi (Loi 1/03 of 2026: banned in principle with exceptions; the law is new and its text was not read). The user decided on 3 Dec 2026 to include Muslim names for now; the publication decision stays with the user. Lawyer review still needed before publication.
