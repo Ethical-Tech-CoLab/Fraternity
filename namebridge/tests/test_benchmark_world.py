@@ -106,9 +106,13 @@ def test_lookalikes_are_different_people_that_look_alike(world):
     for p in looks:
         src = by_id[p["lookalike_of"]]
         assert p["family"] != src["family"] and p["origin"] == src["origin"]
-        assert abs(p["birth_year"] - src["birth_year"]) <= 2
         diff = [(a["text"], b["text"]) for a, b in zip(p["name"], src["name"]) if a["text"] != b["text"]]
         assert len(diff) <= 1  # the same name, or one attested step away
+        # Visible difference (§2.3): a changed name or sex, or a birth year 3+ apart for homonyms
+        fam_src = next(f for f in world.families if f["id"] == src["family"])
+        fam = next(f for f in world.families if f["id"] == p["family"])
+        assert fam["province_of_origin"] != fam_src["province_of_origin"] or diff or p["sex"] != src["sex"] \
+            or abs(p["birth_year"] - src["birth_year"]) >= 3
 
 
 def test_same_seed_same_world_across_processes():

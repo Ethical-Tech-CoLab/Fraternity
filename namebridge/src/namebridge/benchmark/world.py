@@ -287,21 +287,37 @@ class World:
         Nishimwe, Jean / Jeanne...). A sex-marked swap flips the mirror's sex to match."""
         src = self.rng.choice([f for f in self.families if not f.get("lookalike_of")])
         members = [self.by_id[m] for m in src["members"]]
+        # A caseworker must be able to see a difference (§2.3): the mirror family lives in another
+        # province of the same origin, when the origin has one.
+        others = sorted(p for p in self.provinces[src["origin"]] if p != src["province_of_origin"])
+        province = self.rng.choice(others) if others else src["province_of_origin"]
         fam = {"id": f"{self.prefix}f{len(self.families) + 1:05d}", "origin": src["origin"],
-               "province_of_origin": src["province_of_origin"], "members": [], "lookalike_of": src["id"],
+               "province_of_origin": province, "members": [], "lookalike_of": src["id"],
                "mother": None, "father": None, "older_household": src.get("older_household", False)}
         self.families.append(fam)
         for m in members:
             sex, name = m["sex"], [dict(e) for e in m["name"]]
+            changed = False
             if self.rng.random() < self.p["lookalike_near_share"]["value"]:
                 for i, e in enumerate(name):
                     swap = self.lookalike_swaps.get(e["text"])
-                    if swap:
-                        name[i] = dict(e, text=swap[0], basis="lookalike")
-                        if swap[1]:
-                            sex = swap[1]
-                        break
-            year = min(self.year, m["birth_year"] + self.rng.randint(-2, 2))
+                    if not swap:
+                        continue
+                    trial = [dict(x) for x in name]
+                    trial[i] = dict(e, text=swap[0], basis="lookalike")
+                    new_sex = swap[1] or sex
+                    if not _sex_consistent(m["origin"], trial, new_sex):
+                        continue  # a sex flip must not contradict another sex-marked name part
+                    name, changed = trial, True
+                    sex = new_sex
+                    break
+            if changed or sex != m["sex"]:
+                year = min(self.year, m["birth_year"] + self.rng.randint(-2, 2))
+            else:
+                # Same name and sex (a homonym): the birth years must differ by 3 or more, so the
+                # pair differs on something a caseworker can see.
+                gap = self.rng.choice([-4, -3, 3, 4])
+                year = m["birth_year"] + gap if m["birth_year"] + gap <= self.year else m["birth_year"] - abs(gap)
             pid = f"{self.prefix}p{len(self.people) + 1:06d}"
             person = {"id": pid, "family": fam["id"], "origin": m["origin"], "sex": sex, "birth_year": year,
                       "role": m["role"], "minor": self.year - year < 18, "name": name, "lookalike_of": m["id"]}
@@ -371,6 +387,13 @@ class World:
             "size_check": self.size_check(),
             "element_basis_share": {f"{o}/{s}/{b}": round(c / slots[o, s], 3) for (o, s, b), c in sorted(basis.items())},
         }
+
+
+def _sex_consistent(origin, name, sex):
+    """Rwandan three-part names carry a sex-marked middle name (marie/jeanne for F, jean for M)."""
+    if origin == "RW" and len(name) == 3:
+        return name[1]["text"] in ({"marie", "jeanne"} if sex == "F" else {"jean"})
+    return True
 
 
 def _lookalike_swaps():

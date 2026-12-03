@@ -46,14 +46,14 @@ def _restrict(counts, keys):
     return {k: counts.get(k, 0) for k in keys}
 
 
-def noise_range(ref, n, draws=200, seed=7):
-    """95th percentile of the divergence a perfect sampler shows with n draws from `ref`."""
+def noise_range(ref, n, draws=200, seed=7, quantile=0.95):
+    """Quantile (default 95th) of the divergence a perfect sampler shows with n draws from `ref`."""
     if n == 0:
         return 0.0
     rng = random.Random(seed)
     keys, weights = list(ref), list(ref.values())
     sims = sorted(jsd(Counter(rng.choices(keys, weights, k=n)), ref) for _ in range(draws))
-    return sims[int(0.95 * draws) - 1]
+    return sims[int(quantile * draws) - 1]
 
 
 def extra_evidence(world):
@@ -114,8 +114,10 @@ def fidelity(world, limits):
         for e, w in pool.items:  # the newborn lists repeat names (two years; INEZA twice in 2024): sum them
             ref[e] += w
         value = jsd(_restrict(drawn, ref), ref)
-        null95 = noise_range(ref, sum(drawn.values()))
-        details[f"{origin}/{slot}/{sex}"] = {"value": round(value, 4), "chance_95": round(null95, 4),
+        f6 = limits["F6_listed_element_frequencies"]
+        null95 = noise_range(ref, sum(drawn.values()), draws=f6.get("band_draws", 200),
+                             quantile=f6.get("band_quantile", 0.95))
+        details[f"{origin}/{slot}/{sex}"] = {"value": round(value, 4), "chance_band": round(null95, 4),
                                              "n": sum(drawn.values())}
         worst = max(worst, value)
         within_chance = within_chance and value <= max(null95, limits["F6_listed_element_frequencies"]["limit"])
