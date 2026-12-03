@@ -16,6 +16,9 @@ CONFUSED_COST = 0.3
 
 def _spelling_table(pack, writer_language=None):
     table = {}
+    if writer_language and not any(c.get("writer_language") == writer_language
+                                   for c in pack.get("spelling_conventions", [])):
+        writer_language = None  # no convention for this writer's language: use all of them
     for conv in pack.get("spelling_conventions", []):
         if writer_language and conv.get("writer_language") != writer_language:
             continue
