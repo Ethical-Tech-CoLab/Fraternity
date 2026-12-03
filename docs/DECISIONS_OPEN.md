@@ -24,6 +24,15 @@ We tried a fix that would make look-alikes differ on a visible field. It changes
 
 ---
 
+**Finding (3 Dec 2026), on the new 300-pair set (`build/benchmark/human_check_current`, key and pairs):** the 60 look-alike pairs were checked field by field:
+- the **province of origin is different in 59 of 60**, so most pairs can be told apart by province alone;
+- the **name is the same in only 13**; the others have similar but not identical names;
+- the **sex is the same in 52**;
+- **no pair differs only by birth year**. So the birth-year question (G10) does not drive this set.
+
+**Why this matters:** a reviewer who sees a different province will probably mark the pair "different" without checking the names. High agreement would then show that the cue is easy, not that the system tells real look-alikes apart. The result we need is agreement on the **13 pairs with the same name**, which are the hard cases.
+
+**What the professor decides:** (a) whether a different province counts as a visible difference for these pairs; (b) how to report the redo: a separate stratum, with the same-name pairs reported on their own.
 
 ## Age and birth year — how do we record and compare it? (new, 3 Dec 2026, from the user)
 
