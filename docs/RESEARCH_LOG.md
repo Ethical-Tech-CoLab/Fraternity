@@ -2415,3 +2415,11 @@ Look-alike pairs are reported as a separate stratum marked "not verifiable from 
 ## 2026-12-03 — Legal check (G5 condition 3): religion as sensitive data in the four countries
 
 Researched with Tavily (web sources, not official texts read in full). Summary and open questions: `docs/LEGAL_CHECK_MUSLIM_NAMES.md`. Religion is sensitive in Malawi (DPA 2024 s. 2, s. 16: research and archiving exceptions), Rwanda (Law 058/2021 art. 3(2), art. 10: research exceptions), DR Congo (Digital Code: prohibited in principle; consent or prosecutor only) and Burundi (Loi 1/03 of 2026: banned in principle with exceptions; the law is new and its text was not read). The user decided on 3 Dec 2026 to include Muslim names for now; the publication decision stays with the user. Lawyer review still needed before publication.
+
+## 2026-12-03 — Decision (user): no religion data is captured or shown
+
+**Decision (user, 3 Dec 2026):** there is no legal advice for this project, so the project does not capture religion data and does not show it in the model. If religion data appears in a source, it is hidden: not shown, not even to the team.
+
+**Done:** (1) the field-name guard refuses religion stems (`faith`, `muslim`, `musulman`, `islam`, besides the existing `religio`); (2) one value in `data/profiles/bi-ceni-2026.1.json` containing a religion label was replaced by `[ocultado]` (count only recorded here; the value is not written in this log); (3) `tests/test_no_religion.py` fails if any religion label or field returns to `data/`. Counts only are reported by the test. Suite: 282 pass.
+
+**Consequence:** the legal check (G5 condition 3) is not pursued, because religion data is not processed. Variant spellings of names (e.g. Hassan / Hasani) stay in the graph without any religion label. The publication decision stays with the user (`DECISIONS_OPEN.md`).
