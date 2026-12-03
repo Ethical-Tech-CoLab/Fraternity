@@ -165,7 +165,8 @@ class CaseStore:
         return sorted(hits)
 
     def read(self, actor, case_id, purpose):
-        """Read one case. Logs the attempt whatever the outcome."""
+        """Read one case at the minimum level (the same view as view_minimum). Sensitive fields are
+        never returned here. Logs the attempt whatever the outcome."""
         case = self.cases.get(case_id)
         if case is None:
             self._log(actor, "read", case_id, purpose, "refused", "no such case")
@@ -182,7 +183,7 @@ class CaseStore:
             self._log(actor, "read", case_id, purpose, "refused", "retention period ended")
             raise AccessDenied("this case has passed its retention date")
         self._log(actor, "read", case_id, purpose, "allowed", "protected route" if protected else "ordinary route")
-        return case
+        return _minimum(case)  # progressive disclosure (§8 control 8): sensitive fields only via open_sensitive
 
     def delete(self, actor, case_id, reason):
         """Delete one case (caseworker only). The log keeps the id and the reason, never the content."""
