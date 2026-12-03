@@ -2387,3 +2387,10 @@ Look-alike pairs are reported as a separate stratum marked "not verifiable from 
 
 **What may need redoing:** the benchmark (records, queries, gold labels, manifest, FREEZE.json) is regenerated for the chosen seed. The 300-pair human check is drawn from the new dev split, so any earlier answers do not apply. The professor should be told that the frozen seed changed and why.
 **Gate status:** G4 remains a soft gate (default ratios in use, not yet approved by the professor), as before.
+
+## 2026-12-03 — Freeze on seed 20261124; new 300-pair check page
+
+**Seeds run under the rule above:** 20261123 (frozen seed, failed F6 on CD/nom/M: 0.0324 against a 0.0316 band), then **20261124 (passed all nine checks on the first run)**. Frozen on 20261124. Seeds after it were not tried.
+**Code:** commit b9a6e82 (look-alike redesign with visible difference, the F6 band amendment of 23 Nov, the seed change). Tests: 222 pass. Rebuild from the same commit gives identical hashes for all 15 frozen files (`data/benchmark/FREEZE.json`, rewritten; the previous freeze of 23 Nov, seed 20261123, is in git history).
+**Human check:** a new 300-pair dev-split sample (same seed rule as before, seed 20261117 for the sampler) is on a private page https://claude.ai/artifact/Pc1vSb23Nb9G3ACpf4eyWs (db: answers, owner-only write; empty at publish). The old page (HjJQGLYxYtNcxdeu5VYgCv) and its 23 Nov answers are kept as `build/benchmark/human_check_2026-11-23-old` (git-ignored); the old key was overwritten, so the 23 Nov comparison (`comparison.json`) stays valid as a record but can no longer be re-run on a new key.
+**What may need redoing:** the professor has not yet seen the frozen seed change; G4 is still a soft gate (default ratios in use). The look-alike reporting question (DECISIONS_OPEN, due 7–11 Dec) now applies to the redesigned look-alikes.
