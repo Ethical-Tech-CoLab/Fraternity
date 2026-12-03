@@ -16,12 +16,11 @@
 - **What we did:** nothing changed in code or data. The 300-pair check is paused.
 - **We need:** accept or change the rule. If accepted, the benchmark is regenerated, re-frozen and re-checked by a human.
 
-## 2. Look-alike pairs (DECISIONS_OPEN, due 7–11 Dec)
-- Human check of the first set: 12.5% agreement on the look-alike pairs, because the "different" label depends on hidden IDs.
-- **Redo, already built:** the look-alike pairs now differ on something a caseworker can see (another province, a changed name or sex, or birth years 3+ apart for homonyms). A new 300-pair check on this set is ready and unanswered: https://claude.ai/artifact/Pc1vSb23Nb9G3ACpf4eyWs (commit `1ff726c`; frozen seed 20261124).
-- **Caveat:** the "birth years 3+ apart" rule depends on exact birth years, which is item 1 (G10). So the redo should wait for item 1, or the page should be answered with that limit in mind.
-- **Options:** (a) report look-alikes as a separate stratum, not counted as right or wrong, and do not use the new check; (b) answer the new check after item 1 is decided.
-- **We need:** the reporting rule for the v0.1 report, and your view on whether to use the redo.
+## 2. Look-alike pairs (due 7–11 Dec)
+- **What it is:** pairs of two different people who look alike in the records. They are the hard case, because a name alone cannot separate them.
+- **What we found on the new 300-pair set:** most look-alike pairs differ by **province** (59 of 60), not by name. Only **13 have the same name**. A reviewer who sees a different province may say "different" without checking the names, so a high score would show an easy cue, not the hard case.
+- **What we need:** (a) do you accept a different province as a visible difference for these pairs? (b) how should we report the result: as a separate group, with the 13 same-name pairs reported on their own?
+- **Status:** the new check is built and waiting for an answer from the user. Its result should be read with the 13 same-name pairs.
 
 ## 3. Error costs (G4): how bad is each kind of mistake? (decided by you, 23 Nov)
 - **What it is:** the system can make two kinds of mistake: missing a real relative, or wrongly linking two people. We need a ratio between them and a minimum accuracy.
