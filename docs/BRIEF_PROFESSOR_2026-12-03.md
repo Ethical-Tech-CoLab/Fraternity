@@ -16,8 +16,13 @@
 - **What we did:** nothing changed in code or data. The 300-pair check is paused.
 - **We need:** accept or change the rule. If accepted, the benchmark is regenerated, re-frozen and re-checked by a human.
 
-## 2. Look-alike pairs (decided by you, 3 Dec 2026: redo the test; no professor confirmation needed)
-- **Decided:** the 300-pair check is redone. The province difference is not used as proof until a rule is agreed (region table and error handling, see `DECISIONS_OPEN.md`). This is a limit to state in the report, not a question for the professor now.
+## 2. Look-alike pairs (due 7–11 Dec)
+- **What it is:** pairs of two different people who look alike in the records. They are the hard case, because a name alone cannot separate them.
+- **What we found:** most look-alike pairs differ only by province (59 of 60), and only 13 have the same name. A different province is a weak clue: a person may not know the province, may give a neighbouring one, a misspelled one, or one from another period.
+- **Proposal (user, 3 Dec):** a different province counts as a visible difference only when the two regions are far apart (e.g. north and south of the DR Congo). Never for a misspelled, neighbouring or guessed province. Records flagged for a place or nationality error do not count as evidence.
+- **Effect:** with that rule, only a small part of the set would count (in Rwanda, 6 of 22 pairs). For Burundi and the DR Congo there is no official region table yet.
+- **What we need:** (a) which difference counts: opposite sides of the country, or a different large region; (b) whether to build an official region table for each country first; (c) confirm that flagged records do not count. The reporting also needs a decision: a separate group, with the 13 same-name pairs reported on their own.
+- **Status:** the 300-pair check is being redone by the user, in parallel.
 
 ## 3. Error costs (G4): how bad is each kind of mistake? (decided by you, 23 Nov)
 - **What it is:** the system can make two kinds of mistake: missing a real relative, or wrongly linking two people. We need a ratio between them and a minimum accuracy.
