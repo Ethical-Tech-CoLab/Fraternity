@@ -296,7 +296,7 @@ Plan (all items done 26 Oct):
 
 - **Explanation view** (§5.7): a simple local view that shows two records side by side, the path that produced the candidate, and the weight of each field. The actions are same, different, possible and insufficient evidence.
 - ◐ **Progressive disclosure** (§8 control 8; *3 Dec 2026:* minimum view and logged, one-at-a-time sensitive fields with a reason, caseworker only, in `access.py`, 17 tests on synthetic data; not yet wired to the review page): the reviewer first sees the minimum evidence; sensitive fields open only on request, and each opening is logged.
-- **Challenge and correction** (§8 control 9): a match decision can be challenged and reversed, and corrections reach the graph edges and decisions that depended on it (§13 question 10).
+- ◐ **Challenge and correction** (§8 control 9; *3 Dec 2026:* `namebridge/src/namebridge/corrections.py`, 4 tests: decisions, challenges and reversals are kept in a hash-chained log, a name alone never confirms, a reversal flags dependent decisions `needs_review`; not yet wired to the graph edges or the review page): a match decision can be challenged and reversed, and corrections reach the graph edges and decisions that depended on it (§13 question 10).
 - **Evaluation report:** results, limits (synthetic data only), and how the scores compare with the design judgments in §6.
 - **Release v0.1:** graph, packs, code, benchmark generator, report. The release note states the corpus count against CONCEPT-IDEA §10 (G9, closed 16 Nov), and the result of the investigator review per stratum.
 - **Investigator review** (decided 16 Nov with the professor): the student source-checks the 74-edge sample (`DATA_RULES.md` DR-1.5) any time before the release.
