@@ -2372,3 +2372,18 @@ Look-alike pairs are reported as a separate stratum marked "not verifiable from 
 **Built:** `namebridge/src/namebridge/decision.py` (`decide`). Every candidate gets one status, and any status other than `strong_evidence` stops the process: `conflict`, `insufficient_evidence`, `ambiguous` (best other candidate within the margin, or a better candidate exists), `needs_independent_check` (a child is never confirmed on names alone), `possible`. The function recommends; a person confirms. The thresholds are required inputs with no defaults, so the G4 owner sets them.
 **Tests:** `tests/test_decision.py` (11). Full suite: 222 pass.
 **Not done:** no thresholds set in code (G4 kept as decided on 26 Oct, applied by the caller). The function is not yet wired to a matcher, because the person matcher is a week 7–8 task.
+
+## 2026-12-03 — Seed rule pre-registered for the frozen benchmark (user decision, option 1)
+
+**Trigger:** the rebuilt benchmark with the look-alike redesign (stashed 23 Nov, re-applied) fails one realism check on the frozen seed 20261123: F6 (listed-element frequencies), pool `CD/nom/M`, value 0.0324 against a 99.5% chance band of 0.0316. The failure is noise at the band edge, not a generator bias: over 100 extra seeds the pool's mean value (0.0200) matches the chance mean (0.0198), and over 60 further seeds `pass_within_chance` passed 59 times (the two pools over band were both single events).
+
+**Rule (fixed before any new run; no other rule changes):**
+1. The frozen seed is 20261123. If it passes all realism checks, it stays.
+2. If it fails any check, the next seed in this fixed list is tried, in order: **20261124, 20261125, 20261126, 20261127, 20261128**. The first seed that passes all checks is frozen.
+3. Every seed run is reported in this log with its result, including failures, and in the freeze record. No seed outside this list is tried. If all five fail, the freeze does not happen, and the matter goes back to the user and the professor.
+4. The realism limits, bands and checks do not change under this rule.
+
+**Why:** a seed chosen after seeing a result is selection. Naming the list in advance, and reporting every run, keeps the outcome honest.
+
+**What may need redoing:** the benchmark (records, queries, gold labels, manifest, FREEZE.json) is regenerated for the chosen seed. The 300-pair human check is drawn from the new dev split, so any earlier answers do not apply. The professor should be told that the frozen seed changed and why.
+**Gate status:** G4 remains a soft gate (default ratios in use, not yet approved by the professor), as before.
