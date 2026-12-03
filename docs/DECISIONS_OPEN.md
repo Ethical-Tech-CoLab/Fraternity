@@ -11,7 +11,7 @@ Six questions only the professor can settle (the summary for the meeting is `doc
 | **Age and birth year** (G10, new, 3 Dec) | How ages are recorded and compared; the look-alike rule, the review page and the benchmark (`TIMETABLE.md`, G10). It also blocks the redo above | Before the next human check or any new freeze | The benchmark keeps exact years, and the report states that limit |
 | **Dependencies** (new, 3 Dec) | Whether an external library (Double Metaphone, Splink) may be used for the research version | Before week 8 | The project stays on the standard library; CPIMS+ and Splink are not built |
 | **Legal check** for Muslim names | Whether those names enter the graph | **Proposed: 7 Dec** (start of week 8). The v0.1 release is 14–18 Dec. No answer by then means they stay out | Left out of v0.1 |
-| **"When in doubt, stop"** (new, 23 Nov) | Whether the rule is the basis for every match decision | Before the week 8 linkage evaluation (7–11 Dec) | Implemented in `decision.py`: any status other than strong evidence stops for a person; a child is never confirmed on names alone. Thresholds stay as the G4 owner sets them |
+| **"When in doubt, stop"** (requested 23 Nov; implemented) | The rule is the basis for every match decision | Decided by the user on 23 Nov; the professor's view is not requested | Implemented in `decision.py`: any status other than strong evidence stops for a person; a child is never confirmed on names alone. Thresholds are set by the caller, not in the code |
 
 ---
 
@@ -88,7 +88,7 @@ We tried a fix that would make look-alikes differ on a visible field. It changes
 
 ---
 
-## "When in doubt, stop" — is this the rule for every match decision? (new, 23 Nov)
+## "When in doubt, stop" — decided by the user (23 Nov); implemented
 
 The Dzaleka-era inter-agency SOP (CPSS, 2019) says: "IF IN DOUBT STOP!! AND CONFIRM MISSING DETAILS", and a positive match must be proved "beyond any reasonable doubt". The ICRC guide makes a family-relationship check mandatory before reunification. The team has implemented this as a rule (`namebridge/src/namebridge/decision.py`):
 
@@ -97,7 +97,7 @@ The Dzaleka-era inter-agency SOP (CPSS, 2019) says: "IF IN DOUBT STOP!! AND CONF
 - A child is never confirmed on names alone.
 - The thresholds are inputs with no default, so the owner of G4 must set them.
 
-> **For you: is this the rule for the linkage in weeks 7–9? Are there cases where it should be stricter or looser?**
+> **Status (3 Dec 2026):** requested by the user on 23 Nov and implemented, with tests (`tests/test_decision.py`). No change is requested from the professor here. The thresholds are set by the caller.
 
 ## Legal check — May Muslim names enter the graph? (no deadline)
 
