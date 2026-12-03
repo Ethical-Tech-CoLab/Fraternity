@@ -16,19 +16,29 @@ ADVOCATE = {"id": "u-advocate", "role": "advocate"}
 CASEWORKER = {"id": "u-cw", "role": "caseworker"}
 
 
-def case(cid, names, flags=(), route="ordinary", retain_until="2027-12-03"):
-    return {"id": cid, "names": names, "protected_flags": list(flags), "route": route,
-            "retain_until": retain_until, "created_at": "2026-11-01"}
+def observed(oid, text):
+    return {"id": oid, "observed_full_name": text, "observed_script": "latin", "source_type": "form",
+            "source_field_label": "name", "source_order": "as_observed", "written_by": "self"}
+
+
+def case(cid, names, flags=(), route="ordinary", retain_until="2027-12-03", minor=False):
+    return {"id": cid, "lawful_basis": "public_interest", "sharing": "caseworker_only",
+            "protected_flags": list(flags), "route": route, "other_names_used": [],
+            "possible_name_change": False, "created_at": "2026-11-01", "retain_until": retain_until,
+            "subject_is_minor": minor,
+            "observed_names": [observed(f"{cid}-n{i}", n) for i, n in enumerate(names)]}
 
 
 @pytest.fixture
 def store(tmp_path):
-    cases = [
+    s = CaseStore(log=AuditLog(tmp_path / "audit.jsonl"), today=TODAY)
+    for c in [
         case("c-ordinary", ["Havyarimana"]),
-        case("c-minor", ["Havyarimana"], flags=["minor"], route="protected"),
+        case("c-minor", ["Havyarimana"], flags=["minor"], route="protected", minor=True),
         case("c-expired", ["Havyarimana"], retain_until="2026-11-30"),
-    ]
-    return CaseStore(cases, AuditLog(tmp_path / "audit.jsonl"), today=TODAY)
+    ]:
+        s.add(CASEWORKER, c)
+    return s
 
 
 def test_protected_case_never_in_ordinary_search(store):
@@ -67,7 +77,8 @@ def test_every_attempt_is_logged_with_ids_only(store, tmp_path):
     with pytest.raises(AccessDenied):
         store.read(ADVOCATE, "c-minor", "tracing")
     entries = AuditLog(tmp_path / "audit.jsonl").entries()
-    assert [e["outcome"] for e in entries] == ["allowed", "refused"]
+    reads = [e["outcome"] for e in entries if e["action"] == "read"]
+    assert reads == ["allowed", "refused"]
     raw = (tmp_path / "audit.jsonl").read_text(encoding="utf-8")
     assert "Havyarimana" not in raw  # the log never copies case data
 
@@ -93,3 +104,50 @@ def test_removing_an_entry_breaks_the_chain(store, tmp_path):
     path.write_text(lines[1] + "\n", encoding="utf-8")  # drop the first entry
     ok, _ = verify_log(path)
     assert ok is False
+
+
+def test_add_is_validated_and_caseworker_only(store):
+    with pytest.raises(AccessDenied):
+        store.add(ADVOCATE, case("c-x", ["Ndayisaba"]))
+    bad = case("c-bad", ["Ndayisaba"])
+    bad["lawful_basis"] = "curiosity"
+    with pytest.raises(ValueError):
+        store.add(CASEWORKER, bad)
+    assert "c-bad" not in store.cases
+
+
+def test_minor_without_flag_is_refused(store):
+    bad = case("c-minor2", ["Ndayisaba"], minor=True)  # no 'minor' flag, ordinary route
+    with pytest.raises(ValueError):
+        store.add(CASEWORKER, bad)
+
+
+def test_observed_name_fields_are_validated(store):
+    bad = case("c-name", ["Ndayisaba"])
+    bad["observed_names"][0].pop("source_type")
+    with pytest.raises(ValueError):
+        store.add(CASEWORKER, bad)
+
+
+def test_delete_needs_caseworker_and_an_allowed_reason(store):
+    with pytest.raises(AccessDenied):
+        store.delete(ADVOCATE, "c-ordinary", "subject request")
+    with pytest.raises(AccessDenied):
+        store.delete(CASEWORKER, "c-ordinary", "curiosity")
+    store.delete(CASEWORKER, "c-ordinary", "subject request")
+    assert "c-ordinary" not in store.cases
+
+
+def test_purge_removes_only_expired_cases(store):
+    gone = store.purge_expired(CASEWORKER)
+    assert gone == ["c-expired"]
+    assert set(store.cases) == {"c-ordinary", "c-minor"}
+    with pytest.raises(AccessDenied):
+        store.purge_expired(ADVOCATE)
+
+
+def test_deleted_content_is_not_in_the_log(store, tmp_path):
+    store.delete(CASEWORKER, "c-ordinary", "subject request")
+    raw = (tmp_path / "audit.jsonl").read_text(encoding="utf-8")
+    assert "Havyarimana" not in raw
+    assert verify_log(tmp_path / "audit.jsonl") == (True, None)
