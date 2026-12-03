@@ -6,7 +6,6 @@
 | --- | --- | --- | --- |
 | **Look-alike pairs** (new, 23 Nov; redo ready 3 Dec) | How the hard-negative pairs are reported, and whether to answer the redo (300 pairs, visible difference: `Pc1vSb23Nb9G3ACpf4eyWs`) | **Before the week 8 results (7–11 Dec)**; the redo waits for G10 | Separate stratum, "not verifiable from the record", not counted as correct or wrong (`BENCHMARK_PROTOCOL.md` §5). The redo is not answered |
 | **Age and birth year** (G10, new, 3 Dec) | How ages are recorded and compared; the look-alike rule, the review page and the benchmark (`TIMETABLE.md`, G10). It also blocks the redo above | Before the next human check or any new freeze | The benchmark keeps exact years, and the report states that limit |
-| **Legal check** for Muslim names | Whether those names enter the graph | **Proposed: 7 Dec** (start of week 8). The v0.1 release is 14–18 Dec. No answer by then means they stay out | Left out of v0.1 |
 | **Dependencies** (new, 3 Dec) | Whether an external library (Double Metaphone, Splink) may be used for the research version | Before week 8 | The project stays on the standard library; CPIMS+ and Splink are not built |
 
 ---
@@ -24,22 +23,6 @@ We tried a fix that would make look-alikes differ on a visible field. It changes
 *Also for information:* the frozen sets (commit 63a40e9) passed all nine realism checks under the original rule. A change to the look-alike generator was prepared and set aside, because it would need the new human check.
 
 ---
-
-
-## Legal check — May Muslim names enter the graph? (no deadline)
-
-*16 Nov 2026: the professor will answer later, after researching it further.*
-
-*30 Nov 2026: the user has advanced this work (`RESEARCH_LOG.md`, 30 Nov override), based on the professor's conditional remark, relayed and not in writing: he would suggest advancing if the names are approved and can be called back. The legal check is still open, and nothing is published until the user decides.*
-
-Many people in the corridor carry Muslim names (Hassan / Hasani, Fatuma / Fatima, Juma). A list of such names can reveal religion, which is sensitive data under Malawi's Data Protection Act. When the professor allowed the restricted name-change layer (G5), one condition was a legal check before religion-linked names are used.
-
-*Proposed deadline: a decision by 7 Dec lets the check finish before the v0.1 release (14–18 Dec). Otherwise the names stay out, and the release note says so.*
-
-> **Who does that legal check, and when?**
-
-- **A check this semester**: by NYU or a contact the professor names.
-- **After the semester** *(default if undecided)*: Muslim names stay out of v0.1; the gap is stated in the release note.
 
 
 ## Age and birth year — how do we record and compare it? (new, 3 Dec 2026, from the user)
@@ -73,6 +56,9 @@ So far NameBridge uses only the Python standard library. Two pieces of the plan 
 
 ### ~~G4 — Cost of errors~~
 *Resolved by the user (23 Nov 2026): the 26 Oct ratios are kept (search missed : wrong = 10 : 1, recall ≥ 0.95; adult wrong : missed = 10 : 1, precision ≥ 0.99; child 100 : 1, precision ≥ 0.999). Not approved by the professor, who was asked to study the reverse stress atlas. Detail: `G4_REVERSE_STRESS.md`, `RESEARCH_LOG.md` (23 Nov).*
+
+### ~~Legal check — may Muslim names enter the graph?~~
+*Decided by the user (3 Dec 2026): Muslim names are included for now. Before publication (v0.1 or later), the user decides again whether they stay. The legal check (G5 condition 3) is still not done: it is a condition for the final publication decision, not for including the names in the work. Record: `RESEARCH_LOG.md`, 30 Nov (override) and 3 Dec.*
 
 ### ~~"When in doubt, stop" — is this the rule for every match decision?~~
 *Resolved by the user (23 Nov 2026) and implemented in `namebridge/src/namebridge/decision.py`, with tests (`tests/test_decision.py`). Any status other than strong evidence stops for a person; a child is never confirmed on names alone. Thresholds are set by the caller.*

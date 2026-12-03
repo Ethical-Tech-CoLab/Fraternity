@@ -32,9 +32,8 @@
 - **What it is:** a rule in the code: if the evidence is not strong, the system stops and a person decides. A child is never confirmed on names alone.
 - **Status:** requested by you on 23 Nov 2026 and implemented in `decision.py`, with tests. Thresholds are set by the caller, not in the code. No change is requested here.
 
-## 5. Legal check for Muslim names
-- **What it is:** whether these names may enter the database at all (religion is sensitive data).
-- **What we need:** an answer by 7 Dec. If there is no answer by 14–18 Dec, they stay out of v0.1.
+## 5. Muslim names (decided by the user, 3 Dec)
+- **Decided:** the names are included for now. The final decision to keep or remove them is made before publication, by the user. The legal check (whether religion data is allowed) is still open and must be answered before that final decision.
 
 ## 6. Dependencies for the baseline
 - **What it is:** the project uses only Python's built-in tools. Two planned pieces may need an outside library: Double Metaphone (a phonetic matching method) and Splink (probabilistic linkage).
