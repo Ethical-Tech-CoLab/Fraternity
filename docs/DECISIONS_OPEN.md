@@ -1,13 +1,15 @@
 # Decisions Making: decisions still open
 
-*NameBridge · NYU independent study · meeting brief. Prepared 9 Nov 2026, updated 16 Nov and 23 Nov 2026 (status of G4, deadlines, "when in doubt, stop"), from the gates table in `TIMETABLE.md` and `GATE_EXAMPLES.md`.*
+*NameBridge · NYU independent study · meeting brief. Prepared 9 Nov 2026, updated 16 Nov, 23 Nov and 3 Dec 2026 (status of G4, deadlines, "when in doubt, stop"), from the gates table in `TIMETABLE.md` and `GATE_EXAMPLES.md`.*
 
-Four questions only the professor can settle. Everything already decided has been left out. Each item says what is being decided, why it matters, the options, and what we do if nothing changes. **All people in the examples are invented.** When a decision is made, it is recorded in `TIMETABLE.md` and removed from this page.
+Five questions only the professor can settle (the summary for the meeting is `docs/BRIEF_PROFESSOR_2026-12-03.md`). Everything already decided has been left out. Each item says what is being decided, why it matters, the options, and what we do if nothing changes. **All people in the examples are invented.** When a decision is made, it is recorded in `TIMETABLE.md` and removed from this page.
 
 | Decision | What it changes | Needed by | Default if undecided |
 | --- | --- | --- | --- |
 | **G4** Cost of errors | Benchmark size and match thresholds | **Kept by the team (23 Nov), not yet approved by you.** The 26 Oct ratios stay. A later change means regenerating and re-freezing the benchmark (`RESEARCH_LOG.md`). No hard deadline | The ratios set on 26 Oct (in use) |
 | **Look-alike pairs** (new, 23 Nov) | How the hard-negative pairs are reported | **Before the week 8 results (7–11 Dec)** | Separate stratum, "not verifiable from the record", not counted as correct or wrong (`BENCHMARK_PROTOCOL.md` §5) |
+| **Age and birth year** (G10, new, 3 Dec) | How ages are recorded and compared; the look-alike rule, the review page and the benchmark (`TIMETABLE.md`, G10) | Before the next human check or any new freeze | The benchmark keeps exact years, and the report states that limit |
+| **Dependencies** (new, 3 Dec) | Whether an external library (Double Metaphone, Splink) may be used for the research version | Before week 8 | The project stays on the standard library; CPIMS+ and Splink are not built |
 | **Legal check** for Muslim names | Whether those names enter the graph | **Proposed: 7 Dec** (start of week 8). The v0.1 release is 14–18 Dec. No answer by then means they stay out | Left out of v0.1 |
 | **"When in doubt, stop"** (new, 23 Nov) | Whether the rule is the basis for every match decision | Before the week 8 linkage evaluation (7–11 Dec) | Implemented in `decision.py`: any status other than strong evidence stops for a person; a child is never confirmed on names alone. Thresholds stay as the G4 owner sets them |
 
@@ -125,3 +127,18 @@ Many people do not know their exact date of birth, and an approximate or heaped 
 **Consequences if accepted:** the look-alike rule in the benchmark (birth years 3+ apart) changes; the review page shows ages as ranges; the records generator models adult age error (not only rounding); `INTAKE_GUIDE.md` and the schema change.
 
 > **For the professor:** do you accept this intake and comparison rule for NameBridge? Should the benchmark be changed to match it (which means a new freeze and a new human check), or should the report state the limit and keep the current benchmark?
+
+## Dependencies — may the research version use external libraries? (new, 3 Dec 2026)
+
+So far NameBridge uses only the Python standard library. Two pieces of the plan need more:
+- the **CPIMS+-style baseline** (Double Metaphone, field boosts): we can write Double Metaphone ourselves (about 300 lines, with tests) or use an existing library;
+- the **week 8 evaluation** (Splink, probabilistic linkage), or an equivalent we write ourselves.
+
+**Options:** (a) standard library only: we write what we need, slower, fewer risks of a changing dependency; (b) an existing open-source library, pinned to a version, recorded in the licence register; (c) both: the standard library for the core, a library only for the comparison baseline.
+
+> **For the professor:** may we use an external open-source library for the research version, and if so, which ones? Our recommendation is (c).
+
+## Frozen seed — for information (3 Dec 2026)
+
+The first seed (20261123) failed one realism check (the chance band for a DRC male-name pool, 0.0324 against 0.0316). Under a rule we wrote down before running any new seed, the next seed (20261124) was used, and it passed all checks. Both runs are logged in `RESEARCH_LOG.md`. The seed rule is in the same log. No decision is needed unless you object to the rule.
+
