@@ -2394,3 +2394,20 @@ Look-alike pairs are reported as a separate stratum marked "not verifiable from 
 **Code:** commit b9a6e82 (look-alike redesign with visible difference, the F6 band amendment of 23 Nov, the seed change). Tests: 222 pass. Rebuild from the same commit gives identical hashes for all 15 frozen files (`data/benchmark/FREEZE.json`, rewritten; the previous freeze of 23 Nov, seed 20261123, is in git history).
 **Human check:** a new 300-pair dev-split sample (same seed rule as before, seed 20261117 for the sampler) is on a private page https://claude.ai/artifact/Pc1vSb23Nb9G3ACpf4eyWs (db: answers, owner-only write; empty at publish). The old page (HjJQGLYxYtNcxdeu5VYgCv) and its 23 Nov answers are kept as `build/benchmark/human_check_2026-11-23-old` (git-ignored); the old key was overwritten, so the 23 Nov comparison (`comparison.json`) stays valid as a record but can no longer be re-run on a new key.
 **What may need redoing:** the professor has not yet seen the frozen seed change; G4 is still a soft gate (default ratios in use). The look-alike reporting question (DECISIONS_OPEN, due 7–11 Dec) now applies to the redesigned look-alikes.
+
+## 2026-12-03 — Age and birth-year uncertainty (from the user; evidence and proposal)
+
+**Evidence (Tavily, 3 Dec 2026; snippets and extracts, not full reads of all sources):**
+- Age heaping (ages ending in 0 or 5) is widespread: Whipple's index above 100 in all eight national CATI surveys in Kenya and Nigeria, most in Kenya (Survey Practice, vol. 19, special issue 2025, surveypractice.org article 127689). The authors' explanation is that respondents don't know their exact age; birth-certificate coverage is 18% in Eastern and Southern Africa (citing Bhatia et al. 2017).
+- DHS data, 34 Sub-Saharan countries, 1987–2015: about 5% of respondents misreport their age; the trend is flat; Mali and Ethiopia rose by over 10 points (PMC5738749).
+- Adults without records: a 2010 paper on estimating age for adult refugees, with "no existing guidelines" (PubMed 20628668, abstract only).
+- UNHCR: about one in five refugees had no age information by 2025 (dataviz.unhcr.org, "Who gets counted", 2026). Registration guidance asks for "date of birth (or age)" (UNHCR Registration Handbook, ch. 5).
+- Linkage: a US Census working paper finds that a birth year implied from reported age is right for only 17.4% of a verified sample (US data). A US statistics review finds birth-year-only records roughly double linkage error (16–19% vs about 3%) (US data).
+- Niakhar (Senegal): errors in reported ages and dates for adults, and the accuracy of an age depends on how it was first registered (PMC8178157).
+- Dzaleka and the Great Lakes: no study found on the share of adults who do not know their birth year. A gap, not a number.
+
+**What it means for the benchmark:** the generator treats birth years as exact (rounding for adults, ±2 for children). The look-alike rule that makes homonyms "visibly different" when birth years are 3+ apart relies on exact years. The review page shows exact years. The answers to the 300-pair check so far were given on that basis.
+
+**Proposal from the user (3 Dec 2026), to take to the professor:** (1) exact age or date of birth if known; (2) a document as an optional complement; (3) if not known, an approximate age or a range the person accepts, or the intake worker's estimate with its range; (4) matching compares ranges. Recorded as gate G10 (`TIMETABLE.md`) and as an open question (`DECISIONS_OPEN.md`). No code or data changed yet.
+
+**Status of the 300-pair check:** paused, pending the professor's answer on G10 (the user chose to ask him first).

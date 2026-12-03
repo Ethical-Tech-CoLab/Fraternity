@@ -112,3 +112,16 @@ Many people in the corridor carry Muslim names (Hassan / Hasani, Fatuma / Fatima
 - **A check this semester**: by NYU or a contact the professor names.
 - **After the semester** *(default if undecided)*: Muslim names stay out of v0.1; the gap is stated in the release note.
 
+## Age and birth year — how do we record and compare it? (new, 3 Dec 2026, from the user)
+
+Many people do not know their exact date of birth, and an approximate or heaped age is common (`RESEARCH_LOG.md`, 3 Dec 2026). The benchmark and the review page currently treat birth years as exact.
+
+**Proposed by the user (3 Dec 2026):**
+1. If the person knows their exact age or date of birth, record it. This is the best case.
+2. A document (birth certificate, registration card, church record) is welcome as a complement, but never required.
+3. If the person does not know, ask for an approximate age, or ask them to accept a range. If they cannot do that, the intake worker estimates a range and records that it is an estimate.
+4. Matching compares ranges, not exact years. A birth-year gap is not treated as evidence that two people are different.
+
+**Consequences if accepted:** the look-alike rule in the benchmark (birth years 3+ apart) changes; the review page shows ages as ranges; the records generator models adult age error (not only rounding); `INTAKE_GUIDE.md` and the schema change.
+
+> **For the professor:** do you accept this intake and comparison rule for NameBridge? Should the benchmark be changed to match it (which means a new freeze and a new human check), or should the report state the limit and keep the current benchmark?
