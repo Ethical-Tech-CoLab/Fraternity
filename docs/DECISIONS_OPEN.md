@@ -2,13 +2,13 @@
 
 *NameBridge · NYU independent study · meeting brief. Prepared 9 Nov 2026, updated 16 Nov, 23 Nov and 3 Dec 2026 (status of G4, deadlines, "when in doubt, stop"), from the gates table in `TIMETABLE.md` and `GATE_EXAMPLES.md`.*
 
-Five questions only the professor can settle (the summary for the meeting is `docs/BRIEF_PROFESSOR_2026-12-03.md`). Everything already decided has been left out. Each item says what is being decided, why it matters, the options, and what we do if nothing changes. **All people in the examples are invented.** When a decision is made, it is recorded in `TIMETABLE.md` and removed from this page.
+Six questions only the professor can settle (the summary for the meeting is `docs/BRIEF_PROFESSOR_2026-12-03.md`). Everything already decided has been left out. Each item says what is being decided, why it matters, the options, and what we do if nothing changes. **All people in the examples are invented.** When a decision is made, it is recorded in `TIMETABLE.md` and removed from this page.
 
 | Decision | What it changes | Needed by | Default if undecided |
 | --- | --- | --- | --- |
 | **G4** Cost of errors | Benchmark size and match thresholds | **Kept by the team (23 Nov), not yet approved by you.** The 26 Oct ratios stay. A later change means regenerating and re-freezing the benchmark (`RESEARCH_LOG.md`). No hard deadline | The ratios set on 26 Oct (in use) |
-| **Look-alike pairs** (new, 23 Nov) | How the hard-negative pairs are reported | **Before the week 8 results (7–11 Dec)** | Separate stratum, "not verifiable from the record", not counted as correct or wrong (`BENCHMARK_PROTOCOL.md` §5) |
-| **Age and birth year** (G10, new, 3 Dec) | How ages are recorded and compared; the look-alike rule, the review page and the benchmark (`TIMETABLE.md`, G10) | Before the next human check or any new freeze | The benchmark keeps exact years, and the report states that limit |
+| **Look-alike pairs** (new, 23 Nov; redo ready 3 Dec) | How the hard-negative pairs are reported, and whether to answer the redo (300 pairs, visible difference: `Pc1vSb23Nb9G3ACpf4eyWs`) | **Before the week 8 results (7–11 Dec)**; the redo waits for G10 | Separate stratum, "not verifiable from the record", not counted as correct or wrong (`BENCHMARK_PROTOCOL.md` §5). The redo is not answered |
+| **Age and birth year** (G10, new, 3 Dec) | How ages are recorded and compared; the look-alike rule, the review page and the benchmark (`TIMETABLE.md`, G10). It also blocks the redo above | Before the next human check or any new freeze | The benchmark keeps exact years, and the report states that limit |
 | **Dependencies** (new, 3 Dec) | Whether an external library (Double Metaphone, Splink) may be used for the research version | Before week 8 | The project stays on the standard library; CPIMS+ and Splink are not built |
 | **Legal check** for Muslim names | Whether those names enter the graph | **Proposed: 7 Dec** (start of week 8). The v0.1 release is 14–18 Dec. No answer by then means they stay out | Left out of v0.1 |
 | **"When in doubt, stop"** (new, 23 Nov) | Whether the rule is the basis for every match decision | Before the week 8 linkage evaluation (7–11 Dec) | Implemented in `decision.py`: any status other than strong evidence stops for a person; a child is never confirmed on names alone. Thresholds stay as the G4 owner sets them |

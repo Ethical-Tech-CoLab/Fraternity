@@ -19,10 +19,21 @@ One page. Each item says what changed, what we did in the meantime, and what we 
 - We use the 26 Oct ratios until you answer. Reverse stress draft: `G4_REVERSE_STRESS.md`.
 - **We need:** approval or change of the tolerances. A change means regenerating the benchmark.
 
-## 4. Frozen seed (done under a pre-registered rule, for your information)
+## 4. When in doubt, stop (23 Nov)
+- The rule (`decision.py`): any status other than strong evidence stops the process for a person, and a child is never confirmed on names alone.
+- **We need:** whether this is the basis for every match decision, before the week 8 evaluation (7–11 Dec).
+
+## 5. Legal check for Muslim names
+- Names stay out of v0.1 unless the legal check is answered. Proposed deadline: 7 Dec. No answer by 14–18 Dec means they stay out.
+
+## 6. Frozen seed (done under a pre-registered rule, for your information)
 - The first seed (20261123) failed one realism check at the edge of its band. Under the rule written on 3 Dec before any new run, the next seed (20261124) was used. Both results are logged.
 - **We need:** nothing, unless you object to the rule.
 
-## 5. Dependencies for the baseline (for the student to raise with you if needed)
+## 7. Dependencies for the baseline (for the student to raise with you if needed)
 - The project uses only the Python standard library. The full CPIMS+ baseline needs Double Metaphone (or a library for it), and the week 8 evaluation may need Splink.
 - **We need:** your view on whether an external library is acceptable for the research version.
+
+## For information: access design (implemented 3 Dec)
+- Reviewers see a minimum view of each case. Sensitive fields open one at a time, for a caseworker, with a written reason, and every opening is logged. `read` returns only the minimum view.
+- **We need:** nothing, unless you want a different rule.
