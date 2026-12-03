@@ -19,11 +19,15 @@ import json
 from datetime import date
 from pathlib import Path
 
+from namebridge.schema.case_graph import validate_case_record, validate_observed_name
+
 ROLES = {"public", "advocate", "caseworker"}
 PURPOSES = {"tracing", "family_restoration", "identification"}  # control 1: purpose limitation
 # Roles allowed to read protected cases by id (control 2). Everyone else gets a refusal.
 PROTECTED_READERS = {"caseworker"}
 ORDINARY_READERS = {"advocate", "caseworker"}
+DELETION_REASONS = {"retention ended", "subject request", "correction", "consent withdrawn"}
+CASEWORKER_ADMIN = {"id": "system", "role": "caseworker"}  # used only by the constructor when loading seed cases
 
 
 class AccessDenied(Exception):
@@ -86,17 +90,40 @@ def verify_log(path):
 
 
 class CaseStore:
-    """Synthetic case records with access checks. `cases` is a list of CaseRecord dicts."""
+    """Synthetic CaseRecords with access checks. Each case is validated against the schema on
+    the way in (namebridge.schema.case_graph); its names are the ObservedName nodes attached to it."""
 
-    def __init__(self, cases, log, today=None):
-        self.cases = {c["id"]: c for c in cases}
+    def __init__(self, cases=(), log=None, today=None):
+        self.cases = {}
         self.log = log
         self.today = today
+        for case in cases:
+            self.add(CASEWORKER_ADMIN, case)
 
     def _log(self, actor, action, case_id, purpose, outcome, reason=""):
         self.log.append({"at": _today(self.today).isoformat(), "actor": actor["id"], "role": actor["role"],
                          "action": action, "case": case_id, "purpose": purpose, "outcome": outcome,
                          "reason": reason})
+
+    def add(self, actor, case):
+        """Store a new case. Only a caseworker may add one; the record must pass the schema."""
+        if actor["role"] != "caseworker":
+            self._log(actor, "add", case.get("id"), None, "refused", "role may not add cases")
+            raise AccessDenied("only a caseworker can add a case")
+        errors = validate_case_record(case)
+        for name in case.get("observed_names", []):
+            errors += validate_observed_name(name)
+        if errors:
+            self._log(actor, "add", case.get("id"), None, "refused", "schema: " + "; ".join(errors)[:200])
+            raise ValueError("; ".join(errors))
+        if case["id"] in self.cases:
+            self._log(actor, "add", case["id"], None, "refused", "id already exists")
+            raise ValueError("duplicate case id")
+        self.cases[case["id"]] = case
+        self._log(actor, "add", case["id"], None, "allowed", "protected route" if _is_protected(case) else "ordinary route")
+
+    def _names(self, case):
+        return {n["observed_full_name"].casefold() for n in case.get("observed_names", [])}
 
     def search(self, actor, folded_name):
         """Ordinary search. Protected cases are never returned, whatever the role."""
@@ -104,12 +131,8 @@ class CaseStore:
             self._log(actor, "search", None, None, "refused", "role may not search cases")
             raise AccessDenied("this role cannot search cases")
         today = _today(self.today)
-        hits = []
-        for case in self.cases.values():
-            if _is_protected(case) or _expired(case, today):
-                continue
-            if folded_name in {n.casefold() for n in case.get("names", [])}:
-                hits.append(case["id"])
+        hits = [c["id"] for c in self.cases.values()
+                if not _is_protected(c) and not _expired(c, today) and folded_name.casefold() in self._names(c)]
         self._log(actor, "search", None, None, "allowed", f"{len(hits)} ordinary hits")
         return sorted(hits)
 
@@ -132,3 +155,30 @@ class CaseStore:
             raise AccessDenied("this case has passed its retention date")
         self._log(actor, "read", case_id, purpose, "allowed", "protected route" if protected else "ordinary route")
         return case
+
+    def delete(self, actor, case_id, reason):
+        """Delete one case (caseworker only). The log keeps the id and the reason, never the content."""
+        if actor["role"] != "caseworker":
+            self._log(actor, "delete", case_id, None, "refused", "role may not delete cases")
+            raise AccessDenied("only a caseworker can delete a case")
+        if case_id not in self.cases:
+            self._log(actor, "delete", case_id, None, "refused", "no such case")
+            raise AccessDenied("no such case")
+        if reason not in DELETION_REASONS:
+            self._log(actor, "delete", case_id, None, "refused", "reason not allowed")
+            raise AccessDenied("deletion reason must be one of " + ", ".join(sorted(DELETION_REASONS)))
+        del self.cases[case_id]
+        self._log(actor, "delete", case_id, None, "allowed", reason)
+
+    def purge_expired(self, actor):
+        """Delete every case past its retention date (control 9). Returns the ids removed."""
+        if actor["role"] != "caseworker":
+            self._log(actor, "purge", None, None, "refused", "role may not purge cases")
+            raise AccessDenied("only a caseworker can purge cases")
+        today = _today(self.today)
+        gone = sorted(cid for cid, c in self.cases.items() if _expired(c, today))
+        for cid in gone:
+            del self.cases[cid]
+            self._log(actor, "delete", cid, None, "allowed", "retention ended")
+        self._log(actor, "purge", None, None, "allowed", f"{len(gone)} removed")
+        return gone
