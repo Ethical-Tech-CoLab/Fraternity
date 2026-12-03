@@ -189,3 +189,8 @@ def test_reviewer_sees_only_the_minimum_and_sensitive_fields_open_one_by_one(tmp
     assert s.open_sensitive(CASEWORKER, "c-ord2", "contacts", "tracing", "confirm the family contact")
     raw = (tmp_path / "audit.jsonl").read_text(encoding="utf-8")
     assert '"action": "open"' in raw and "000-synthetic" not in raw  # logged, the value is not
+
+
+def test_read_returns_the_minimum_view_only(store):
+    c = store.read(CASEWORKER, "c-ordinary", "family_restoration")
+    assert "names" in c and "contacts" not in c and "observed_names" not in c
