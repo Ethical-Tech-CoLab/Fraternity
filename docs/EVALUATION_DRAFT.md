@@ -1,0 +1,37 @@
+# NameBridge — evaluation draft (working notes, 3 Dec 2026)
+
+Status: **draft, not a result.** Built as results come in. The final report is week 9 (14–18 Dec). Synthetic data only (SCOPE.md §4).
+
+## 1. What is measured so far
+
+| Item | Where | Status |
+| --- | --- | --- |
+| Benchmark (synthetic world, records, queries) | `namebridge/build/benchmark`, frozen seed 20261124 (`data/benchmark/FREEZE.json`) | frozen; all 9 realism checks pass |
+| Name-only baseline v0 (Jaro-Winkler, token blocking) | `benchmark/baseline.py` | recall@20 = 0.743 on the first 1,000 dev queries with a findable answer (0.789 on the 944 where the true person is in the pool) |
+| Sound comparison, one reading per name | `sound.py`, `benchmark/sound_eval.py` | recall@20 = 0.764 (vs 0.789 spelling) on the 944 queries: **does not beat spelling** |
+| Sound comparison, set of readings (up to 6 per name) | same | running (3 Dec); result to be added |
+| Access controls and audit log | `access.py` | tested on synthetic data; not a benchmark result |
+| Strict IPA check for pack sound fields | `ipa.py` | 33 existing problems pinned for the pack authors |
+
+## 2. Limits to state in the report
+
+- **Synthetic data only.** Names are generated from profiles and pack rules. Sound results are partly circular: by-ear errors in the benchmark were made by the same rules (see `TIMETABLE.md`, week 7).
+- **Birth year is treated as exact** in the benchmark and in the review page. Evidence that adults often do not know their birth year is in `RESEARCH_LOG.md` (3 Dec 2026). **Open gate G10** (professor). No result here uses age to decide a match.
+- **Look-alike pairs are not verifiable from the record** (12.5% agreement with the human check, 23 Nov 2026; `RESEARCH_LOG.md`). Report them as a separate stratum.
+- **Baseline is not CPIMS+.** The Double Metaphone version needs a decision on dependencies (not yet taken).
+- **Error costs (G4)** are the 26 Oct default until the professor answers.
+
+## 3. Targets (BENCHMARK_PROTOCOL §7)
+
+- Retrieval: recall@20 ≥ 0.95 (the name-only baseline is 0.74–0.79, so the system must add evidence beyond names).
+- Confirmation: precision ≥ 0.99 for adults, ≥ 0.999 for minors (dev), with abstention below it.
+
+## 4. Open decisions that affect the report
+
+- G4 (error costs), G10 (age and birth year), the look-alike reporting rule (DECISIONS_OPEN, due 7–11 Dec), dependency policy for Double Metaphone, Epitran and PanPhon.
+
+## 5. Next
+
+1. Add the set-of-readings result when the run finishes (`build/sound_eval_set_1000.json`).
+2. Decide the dependency question, then build the CPIMS+-style baseline.
+3. Week 8 evaluation (Splink or a stdlib equivalent) after the dependency decision.
