@@ -58,7 +58,7 @@ So far NameBridge uses only the Python standard library. Two pieces of the plan 
 *Resolved by the user (23 Nov 2026): the 26 Oct ratios are kept (search missed : wrong = 10 : 1, recall ≥ 0.95; adult wrong : missed = 10 : 1, precision ≥ 0.99; child 100 : 1, precision ≥ 0.999). Not approved by the professor, who was asked to study the reverse stress atlas. Detail: `G4_REVERSE_STRESS.md`, `RESEARCH_LOG.md` (23 Nov).*
 
 ### ~~Legal check — may Muslim names enter the graph?~~
-*Decided by the user (3 Dec 2026): Muslim names are included for now. Before publication (v0.1 or later), the user decides again whether they stay. The legal check (G5 condition 3) is still not done: it is a condition for the final publication decision, not for including the names in the work. Record: `RESEARCH_LOG.md`, 30 Nov (override) and 3 Dec.*
+*Decided by the user (3 Dec 2026): Muslim names are included for now. Before publication (v0.1 or later), the user decides again whether they stay. The legal research summary is in `docs/LEGAL_CHECK_MUSLIM_NAMES.md` (3 Dec 2026; not legal advice; a lawyer must confirm). The legal check (G5 condition 3) is still not done: it is a condition for the final publication decision, not for including the names in the work. Record: `RESEARCH_LOG.md`, 30 Nov (override) and 3 Dec.*
 
 ### ~~"When in doubt, stop" — is this the rule for every match decision?~~
 *Resolved by the user (23 Nov 2026) and implemented in `namebridge/src/namebridge/decision.py`, with tests (`tests/test_decision.py`). Any status other than strong evidence stops for a person; a child is never confirmed on names alone. Thresholds are set by the caller.*
