@@ -16,6 +16,7 @@ Standard library only. Synthetic data only this semester (SCOPE.md §4; DATA_RUL
 
 import hashlib
 import json
+import os
 from datetime import date
 from pathlib import Path
 
@@ -93,12 +94,38 @@ class CaseStore:
     """Synthetic CaseRecords with access checks. Each case is validated against the schema on
     the way in (namebridge.schema.case_graph); its names are the ObservedName nodes attached to it."""
 
-    def __init__(self, cases=(), log=None, today=None):
+    def __init__(self, cases=(), log=None, today=None, path=None):
+        """`path`: a JSON-lines file the cases are kept in. Loaded on start, rewritten on every change.
+        Every stored case is validated again on load, so a damaged file is refused, not used."""
         self.cases = {}
         self.log = log
         self.today = today
+        self.path = Path(path) if path else None
+        if self.path and self.path.exists():
+            for line in self.path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    case = json.loads(line)
+                    errors = validate_case_record(case)
+                    for name in case.get("observed_names", []):
+                        errors += validate_observed_name(name)
+                    if errors:
+                        raise ValueError(f"stored case {case.get('id')} fails the schema: " + "; ".join(errors))
+                    self.cases[case["id"]] = case
         for case in cases:
-            self.add(CASEWORKER_ADMIN, case)
+            if case["id"] not in self.cases:
+                self.add(CASEWORKER_ADMIN, case)
+
+    def _save(self):
+        """Rewrite the whole file atomically (write to a temp file, then replace), owner-only."""
+        if not self.path:
+            return
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.path.with_suffix(self.path.suffix + ".tmp")
+        with tmp.open("w", encoding="utf-8") as f:
+            for case in sorted(self.cases.values(), key=lambda c: c["id"]):
+                f.write(json.dumps(case, sort_keys=True, ensure_ascii=False) + "\n")
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, self.path)
 
     def _log(self, actor, action, case_id, purpose, outcome, reason=""):
         self.log.append({"at": _today(self.today).isoformat(), "actor": actor["id"], "role": actor["role"],
@@ -120,6 +147,7 @@ class CaseStore:
             self._log(actor, "add", case["id"], None, "refused", "id already exists")
             raise ValueError("duplicate case id")
         self.cases[case["id"]] = case
+        self._save()
         self._log(actor, "add", case["id"], None, "allowed", "protected route" if _is_protected(case) else "ordinary route")
 
     def _names(self, case):
@@ -168,6 +196,7 @@ class CaseStore:
             self._log(actor, "delete", case_id, None, "refused", "reason not allowed")
             raise AccessDenied("deletion reason must be one of " + ", ".join(sorted(DELETION_REASONS)))
         del self.cases[case_id]
+        self._save()
         self._log(actor, "delete", case_id, None, "allowed", reason)
 
     def purge_expired(self, actor):
@@ -179,6 +208,8 @@ class CaseStore:
         gone = sorted(cid for cid, c in self.cases.items() if _expired(c, today))
         for cid in gone:
             del self.cases[cid]
+        self._save()
+        for cid in gone:
             self._log(actor, "delete", cid, None, "allowed", "retention ended")
         self._log(actor, "purge", None, None, "allowed", f"{len(gone)} removed")
         return gone

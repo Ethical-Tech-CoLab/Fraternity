@@ -151,3 +151,25 @@ def test_deleted_content_is_not_in_the_log(store, tmp_path):
     raw = (tmp_path / "audit.jsonl").read_text(encoding="utf-8")
     assert "Havyarimana" not in raw
     assert verify_log(tmp_path / "audit.jsonl") == (True, None)
+
+
+def test_cases_survive_a_restart_and_deletions_are_kept(tmp_path):
+    path = tmp_path / "cases.jsonl"
+    log = AuditLog(tmp_path / "audit.jsonl")
+    s = CaseStore(log=log, today=TODAY, path=path)
+    s.add(CASEWORKER, case("c-ordinary", ["Havyarimana"]))
+    s.add(CASEWORKER, case("c-minor", ["Havyarimana"], flags=["minor"], route="protected", minor=True))
+    s.delete(CASEWORKER, "c-ordinary", "subject request")
+    again = CaseStore(log=log, today=TODAY, path=path)
+    assert set(again.cases) == {"c-minor"}  # the deletion is durable
+    assert again.search(CASEWORKER, "havyarimana") == []  # protected: never in an ordinary search
+    assert oct(path.stat().st_mode & 0o777) == "0o600"
+
+
+def test_a_damaged_stored_case_is_refused_on_load(tmp_path):
+    path = tmp_path / "cases.jsonl"
+    bad = case("c-bad", ["Havyarimana"])
+    bad["lawful_basis"] = "curiosity"
+    path.write_text(json.dumps(bad) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        CaseStore(log=AuditLog(tmp_path / "audit.jsonl"), today=TODAY, path=path)
