@@ -18,9 +18,9 @@
 
 ## 2. Look-alike pairs (due 7–11 Dec)
 - **What it is:** pairs of two different people who look alike in the records. They are the hard case, because a name alone cannot separate them.
-- **What we found on the new 300-pair set:** most look-alike pairs differ by **province** (59 of 60), not by name. Only **13 have the same name**. A reviewer who sees a different province may say "different" without checking the names, so a high score would show an easy cue, not the hard case.
-- **What we need:** (a) do you accept a different province as a visible difference for these pairs? (b) how should we report the result: as a separate group, with the 13 same-name pairs reported on their own?
-- **Status:** the new check is built and waiting for an answer from the user. Its result should be read with the 13 same-name pairs.
+- **What we found:** most look-alike pairs differ only by province (59 of 60), and only 13 have the same name. A different province is a weak clue: records can name a neighbouring province, a misspelled one, or a place from another period.
+- **Proposal from the student (for the professor):** count a different province only when the two regions are far apart (e.g. north and south of the DR Congo). With that rule, only a small part of the set would still count (in Rwanda: 6 of 22 pairs). Records flagged for a place or nationality error would not count. Needs an official region table for each country, which we do not have yet.
+- **What we need:** (a) which difference counts; (b) whether to build the region table first; (c) confirm that error-flagged records do not count. Also the reporting: a separate group, with the 13 same-name pairs reported on their own.
 
 ## 3. Error costs (G4): how bad is each kind of mistake? (decided by you, 23 Nov)
 - **What it is:** the system can make two kinds of mistake: missing a real relative, or wrongly linking two people. We need a ratio between them and a minimum accuracy.

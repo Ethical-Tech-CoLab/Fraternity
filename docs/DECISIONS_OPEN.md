@@ -34,6 +34,20 @@ We tried a fix that would make look-alikes differ on a visible field. It changes
 
 **What the professor decides:** (a) whether a different province counts as a visible difference for these pairs; (b) how to report the redo: a separate stratum, with the same-name pairs reported on their own.
 
+**Proposal from the user (3 Dec 2026):** a different province counts as a visible difference only when the two regions are far apart (e.g. north and south of the DR Congo), never for a misspelled, neighbouring or guessed province.
+
+**What the data shows (3 Dec 2026):**
+- Province names are not standardised across records. None of the 59 different-province pairs differs only by case or accents.
+- The generator sometimes replaces a province with another from the place list (record flag `place:other_period`), and sometimes a person's declared origin differs from the real one (`false_nationality`), so a Rwandan province can appear on a Burundian record. Both are simulated errors; the rule must not count them as evidence.
+- Of the 60 look-alike pairs, 22 have both provinces in Rwanda. Only 6 of those lie on opposite sides (north–south or east–west); 16 are neighbouring. For Burundi and the DR Congo there is no sourced region table, so distance cannot be measured yet.
+
+**Consequence:** with a "far apart" rule, most look-alike pairs would lose their visible difference, and only a small part of the set would count.
+
+**Decisions needed from the professor:** (a) which difference counts: opposite sides of the country, or a different large region; (b) whether to build a region table for each country from official sources first; (c) confirm that records flagged with a place or nationality error do not count as evidence.
+
+**Suggestion (student):** use official regions, leave out error-flagged records, and keep the separate-stratum report.
+
+
 ## Age and birth year — how do we record and compare it? (new, 3 Dec 2026, from the user)
 
 Many people do not know their exact date of birth, and an approximate or heaped age is common (`RESEARCH_LOG.md`, 3 Dec 2026). The benchmark and the review page currently treat birth years as exact.

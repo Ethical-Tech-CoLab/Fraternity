@@ -2427,3 +2427,7 @@ Researched with Tavily (web sources, not official texts read in full). Summary a
 ## 2026-12-03 — Sound comparison with a set of readings: result
 
 Set of readings (up to 6 per name, fewest confusion alternatives first), 944 dev queries with the answer in the pool, `build/sound_eval_set_1000.json`. recall@20: spelling 0.789, sound alone 0.764, average 0.782; recall@1: 0.623 / 0.614 / 0.626. The set of readings does not change the single-reading result (0.764). Limits as before: the benchmark's by-ear errors use the same rules, so the test is partly circular. Next step would need real ear-written names, which we do not have this semester.
+
+## 2026-12-03 — Look-alike pairs: province as a visible difference (user proposal)
+
+Proposal (user): a different province counts only when the regions are far apart. Check on the new 300-pair set: province strings are not standardised (no pair differs only in case or accents); the generator simulates place errors (`place:other_period`) and declared-origin errors (`false_nationality`); of 22 look-alike pairs with both provinces in Rwanda, 6 are on opposite sides (N–S or E–W) and 16 are neighbouring; Burundi and DR Congo have no sourced region table. Put to the professor in `DECISIONS_OPEN.md` and the brief, item 2.
