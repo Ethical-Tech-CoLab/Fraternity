@@ -61,7 +61,7 @@
       "burunga": 364,
       "gitega": 468
     },
-    "order_observed": "Nom (Kirundi name) column first, Prénoms (mostly Christian/French or Muslim given names) second; both in capitals"
+    "order_observed": "Nom (Kirundi name) column first, Prénoms (mostly Christian/French or [ocultado] given names) second; both in capitals"
   },
   "elements": {
     "nom": [

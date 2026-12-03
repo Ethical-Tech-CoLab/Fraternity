@@ -32,7 +32,7 @@
 - **Status:** requested by you on 23 Nov 2026 and implemented in `decision.py`, with tests. Thresholds are set by the caller, not in the code. No change is requested here.
 
 ## 5. Muslim names (decided by the user, 3 Dec)
-- **Decided:** the names are included for now. The final decision to keep or remove them is made before publication, by the user. The legal check (whether religion data is allowed) is still open and must be answered before that final decision.
+- **Decided:** the spelling variants are included for now; the final decision to keep them is made before publication, by the user. The project does not capture or show religion data, and hides it if it appears in a source. No legal advice is being taken.
 
 ## 6. Dependencies for the baseline
 - **What it is:** the project uses only Python's built-in tools. Two planned pieces may need an outside library: Double Metaphone (a phonetic matching method) and Splink (probabilistic linkage).

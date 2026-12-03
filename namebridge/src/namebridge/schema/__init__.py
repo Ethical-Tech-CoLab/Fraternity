@@ -16,7 +16,7 @@ import re
 # column "Ethnie"), Kirundi/Kinyarwanda and Swahili (RESEARCH_LOG.md, 28 Oct).
 # Long stems match anywhere in a field name; short words only as whole words,
 # so "trace" and "ordinal" pass.
-_STEMS = re.compile(r"ethni|tribe|tribal|tribu|clan|religio|caste", re.IGNORECASE)
+_STEMS = re.compile(r"ethni|tribe|tribal|tribu|clan|religio|caste|faith|muslim|musulman|islam", re.IGNORECASE)
 # Ordinary words that contain a stem ("dis-tribu-tion", "at-tribu-te"): removed
 # before the stem search, so they no longer cause false positives (found 9 Nov
 # 2026, when a profile's "token_count_distribution" was rejected).
