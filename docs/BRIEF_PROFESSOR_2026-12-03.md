@@ -26,7 +26,7 @@
 ## 3. Error costs (G4): how bad is each kind of mistake?
 - **What it is:** the system can make two kinds of mistake: missing a real relative, or wrongly linking two people. We need a ratio between them and a minimum accuracy.
 - **What we use now:** the ratios we chose on 26 Oct, until you answer. A change means regenerating the benchmark.
-- **What we need:** approve or change the ratios and the minimum accuracy.
+- **Status:** decided by you on 23 Nov 2026 (the 26 Oct ratios are kept, `RESEARCH_LOG.md`). Not yet approved by the professor. No change is requested here; the professor's approval is pending.
 
 ## 4. "When in doubt, stop" (23 Nov)
 - **What it is:** a rule in the code: if the evidence is not strong, the system stops and a person decides. A child is never confirmed on names alone.
