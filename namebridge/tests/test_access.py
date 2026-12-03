@@ -173,3 +173,19 @@ def test_a_damaged_stored_case_is_refused_on_load(tmp_path):
     path.write_text(json.dumps(bad) + "\n", encoding="utf-8")
     with pytest.raises(ValueError):
         CaseStore(log=AuditLog(tmp_path / "audit.jsonl"), today=TODAY, path=path)
+
+
+def test_reviewer_sees_only_the_minimum_and_sensitive_fields_open_one_by_one(tmp_path):
+    s = CaseStore(log=AuditLog(tmp_path / "audit.jsonl"), today=TODAY)
+    c = case("c-ord2", ["Havyarimana"])
+    c["contacts"] = [{"phone": "000-synthetic"}]
+    s.add(CASEWORKER, c)
+    view = s.view_minimum(ADVOCATE, "c-ord2", "tracing")
+    assert "contacts" not in view and view["names"] == ["Havyarimana"]
+    with pytest.raises(AccessDenied):
+        s.open_sensitive(ADVOCATE, "c-ord2", "contacts", "tracing", "needed")
+    with pytest.raises(AccessDenied):
+        s.open_sensitive(CASEWORKER, "c-ord2", "contacts", "tracing", "   ")  # a reason is required
+    assert s.open_sensitive(CASEWORKER, "c-ord2", "contacts", "tracing", "confirm the family contact")
+    raw = (tmp_path / "audit.jsonl").read_text(encoding="utf-8")
+    assert '"action": "open"' in raw and "000-synthetic" not in raw  # logged, the value is not

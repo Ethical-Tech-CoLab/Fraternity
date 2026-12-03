@@ -213,3 +213,50 @@ class CaseStore:
             self._log(actor, "delete", cid, None, "allowed", "retention ended")
         self._log(actor, "purge", None, None, "allowed", f"{len(gone)} removed")
         return gone
+
+
+# Progressive disclosure (CONCEPT-IDEA §8 control 8): a reviewer first sees the minimum needed to
+# judge a match. Sensitive fields open one at a time, only for a caseworker, with a reason, and
+# every opening is logged. The field names are the ones this module knows to be sensitive.
+MINIMUM_FIELDS = ("id", "route", "protected_flags", "sharing", "retain_until")
+SENSITIVE_FIELDS = {"contacts", "locations", "documents", "relatives", "photo_ref", "notes"}
+
+
+def _minimum(case):
+    names = [n["observed_full_name"] for n in case.get("observed_names", [])]
+    return {**{f: case[f] for f in MINIMUM_FIELDS if f in case}, "names": names}
+
+
+def _view_minimum(self, actor, case_id, purpose):
+    """Minimum view of one case (what a reviewer sees first). Logged. Sensitive fields are not included."""
+    case = self.cases.get(case_id)
+    if case is None or purpose not in PURPOSES or actor["role"] not in ORDINARY_READERS | PROTECTED_READERS:
+        self._log(actor, "view", case_id, purpose, "refused", "no such case, role or purpose")
+        raise AccessDenied("this view is not allowed")
+    if _is_protected(case) and actor["role"] not in PROTECTED_READERS:
+        self._log(actor, "view", case_id, purpose, "refused", "role not allowed for this route")
+        raise AccessDenied("this role cannot view this case")
+    if _expired(case, _today(self.today)):
+        self._log(actor, "view", case_id, purpose, "refused", "retention period ended")
+        raise AccessDenied("this case has passed its retention date")
+    self._log(actor, "view", case_id, purpose, "allowed", "minimum")
+    return _minimum(case)
+
+
+def _open_sensitive(self, actor, case_id, field, purpose, reason):
+    """Open one sensitive field. Caseworker only, with an allowed purpose and a written reason."""
+    case = self.cases.get(case_id)
+    ok = (case is not None and field in SENSITIVE_FIELDS and purpose in PURPOSES
+          and actor["role"] == "caseworker" and reason and reason.strip())
+    if not ok:
+        self._log(actor, "open", case_id, purpose, "refused", f"field {field!r}: needs caseworker, purpose and reason")
+        raise AccessDenied("this field cannot be opened")
+    if _expired(case, _today(self.today)):
+        self._log(actor, "open", case_id, purpose, "refused", "retention period ended")
+        raise AccessDenied("this case has passed its retention date")
+    self._log(actor, "open", case_id, purpose, "allowed", f"field {field}: {reason.strip()[:120]}")
+    return case.get(field)
+
+
+CaseStore.view_minimum = _view_minimum
+CaseStore.open_sensitive = _open_sensitive
