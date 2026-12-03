@@ -9,9 +9,11 @@ One page. Each item says what changed, what we did in the meantime, and what we 
 - **We need:** accept or change the rule. If accepted, the benchmark is regenerated, re-frozen and re-checked by a human.
 
 ## 2. Look-alike pairs (DECISIONS_OPEN, due 7–11 Dec)
-- Human check: 12.5% agreement on the look-alike pairs, because the "different" label depends on hidden IDs.
-- **Options:** (a) report them as a separate stratum, not counted as right or wrong; (b) rebuild them with a visible difference (which needs item 1 first).
-- **We need:** the reporting rule for the v0.1 report.
+- Human check of the first set: 12.5% agreement on the look-alike pairs, because the "different" label depends on hidden IDs.
+- **Redo, already built:** the look-alike pairs now differ on something a caseworker can see (another province, a changed name or sex, or birth years 3+ apart for homonyms). A new 300-pair check on this set is ready and unanswered: https://claude.ai/artifact/Pc1vSb23Nb9G3ACpf4eyWs (commit `1ff726c`; frozen seed 20261124).
+- **Caveat:** the "birth years 3+ apart" rule depends on exact birth years, which is item 1 (G10). So the redo should wait for item 1, or the page should be answered with that limit in mind.
+- **Options:** (a) report look-alikes as a separate stratum, not counted as right or wrong, and do not use the new check; (b) answer the new check after item 1 is decided.
+- **We need:** the reporting rule for the v0.1 report, and your view on whether to use the redo.
 
 ## 3. Error costs (G4, open since 26 Oct)
 - We use the 26 Oct ratios until you answer. Reverse stress draft: `G4_REVERSE_STRESS.md`.
