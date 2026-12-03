@@ -64,7 +64,7 @@ So far NameBridge uses only the Python standard library. Two pieces of the plan 
 ## Resolved (struck through; kept for the record)
 
 ### ~~G4 — Cost of errors~~
-*Resolved by the user (23 Nov 2026): the 26 Oct ratios are kept (search missed : wrong = 10 : 1, recall ≥ 0.95; adult wrong : missed = 10 : 1, precision ≥ 0.99; child 100 : 1, precision ≥ 0.999). Not approved by the professor, who was asked to study the reverse stress atlas. Detail: `G4_REVERSE_STRESS.md`, `RESEARCH_LOG.md` (23 Nov).*
+*Resolved by the user (23 Nov 2026; considered resolved on 3 Dec 2026, no professor approval needed): the 26 Oct ratios are kept (search missed : wrong = 10 : 1, recall ≥ 0.95; adult wrong : missed = 10 : 1, precision ≥ 0.99; child 100 : 1, precision ≥ 0.999). Not approved by the professor, who was asked to study the reverse stress atlas. Detail: `G4_REVERSE_STRESS.md`, `RESEARCH_LOG.md` (23 Nov).*
 
 ### ~~Legal check — may Muslim names enter the graph?~~
 *Decided by the user (3 Dec 2026): Muslim names are included for now. Before publication (v0.1 or later), the user decides again whether they stay. Decision (user, 3 Dec 2026): no legal advice is being taken; the project does not capture or show religion data, and hides it if it appears in a source (`RESEARCH_LOG.md`, 3 Dec). The research summary is in `docs/LEGAL_CHECK_MUSLIM_NAMES.md`. The legal check (G5 condition 3) is still not done: it is a condition for the final publication decision, not for including the names in the work. Record: `RESEARCH_LOG.md`, 30 Nov (override) and 3 Dec.*
