@@ -11,6 +11,7 @@ Status: **draft, not a result.** Built as results come in. The final report is w
 | Sound comparison, one reading per name | `sound.py`, `benchmark/sound_eval.py` | recall@20 = 0.764 (vs 0.789 spelling) on the 944 queries: **does not beat spelling** |
 | Sound comparison, set of readings (up to 6 per name) | same | 944 queries in pool: recall@20 = 0.764 for sound alone, 0.789 for spelling, 0.782 for the average. Recall@1: 0.614 sound, 0.623 spelling. **No gain from the set of readings.** By ear: 0.774 / 0.802 / 0.795. Self or document: 0.687 / 0.696 / 0.687 |
 | Probabilistic name-and-sex score (week 8, stdlib; parameters from train only; no age) | `score.py`, `benchmark/score_eval.py` | same 944 queries: recall@20 = 0.796 vs 0.789 for Jaro-Winkler alone (about 6 queries; not a clear gain). Recall@1: 0.629 vs 0.623. Same-person pairs agree on the name only 49% of the time (m = 0.49) |
+| Probabilistic score + sound (week 8) | `score.py`, `score_eval.py` | same 944 queries: recall@20 = 0.796 (same as name-and-sex score), recall@1 = 0.632 vs 0.629 without sound and 0.623 for Jaro-Winkler. **Sound adds almost nothing** (one reading per name; the m for sound is 0.45) |
 | Access controls and audit log | `access.py` | tested on synthetic data; not a benchmark result |
 | Strict IPA check for pack sound fields | `ipa.py` | 33 existing problems pinned for the pack authors |
 

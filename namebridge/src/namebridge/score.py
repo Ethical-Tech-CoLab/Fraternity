@@ -57,7 +57,37 @@ def _tf(params, name):
     return max(params["name_counts"].get(fold(name), 0), 1) / params["n"]
 
 
-def weight(params, query, record):
+SOUND_AGREE = 0.9  # sound similarity (sound.py) at or above this counts as agreement
+
+
+def estimate_sound(params, train_records, packs, seed=1, pairs=20000):
+    """Adds m_sound and u_sound, estimated like the name, using the record's own language pack."""
+    from namebridge.sound import sound_similarity
+    rng = random.Random(seed)
+    by_person = {}
+    for r in train_records:
+        by_person.setdefault(r["person"], []).append(r)
+    same = [(a, b) for recs in by_person.values() for a, b in zip(recs, recs[1:])]
+    rng.shuffle(same)
+    same = same[:pairs]
+    rand = [(rng.choice(train_records), rng.choice(train_records)) for _ in range(pairs)]
+    rand = [(a, b) for a, b in rand if a["person"] != b["person"]]
+
+    def agree(a, b):
+        pack = packs.get(a.get("claimed_origin"))
+        if pack is None:
+            return None
+        return sound_similarity(a["name"], b["name"], pack) >= SOUND_AGREE
+
+    s = [x for x in (agree(a, b) for a, b in same) if x is not None]
+    u = [x for x in (agree(a, b) for a, b in rand) if x is not None]
+    params["m_sound"] = (sum(s) + 1) / (len(s) + 2)
+    params["u_sound"] = (sum(u) + 1) / (len(u) + 2)
+    params["packs"] = packs
+    return params
+
+
+def weight(params, query, record, use_sound=False):
     """Log-likelihood weight in bits: higher means more evidence that the two are the same person."""
     w = 0.0
     sim = jaro_winkler(fold(query["name"]), fold(record["name"]))
@@ -73,4 +103,11 @@ def weight(params, query, record):
             w += math.log2(params["m_sex"] / params["u_sex"])
         else:
             w += math.log2((1 - params["m_sex"]) / (1 - params["u_sex"]))
+    if use_sound and "m_sound" in params:
+        from namebridge.sound import sound_similarity
+        pack = params["packs"].get(record.get("claimed_origin"))
+        if pack is not None:
+            agree = sound_similarity(query["name"], record["name"], pack, writer_b=record.get("writer_language")) >= SOUND_AGREE
+            ms, us = params["m_sound"], params["u_sound"]
+            w += math.log2(ms / us) if agree else math.log2((1 - ms) / (1 - us))
     return w
