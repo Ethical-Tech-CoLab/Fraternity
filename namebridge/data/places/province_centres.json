@@ -270,6 +270,51 @@
    "lon": 29.83056,
    "source": "https://assets.publishing.service.gov.uk/media/68b99685b0a373a01819fe3c/Burundi_Toponymic_Factfile.pdf",
    "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)"
+  },
+  {
+   "country": "CD",
+   "province": "Tshuapa",
+   "admin_centre": "Boende",
+   "lat": -0.28167,
+   "lon": 20.88056,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "RW",
+   "province": "Eastern Province",
+   "admin_centre": "Rwamagana",
+   "lat": -1.94861,
+   "lon": 30.43472,
+   "source": "https://assets.publishing.service.gov.uk/media/679903cd636f8db3c270713e/Rwanda_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)"
+  },
+  {
+   "country": "RW",
+   "province": "Northern Province",
+   "admin_centre": "Byumba",
+   "lat": -1.57639,
+   "lon": 30.0675,
+   "source": "https://assets.publishing.service.gov.uk/media/679903cd636f8db3c270713e/Rwanda_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)"
+  },
+  {
+   "country": "RW",
+   "province": "Western Province",
+   "admin_centre": "Kibuye",
+   "lat": -2.05972,
+   "lon": 29.34833,
+   "source": "https://assets.publishing.service.gov.uk/media/679903cd636f8db3c270713e/Rwanda_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)"
+  },
+  {
+   "country": "RW",
+   "province": "Southern Province",
+   "admin_centre": "Nyanza",
+   "lat": -2.34556,
+   "lon": 29.74833,
+   "source": "https://assets.publishing.service.gov.uk/media/679903cd636f8db3c270713e/Rwanda_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)"
   }
  ]
 }
