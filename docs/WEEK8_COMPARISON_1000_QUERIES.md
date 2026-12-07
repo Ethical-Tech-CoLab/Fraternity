@@ -77,3 +77,24 @@ Reading:
 - **Open:** Splink uses the same name and sex fields as the score and still ranks worse at the top. The reproducibility is fixed, but the cause of this gap is not explained yet (ranking within equal weights, and how the score combines name and sex).
 - Province was not run on test (low confidence; see `REGION_TABLE_STATUS.md`).
 - Synthetic data only; no age or birth year in any method (G10 open).
+
+
+## Why Splink ranks worse at the top (diagnosis, 7 Dec 2026)
+The gap with the score was not the candidate pool (the true person is in Splink's pool in 9 of 10 checked queries), and not the term-frequency adjustment (the score gives 0.594 with it and 0.595 without it, dev).
+
+The cause is in the learned name weights:
+- The "no agreement" level (ELSE) got **m = 0**, so its weight goes to minus infinity. Candidates with distant spellings all fall to the bottom, and the true person can be lost among them.
+- The m values were **not monotone** (m at similarity >= 0.95 was 0.007, while m at >= 0.8 was 0.54), because EM was run with blocking on the first token and on the phonetic code. That blocking only keeps pairs that already share one of those, which biases m.
+
+Test on dev (1,000 queries, same protocol):
+
+| Setting | @1 | @5 | @10 |
+| --- | --- | --- | --- |
+| EM for m (adopted at the moment; 5 levels) | 0.426 | 0.594 | 0.693 |
+| Term-frequency adjustment on the name (EM) | 0.313 | 0.394 | 0.466 |
+| m estimated from labelled train pairs (5 levels) | **0.565** | **0.684** | **0.726** |
+
+- The term-frequency result is a warning: it makes the Splink run worse, so it is not adopted.
+- The labelled-m result is close to the score on dev (0.594 at @1). It is not yet a result on test.
+- **Not adopted.** This is a second choice made on dev. Using the test split again would be a second look at it. Its final number needs a decision on whether to use the test split once more.
+- The label-based estimate in Splink itself failed (an SQL error in the library), so the m values were computed directly from the labelled train pairs and written into the model.
