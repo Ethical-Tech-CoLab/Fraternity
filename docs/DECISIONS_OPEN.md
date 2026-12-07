@@ -7,6 +7,10 @@
 
 ---
 
+## Deferred: look-alike pairs (province rule and reporting of the 13 same-name pairs)
+
+The professor's decision is deferred (7 Dec 2026) until the structure exists: (1) an official region table for Rwanda, Burundi and DR Congo, with sources; (2) a record flag for place or nationality errors; (3) the rule implemented and tested. Questions when the time comes: which difference counts (opposite sides of the country, or a different large region); whether error-flagged records are excluded; and how the 13 same-name pairs are reported (`LOOKALIKE` see `EVALUATION_REPORT_v0.1_DRAFT.md`, section 5).
+
 ## Resolved (struck through; kept for the record)
 ### ~~Age and birth year (G10)~~
 *Answered by the professor, as reported by the user (7 Dec 2026): an age from an AI model or an estimate is always held at **low confidence**. It rises only with a document or other proof of age. The confidence level is stored with each value. Written confirmation to be filed.*
