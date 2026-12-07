@@ -329,6 +329,8 @@ Plan (all items done 26 Oct):
 - **Done when:** the baseline runs on the benchmark and gives results; the access log records every read of case data; a flagged synthetic case never appears in an ordinary search.
 
 ### Week 8 — 7–11 Dec: model and evaluation (phase 2)
+**Status (7 Dec 2026, closed for the report):** the methods were run and compared on the frozen benchmark (`docs/WEEK8_COMPARISON_1000_QUERIES.md`, `docs/EVALUATION_REPORT_v0.1_DRAFT.md` §4b and §10). Done: name-only, CPIMS-style (best on test at @1 and @10), name and sex score, sound layer, alignment score (new; below CPIMS-style), Splink (reproducible; weakest at @1, cause diagnosed, variant not confirmed). Paired tests done on dev and on test. Found and fixed: id tie-break leak. **Still open:** Splink variant with labelled m (not confirmed); graph features; calibration and thresholds; full evaluation with slices per language and fairness; commercial option.
+
 
 - **Splink** with name, age or date, place and family evidence; term-frequency adjustments (§5.6).
 - **Graph features:** add graph-derived comparisons, and make sure one graph path isn't counted twice.
