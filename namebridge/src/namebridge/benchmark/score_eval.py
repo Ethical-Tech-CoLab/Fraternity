@@ -32,7 +32,7 @@ def _rows(build):
     return out
 
 
-def evaluate(build, limit=1000):
+def evaluate(build, limit=1000, split="dev"):
     build = Path(build)
     rows = _rows(build)
     train = [r for r in rows.values() if r["split"] == "train"]
@@ -40,7 +40,7 @@ def evaluate(build, limit=1000):
     packs = {k: _json.loads((_P(__file__).resolve().parents[3] / "data" / "packs" / f"{v}.json").read_text(encoding="utf-8"))
              for k, v in {"RW": "rw-kiny-2026.1", "BI": "bi-kirundi-2026.1", "CD": "cd-swc-ln-2026.1"}.items()}
     params = estimate_sound(params, train, packs)
-    dev = [r for r in rows.values() if r["split"] == "dev"]
+    dev = [r for r in rows.values() if r["split"] == split]
     person_records = defaultdict(set)
     for r in dev:
         person_records[r["person"]].add(r["record_id"])
@@ -51,7 +51,7 @@ def evaluate(build, limit=1000):
     gold_q = {q["query_id"]: q for q in _read(build / "gold" / "queries.jsonl")}
     public_q = {q["query_id"]: q for q in _read(build / "public" / "queries.jsonl")}
     queries = [qid for qid, g in sorted(gold_q.items())
-               if g.get("split") == "dev" and g["expected"] == "found" and g["sought_person"] in person_records]
+               if g.get("split") == split and g["expected"] == "found" and g["sought_person"] in person_records]
     queries = queries[:limit]
 
     hits = {"jw": {k: 0 for k in KS}, "score": {k: 0 for k in KS}, "score_sound": {k: 0 for k in KS}}
@@ -88,7 +88,7 @@ def evaluate(build, limit=1000):
 
 def main(argv):
     opt = lambda flag, default=None: argv[argv.index(flag) + 1] if flag in argv else default
-    print(json.dumps(evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000))), ensure_ascii=False, indent=2))
+    print(json.dumps(evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000)), opt("--split", "dev")), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

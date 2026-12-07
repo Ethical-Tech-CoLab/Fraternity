@@ -51,13 +51,13 @@ def score(query_codes, record_codes):
     return total / (EXACT_BOOST * len(query_codes))
 
 
-def evaluate(build, limit=1000):
+def evaluate(build, limit=1000, split="dev"):
     build = Path(build)
     gold_r = {r["record_id"]: r for r in _read(build / "gold" / "records.jsonl")}
     public_r = {r["record_id"]: r for r in _read(build / "public" / "records.jsonl")}
     gold_q = {q["query_id"]: q for q in _read(build / "gold" / "queries.jsonl")}
     public_q = {q["query_id"]: q for q in _read(build / "public" / "queries.jsonl")}
-    dev = [rid for rid, g in gold_r.items() if g["split"] == "dev" and g["searchable"]]
+    dev = [rid for rid, g in gold_r.items() if g["split"] == split and g["searchable"]]
     person_records = defaultdict(set)
     for rid in dev:
         person_records[gold_r[rid]["person"]].add(rid)
@@ -69,7 +69,7 @@ def evaluate(build, limit=1000):
             for c in toks:
                 by_code[c].add(rid)
     queries = [qid for qid, g in sorted(gold_q.items())
-               if g.get("split") == "dev" and g["expected"] == "found" and g["sought_person"] in person_records]
+               if g.get("split") == split and g["expected"] == "found" and g["sought_person"] in person_records]
     queries = queries[:limit]
     hits = {k: 0 for k in KS}
     used = 0
@@ -92,7 +92,7 @@ def evaluate(build, limit=1000):
 
 def main(argv):
     opt = lambda flag, default=None: argv[argv.index(flag) + 1] if flag in argv else default
-    print(json.dumps(evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000))), ensure_ascii=False, indent=2))
+    print(json.dumps(evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000)), opt("--split", "dev")), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

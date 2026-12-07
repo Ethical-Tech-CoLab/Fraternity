@@ -57,7 +57,7 @@ def _settings(link_type, use_province):
                            retain_intermediate_calculation_columns=False)
 
 
-def evaluate(build, limit=1000, use_province=True):
+def evaluate(build, limit=1000, use_province=True, split="dev"):
     build = Path(build)
     gold_r = {r["record_id"]: r for r in _read(build / "gold" / "records.jsonl")}
     public_r = {r["record_id"]: r for r in _read(build / "public" / "records.jsonl")}
@@ -70,7 +70,7 @@ def evaluate(build, limit=1000, use_province=True):
                 "province": p.get("province_of_origin") or None, "person": gold_r[rid]["person"]}
 
     train_rows = [rec_row(rid) for rid, g in gold_r.items() if g["split"] == "train" and g["searchable"]]
-    dev_ids = [rid for rid, g in gold_r.items() if g["split"] == "dev" and g["searchable"]]
+    dev_ids = [rid for rid, g in gold_r.items() if g["split"] == split and g["searchable"]]
     dev_rows = [rec_row(rid) for rid in dev_ids]
     person_records = defaultdict(set)
     for r in dev_rows:
@@ -85,7 +85,7 @@ def evaluate(build, limit=1000, use_province=True):
     trainer.training.estimate_parameters_using_expectation_maximisation(block_on("dm_first"))
 
     queries = [qid for qid, g in sorted(gold_q.items())
-               if g.get("split") == "dev" and g["expected"] == "found" and g["sought_person"] in person_records]
+               if g.get("split") == split and g["expected"] == "found" and g["sought_person"] in person_records]
     queries = queries[:limit]
     q_rows = []
     for qid in queries:
@@ -133,7 +133,7 @@ def evaluate(build, limit=1000, use_province=True):
 
 def main(argv):
     opt = lambda flag, default=None: argv[argv.index(flag) + 1] if flag in argv else default
-    result = evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000)), "--no-province" not in argv)
+    result = evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000)), "--no-province" not in argv, opt("--split", "dev"))
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
