@@ -13,6 +13,7 @@ from namebridge.alignment import align_score, learn
 from namebridge.benchmark.baseline import KS, _read, _tokens, build_index
 from namebridge.score import estimate
 from namebridge.similarity import fold
+from namebridge.tiebreak import neutral
 
 
 def evaluate(build, limit=1000, split="dev"):
@@ -49,7 +50,7 @@ def evaluate(build, limit=1000, split="dev"):
             if qsex and sex[rid]:
                 s += math.log2(params["m_sex"] / params["u_sex"]) if qsex == sex[rid] else math.log2((1 - params["m_sex"]) / (1 - params["u_sex"]))
             scored.append((s, rid))
-        ranked = [rid for _, rid in sorted(scored, key=lambda c: (-c[0], str(c[1])))]
+        ranked = [rid for _, rid in sorted(scored, key=lambda c: (-c[0], neutral(q, c[1])))]
         truth = pr[gold_q[q]["sought_person"]]
         for k in KS:
             if truth & set(ranked[:k]):

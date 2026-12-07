@@ -36,13 +36,17 @@ def build_index(records):
     return index
 
 
+from namebridge.tiebreak import neutral
+
+
 def rank(query_name, records, index, k=20):
     """Top-k record ids by Jaro-Winkler, among records sharing a token with the query."""
     q = fold(query_name)
     candidates = set()
     for tok in _tokens(query_name):
         candidates.update(index.get(tok, ()))
-    scored = sorted(((jaro_winkler(q, fold(records[i][2])), records[i][0]) for i in candidates), reverse=True)
+    scored = sorted(((jaro_winkler(q, fold(records[i][2])), neutral(query_name, records[i][0])), records[i][0]) for i in candidates)
+    scored.sort(key=lambda s: (-s[0][0], s[0][1]))
     return [rid for _, rid in scored[:k]]
 
 

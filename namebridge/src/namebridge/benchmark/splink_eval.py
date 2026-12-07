@@ -23,6 +23,7 @@ from splink import comparison_library as cl
 
 from namebridge.benchmark.baseline import KS, _read
 from namebridge.similarity import fold
+from namebridge.tiebreak import neutral
 
 
 _DEBUG = False
@@ -121,7 +122,7 @@ def evaluate(build, limit=1000, use_province=True, split="dev"):
         cands = by_query.get(qid, [])
         used += 1  # every query in the fixed list counts
         # ties broken by record id: the order of rows returned by DuckDB is not fixed between runs
-        ranked = [rid for _, rid in sorted(cands, key=lambda c: (-c[0], str(c[1])))]
+        ranked = [rid for _, rid in sorted(cands, key=lambda c: (-c[0], neutral(qid, c[1])))]
         for k in KS:
             if truth & set(ranked[:k]):
                 hits[k] += 1

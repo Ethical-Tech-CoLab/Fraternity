@@ -131,3 +131,18 @@ Approved by the user. Same protocol: first 1,000 test queries, frozen benchmark,
 - It is below the CPIMS+-style method at @5 (0.684 against 0.737) and @10 (0.721 against 0.779). The intervals of recall@10 do not overlap.
 - So the alignment score is a reasonable method, not the best one. The CPIMS+-style method remains the best on test at @5 and @10.
 - Not established: whether the alignment score beats the score or CPIMS+ at @1, without a paired test on the same queries.
+
+
+## Correction: neutral tie-break (7 Dec 2026, dev, two hash seeds each, identical)
+| Method | recall@1 (dev) | recall@10 (dev) | Earlier value (id tie-break, invalid) |
+| --- | --- | --- | --- |
+| Name-only (Jaro-Winkler) | 0.593 | 0.704 | 0.575 |
+| CPIMS-style, Double Metaphone | 0.624 | 0.765 | 0.630 to 0.682 depending on tie order |
+| Name and sex score | 0.598 | 0.711 | 0.594 to 0.617 |
+| Alignment score (new) | 0.604 | 0.718 | 0.618 |
+| Splink, name and sex, 5 levels | 0.376 | 0.672 | 0.396 |
+| Splink, with province, 5 levels | 0.475 | 0.723 | 0.505 |
+
+- The leak favoured the methods differently, so the earlier ranking is not reliable. On dev, with neutral ties, CPIMS-style is best at @1, and the alignment score is below it.
+- The 5-level choice for Splink, the test confirmation of it, and the alignment score's "gain over the score" were all made with the leaking tie-break. They must be checked again with the neutral one.
+- Splink's m-by-labels variant (0.565 on dev) was measured with the leaking tie-break too; it must be measured again.
