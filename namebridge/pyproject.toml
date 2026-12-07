@@ -13,6 +13,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+research = ["splink>=4,<5", "metaphone>=0.6"]  # approved by the professor 7 Dec 2026
 
 [tool.setuptools.packages.find]
 where = ["src"]

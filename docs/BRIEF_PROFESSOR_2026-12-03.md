@@ -41,3 +41,9 @@
 - **What we need:** yes or no to outside libraries for the research version. Our suggestion: built-in tools for the core, an outside library only for the comparison baseline.
 
 A timeline of everything done so far is in `docs/TIMELINE_SO_FAR.md`.
+
+## Update (7 Dec 2026): the professor's answers, as reported by the user
+1. **Age (G10):** an AI-model or estimated age is always low confidence; a document or other proof raises it.
+2. **Province and confidence:** confidence starts low and rises with validation; Splink is the tool.
+3. **Dependencies:** Splink and Double Metaphone approved; implementation starts now.
+
