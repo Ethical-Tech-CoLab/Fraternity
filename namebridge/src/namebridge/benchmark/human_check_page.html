@@ -201,6 +201,9 @@ function renderCard(el, r, letter, other) {
   const dl = document.createElement("dl");
   row(dl, "Recorded", r.record_year);
   row(dl, "Sex", r.sex === "F" ? "female" : r.sex === "M" ? "male" : null);
+  if (r.sex && other.sex) {
+    dl.lastElementChild.append(badge(r.sex === other.sex ? "SAME" : "different", r.sex === other.sex));
+  }
   ageRow(dl, r.age_or_birth);
   const ia = ageInterval(r.age_or_birth), ib = ageInterval(other.age_or_birth);
   if (ia && ib) {
