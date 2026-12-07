@@ -7,7 +7,7 @@ All methods on the **same 1,000 dev queries** (first 1,000 queries with a findab
 | Jaro-Winkler (token pool) | 0.575 | 0.666 | 0.697 | 0.743 |
 | Name and sex score | 0.594 | 0.677 | 0.707 | 0.751 |
 | Name, sex and sound score | 0.597 | 0.678 | 0.707 | 0.751 |
-| Sound alone | - | - | - | - |
+| Sound alone (one reading) | 0.582 | 0.664 | 0.688 | 0.721 |
 | CPIMS-style, Double Metaphone | 0.641 | 0.737 | 0.777 | 0.814 |
 | Splink, with province | 0.601 | 0.693 | 0.724 | 0.771 |
 | Splink, without province | 0.570 | 0.651 | 0.701 | 0.753 |
