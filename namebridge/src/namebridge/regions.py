@@ -12,8 +12,10 @@ EARTH_KM = 6371.0
 
 
 def load_centres(path=CENTRES):
+    """Keyed by (country, province name, period). Period is "current" or "pre2025"; the same name can
+    exist in both (Gitega, Bujumbura), so period is part of the key."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    return {(u["country"], u["province"].casefold()): u for u in data["units"]}
+    return {(u["country"], u["province"].casefold(), u["period"]): u for u in data["units"]}
 
 
 def haversine_km(a, b):
@@ -22,11 +24,12 @@ def haversine_km(a, b):
     return 2 * EARTH_KM * math.asin(math.sqrt(h))
 
 
-def province_distance_km(country, prov_a, prov_b, centres=None):
-    """Kilometres between two current provinces of one country, or None if either is unknown."""
+def province_distance_km(country, prov_a, prov_b, period="current", centres=None):
+    """Kilometres between two provinces of one country in one period, or None if either is unknown.
+    Never mixes periods: a pre-2025 province is not compared with a current one here."""
     centres = centres or load_centres()
-    a = centres.get((country, prov_a.casefold()))
-    b = centres.get((country, prov_b.casefold()))
+    a = centres.get((country, prov_a.casefold(), period))
+    b = centres.get((country, prov_b.casefold(), period))
     if a is None or b is None:
         return None
     return haversine_km(a, b)
