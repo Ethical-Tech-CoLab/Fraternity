@@ -14,8 +14,9 @@ The rule for look-alike pairs needs the distance between two provinces. The deci
 - **Kigali City:** a city, not a province; the rule must decide how to treat it (open).
 - **The older Burundi provinces** (18, before 2025). Checked 7 Dec 2026:
   - **Confirmed:** the 18 names and their chefs-lieux (CIA World Factbook archive, editions 2014-2024; Statoids; French Wikipedia table, a pointer only). The mapping from each old province to the 2025 province is in namebridge/data/places/places-2026.1.json (sources bi-breaking, bi-cia, bi-law-2023; 2025 merges, with partial flags where a province was split).
-  - **Missing:** coordinates for the 18 old centres. The PCGN 2025 factfile lists only the five new provinces. No official source with these coordinates was found in one search. Options: the OCHA COD-AB 2017 dataset (version 01, 18 provinces), if its attribute table has centres; or use the new province for each old one, which loses precision where the merge was partial.
-  - **Decision for now:** a record from before 2025 is mapped to its 2025 province through the existing mapping, and flagged as coarse. No coordinates are invented.
+  - **Coordinates (added 7 Dec):** 18 polygon centroids from the OCHA COD-AB Burundi admin 1 file (2016 release, HDX). These are geometric centres of the 2016 polygons, not administrative centres, so they are tagged `basis: centroid`. They are close enough for a distance threshold of tens of kilometres, but not exact.
+  - **Period:** each entry has a period (`current` or `pre2025`). Distances are computed only within one period, so Gitega before and after 2025 are different records.
+  - **Still open:** Kigali City is not in the table; the 2016 file is the only source for the old provinces, so it cannot be checked against a second official source yet.
 - **The threshold** (what counts as "far"): not set. It is a parameter for the rule, to be decided with the professor.
 - **Error flags** on records (place from another period; nationality changed): not yet used by the rule.
 

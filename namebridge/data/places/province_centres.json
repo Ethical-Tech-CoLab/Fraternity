@@ -1,5 +1,5 @@
 {
- "description": "Administrative centre of each current province (official gazetteer, UK PCGN factfiles). Used only to measure the distance between two provinces. Rwanda not yet added.",
+ "description": "Province centres used only to measure the distance between two provinces of the same country and period. Two bases: administrative centre (PCGN factfiles, 2023/2025) for current provinces, polygon centroid (OCHA COD-AB 2016) for the 18 pre-2025 Burundi provinces. Rwanda included (PCGN 2025). Kigali City not included (a city).",
  "units": [
   {
    "country": "CD",
@@ -8,7 +8,9 @@
    "lat": 2.78583,
    "lon": 24.73,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -17,7 +19,9 @@
    "lat": 0.04861,
    "lon": 18.26028,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -26,7 +30,9 @@
    "lat": -11.67139,
    "lon": 27.47917,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -35,7 +41,9 @@
    "lat": -8.735,
    "lon": 24.99806,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -44,7 +52,9 @@
    "lat": 2.77389,
    "lon": 27.61611,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -53,7 +63,9 @@
    "lat": 1.55944,
    "lon": 30.25222,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -62,7 +74,9 @@
    "lat": -6.41917,
    "lon": 20.79333,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -71,7 +85,9 @@
    "lat": -5.89611,
    "lon": 22.41667,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -80,7 +96,9 @@
    "lat": -6.13417,
    "lon": 23.61028,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -89,7 +107,9 @@
    "lat": -4.325,
    "lon": 15.32222,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -98,7 +118,9 @@
    "lat": -5.83861,
    "lon": 13.46306,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -107,7 +129,9 @@
    "lat": -4.85361,
    "lon": 16.96444,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -116,7 +140,9 @@
    "lat": -3.31694,
    "lon": 17.38056,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -125,7 +151,9 @@
    "lat": -6.13917,
    "lon": 24.48333,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -134,7 +162,9 @@
    "lat": -10.71667,
    "lon": 25.4725,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -143,7 +173,9 @@
    "lat": -1.9275,
    "lon": 18.28806,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -152,7 +184,9 @@
    "lat": -2.94361,
    "lon": 25.9225,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -161,7 +195,9 @@
    "lat": 2.15389,
    "lon": 21.515,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -170,7 +206,9 @@
    "lat": 1.67417,
    "lon": 29.22833,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -179,7 +217,9 @@
    "lat": 4.27889,
    "lon": 21.00278,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -188,7 +228,9 @@
    "lat": -4.975,
    "lon": 23.44389,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -197,7 +239,9 @@
    "lat": -2.49083,
    "lon": 28.84278,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -206,7 +250,9 @@
    "lat": 3.25639,
    "lon": 19.77222,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -215,7 +261,9 @@
    "lat": -5.91889,
    "lon": 29.19028,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -224,7 +272,9 @@
    "lat": -0.51667,
    "lon": 25.18333,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "BI",
@@ -233,7 +283,9 @@
    "lat": -3.38194,
    "lon": 29.36139,
    "source": "https://assets.publishing.service.gov.uk/media/68b99685b0a373a01819fe3c/Burundi_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)"
+   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "BI",
@@ -242,7 +294,9 @@
    "lat": -3.21861,
    "lon": 30.55278,
    "source": "https://assets.publishing.service.gov.uk/media/68b99685b0a373a01819fe3c/Burundi_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)"
+   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "BI",
@@ -251,7 +305,9 @@
    "lat": -3.42694,
    "lon": 29.92472,
    "source": "https://assets.publishing.service.gov.uk/media/68b99685b0a373a01819fe3c/Burundi_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)"
+   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "BI",
@@ -260,7 +316,9 @@
    "lat": -4.13472,
    "lon": 29.80389,
    "source": "https://assets.publishing.service.gov.uk/media/68b99685b0a373a01819fe3c/Burundi_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)"
+   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "BI",
@@ -269,7 +327,9 @@
    "lat": -2.9075,
    "lon": 29.83056,
    "source": "https://assets.publishing.service.gov.uk/media/68b99685b0a373a01819fe3c/Burundi_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)"
+   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "CD",
@@ -278,7 +338,9 @@
    "lat": -0.28167,
    "lon": 20.88056,
    "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "RW",
@@ -287,7 +349,9 @@
    "lat": -1.94861,
    "lon": 30.43472,
    "source": "https://assets.publishing.service.gov.uk/media/679903cd636f8db3c270713e/Rwanda_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)"
+   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "RW",
@@ -296,7 +360,9 @@
    "lat": -1.57639,
    "lon": 30.0675,
    "source": "https://assets.publishing.service.gov.uk/media/679903cd636f8db3c270713e/Rwanda_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)"
+   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "RW",
@@ -305,7 +371,9 @@
    "lat": -2.05972,
    "lon": 29.34833,
    "source": "https://assets.publishing.service.gov.uk/media/679903cd636f8db3c270713e/Rwanda_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)"
+   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
   },
   {
    "country": "RW",
@@ -314,7 +382,189 @@
    "lat": -2.34556,
    "lon": 29.74833,
    "source": "https://assets.publishing.service.gov.uk/media/679903cd636f8db3c270713e/Rwanda_Toponymic_Factfile.pdf",
-   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)"
+   "source_name": "UK PCGN Toponymic Factfile, Rwanda (Jan 2025)",
+   "period": "current",
+   "basis": "administrative centre (PCGN)"
+  },
+  {
+   "country": "BI",
+   "province": "Mwaro",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.49055,
+   "lon": 29.7153,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Bubanza",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.13485,
+   "lon": 29.38339,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Kirundo",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -2.55041,
+   "lon": 30.14953,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Cibitoke",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -2.82727,
+   "lon": 29.2098,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Rumonge",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.8224,
+   "lon": 29.45859,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Gitega",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.49227,
+   "lon": 29.92223,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Karuzi",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.13559,
+   "lon": 30.11885,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Muyinga",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -2.76314,
+   "lon": 30.34325,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Rutana",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.87503,
+   "lon": 30.09493,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Muramvya",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.27125,
+   "lon": 29.65186,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Bururi",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.86744,
+   "lon": 29.67946,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Ngozi",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -2.87464,
+   "lon": 29.92459,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Kayanza",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.00704,
+   "lon": 29.65892,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Ruyigi",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.46733,
+   "lon": 30.32677,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Cankuzo",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.15148,
+   "lon": 30.62887,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Bujumbura Rural",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.43408,
+   "lon": 29.44824,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Makamba",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -4.21887,
+   "lon": 29.8203,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
+  },
+  {
+   "country": "BI",
+   "province": "Bujumbura Mairie",
+   "period": "pre2025",
+   "basis": "centroid of province polygon (OCHA COD-AB 2016; geometric, not the administrative centre)",
+   "lat": -3.37512,
+   "lon": 29.36413,
+   "source": "https://data.humdata.org/dataset/6c874073-4a3a-456d-8b3a-dffd8cc150d5 (OCHA COD-AB, Burundi admin 1, 2016 release)",
+   "source_name": "OCHA COD-AB Burundi admin 1, 2016 (HDX)"
   }
  ]
 }
