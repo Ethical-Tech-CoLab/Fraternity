@@ -7,9 +7,9 @@
 
 ---
 
-## Deferred: look-alike pairs (province rule and reporting of the 13 same-name pairs)
+## Look-alike pairs: province rule replaced by a confidence level (decided by the user, 7 Dec 2026)
 
-The professor's decision is deferred (7 Dec 2026) until the structure exists: (1) an official region table for Rwanda, Burundi and DR Congo, with sources; (2) a record flag for place or nationality errors; (3) the rule implemented and tested. Questions when the time comes: which difference counts (opposite sides of the country, or a different large region); whether error-flagged records are excluded; and how the 13 same-name pairs are reported (`LOOKALIKE` see `EVALUATION_REPORT_v0.1_DRAFT.md`, section 5).
+The province rule will not go to the professor as a decision. Instead, every province distance carries a **confidence level**, which is low by default and is raised only by a reviewed, documented piece of evidence (`namebridge/src/namebridge/regions.py`, `REGION_TABLE_STATUS.md`). The 13 same-name pairs are still reported as a separate group; the reporting rule is in `BENCHMARK_PROTOCOL.md` §5.
 
 ## Resolved (struck through; kept for the record)
 ### ~~Age and birth year (G10)~~
