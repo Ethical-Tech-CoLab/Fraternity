@@ -59,6 +59,9 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 0.9rem; }
 dt { color: var(--muted); }
 dd { margin: 0; font-family: var(--font-data); font-size: 0.85rem; overflow-wrap: anywhere; }
+.badge { display: inline-block; margin-left: 8px; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); vertical-align: middle; }
+.badge.yes { border-color: var(--same); color: var(--same); }
+.badge.no { border-color: var(--diff); color: var(--diff); }
 .hints { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .hint { font-size: 14px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
 .hint.yes { border-color: var(--same); }
@@ -130,8 +133,6 @@ details li + li { margin-top: 4px; }
     <section class="card" id="card-b" aria-label="Record B"></section>
   </div>
 
-  <div class="hints" id="hints" aria-label="Aids (not evidence on their own)"></div>
-
   <section class="verdict" aria-label="Your answer">
     <div class="choices">
       <button class="choice" type="button" data-v="same" aria-pressed="false">Same person <kbd>1</kbd></button>
@@ -184,21 +185,37 @@ function row(dl, label, value) {
   const dd = document.createElement("dd"); dd.textContent = value == null || value === "" ? "—" : value;
   dl.append(dt, dd);
 }
-function renderCard(el, r, letter) {
+function badge(text, ok) {
+  const s = document.createElement("span");
+  s.className = "badge " + (ok === true ? "yes" : ok === false ? "no" : "");
+  s.textContent = text;
+  return s;
+}
+function renderCard(el, r, letter, other) {
   el.replaceChildren();
   const tag = document.createElement("div"); tag.className = "tag";
   tag.textContent = letter + " · " + (r.kind === "request" ? "Tracing request: the sought person" : (SOURCES[r.source] || r.source));
   const name = document.createElement("div"); name.className = "name"; name.textContent = r.name || "—";
+  const sim = bestNameSim([r.name || ""], [other.name || ""]);
+  name.append(badge(sim >= 0.85 ? "SIMILAR" : "not similar", sim >= 0.85 ? true : false));
   const dl = document.createElement("dl");
   row(dl, "Recorded", r.record_year);
   row(dl, "Sex", r.sex === "F" ? "female" : r.sex === "M" ? "male" : null);
   ageRow(dl, r.age_or_birth);
+  const ia = ageInterval(r.age_or_birth), ib = ageInterval(other.age_or_birth);
+  if (ia && ib) {
+    const ov = ia[0] <= ib[1] && ib[0] <= ia[1];
+    dl.lastElementChild.append(badge(ov ? "MATCH" : "no match", ov));
+  }
   row(dl, "Province (may be wrong or from another period)", r.province_of_origin);
   if (r.kind === "request") {
     row(dl, "Relationship", "searcher's " + r.relationship_said);
     row(dl, "Told by", r.requester_is_child ? "a child" : "an adult relative");
   } else {
     row(dl, "Nationality", ORIGINS[r.claimed_origin] || r.claimed_origin);
+    if (r.claimed_origin && other.claimed_origin) {
+      dl.lastElementChild.append(badge(r.claimed_origin === other.claimed_origin ? "SAME" : "different", r.claimed_origin === other.claimed_origin));
+    }
   }
   el.append(tag, name, dl);
 }
@@ -251,9 +268,8 @@ function renderHints(p) {
 }
 function render() {
   const p = PAIRS[idx];
-  renderHints(p);
   $("pairno").textContent = "Pair " + p.pair_id + " · " + (idx + 1) + " of " + PAIRS.length;
-  renderCard($("card-a"), p.a, "A"); renderCard($("card-b"), p.b, "B");
+  renderCard($("card-a"), p.a, "A", p.b); renderCard($("card-b"), p.b, "B", p.a);
   const a = answers[p.pair_id] || {};
   document.querySelectorAll(".choice").forEach((b) => b.setAttribute("aria-pressed", String(a.answer === b.dataset.v)));
   $("flag").checked = !!a.unrealistic;
