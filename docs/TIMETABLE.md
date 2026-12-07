@@ -118,6 +118,51 @@ If you choose to go ahead anyway, record it as an **override** in `RESEARCH_LOG.
 
 **Phase 0 documents:** `SCOPE.md`, `THREAT_MODEL.md`, `DPIA.md`, `DATA_RULES.md`, `BENCHMARK_PROTOCOL.md`, `NAME_CHANGE.md`, and `RESEARCH_LOG.md` (the evidence trail).
 
+## Progress since 9 Nov (updated 7 Dec 2026)
+
+This section lists what was done after 9 Nov, so the rest of this file can stay as the plan. Details and sources are in `RESEARCH_LOG.md`.
+
+### Gates, as of 7 Dec 2026
+| Gate | Status |
+| --- | --- |
+| G4 cost of errors | ✔ Resolved by the user (3 Dec): the 26 Oct ratios are kept. Professor approval is no longer needed. |
+| G10 age and birth year | ✔ Answered by the professor, as reported by the user (7 Dec): an estimated age is low confidence until proof; written confirmation to be filed. Still blocks any new freeze that changes ages. |
+| Dependencies (Splink, Double Metaphone) | ✔ Approved by the professor, as reported by the user (7 Dec). Installed in the research environment only. |
+| "When in doubt, stop" | ✔ Decided by the user (23 Nov), implemented in `decision.py`. |
+| Muslim names | ✔ Included for now (user, 3 Dec). Final decision to publish: the user, before publication. |
+| Legal check (G5 condition 3) | Open, not pursued for now. Religion data is not captured or shown (user, 3 Dec), and a guard refuses religion fields. Research summary: `LEGAL_CHECK_MUSLIM_NAMES.md`. |
+| Province rule for look-alike pairs | Open with the professor (which difference counts; region table; error-flagged records). |
+| Look-alike reporting (13 same-name pairs) | Open with the professor. |
+
+### Done, by week
+- **Week 6 (benchmark):** the 300-pair check was done on 23 Nov (agreement 80%, look-alikes 12.5%). The benchmark was re-frozen on 3 Dec with seed 20261124 after a pre-registered seed rule (seed 20261123 failed one check). The look-alike design now has a visible difference. A redone 300-pair check was answered on 7 Dec: same person 96%, relatives 100%, look-alikes 25%, same-name look-alikes 1 of 13 agree. `RESEARCH_LOG.md`, 3 and 7 Dec.
+- **Week 7 (pipeline):**
+  - Access controls with roles, purpose check, retention, deletion, file-backed store and a tamper-evident audit log (`access.py`).
+  - Decision corrections: challenge, reversal and flagging of dependent decisions (`corrections.py`).
+  - Explanation view: a read-only pair page (`case_view.py`).
+  - Progressive disclosure: minimum view, sensitive fields opened one at a time with a reason; `read` returns only the minimum view.
+  - Strict IPA check for pack sound fields (`ipa.py`; 33 old problems listed for the pack authors).
+  - Sound comparison and its benchmark evaluation (`sound.py`, `sound_eval.py`): does not beat spelling.
+  - Name-only baseline (`baseline.py`) and Double Metaphone baseline (`cpims_baseline.py`).
+  - No-religion guard and a test that fails if a religion label returns to the data.
+- **Week 8 (model and evaluation):**
+  - Probabilistic name-and-sex score, with and without sound (`score.py`, `score_eval.py`).
+  - Splink model with and without province, m and u from the train split (`splink_eval.py`).
+  - Same-query comparison of all methods (`docs/COMPARISON_SAME_QUERIES_2026-12-07.md`).
+  - Spelling-tolerant blocking with token-first ranking (`fuzzy.py`, `spelling_eval.py`). Letter tolerance tested at 0, 1, 2 and 3 letters; 2 letters chosen, as the investigator decided.
+- **Week 9 (explain and publish):**
+  - Evaluation report draft `EVALUATION_REPORT_v0.1_DRAFT.md`.
+  - Release note draft `RELEASE_NOTE_v0.1_DRAFT.md`. The 503 name edges are held for more review; the tag is not created.
+  - Review of the 74 sampled edges (investigator): 67 reviewed, 7 deprecated, recorded in `data/reviews/reviews.jsonl` on 7 Dec. Cross-check of the same edges with web sources in `CROSSCHECK_74_EDGES.md` and `SPELLING_VARIANTS_74_EDGES.md`.
+  - Continuous integration fixed: the research extra is installed in the GitHub workflow.
+
+### Still open
+- Look-alike province rule and the 13 same-name pairs (professor).
+- Release v0.1: investigator approval of the 503 edges and the tag (user).
+- Final decision to publish Muslim names (user).
+- Cross-check of the remaining edges not yet searched (about 26; optional).
+- Real ear-written names to test the sound comparison fairly (no data this semester).
+
 ## Assumptions
 
 - **Period:** Mon 19 Oct to Fri 18 Dec 2026 (9 weeks, assumed end of the NYU fall semester).
