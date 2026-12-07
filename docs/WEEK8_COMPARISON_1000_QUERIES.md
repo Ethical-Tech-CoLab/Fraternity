@@ -146,3 +146,20 @@ Approved by the user. Same protocol: first 1,000 test queries, frozen benchmark,
 - The leak favoured the methods differently, so the earlier ranking is not reliable. On dev, with neutral ties, CPIMS-style is best at @1, and the alignment score is below it.
 - The 5-level choice for Splink, the test confirmation of it, and the alignment score's "gain over the score" were all made with the leaking tie-break. They must be checked again with the neutral one.
 - Splink's m-by-labels variant (0.565 on dev) was measured with the leaking tie-break too; it must be measured again.
+
+
+## Test split, corrected (7 Dec 2026, one approved run per method)
+The earlier test-split results in this file are withdrawn (leaking tie-break). Corrected results, same protocol:
+
+| Method | recall@1 (CI) | recall@5 | recall@10 (CI) |
+|---|---|---|---|
+| Name-only (Jaro-Winkler) | 0.574 (0.543-0.604) | 0.667 | 0.708 (0.679-0.735) |
+| CPIMS-style, Double Metaphone | 0.625 (0.595-0.654) | 0.735 | 0.778 (0.751-0.803) |
+| Name and sex score | 0.586 (0.555-0.616) | 0.675 | 0.717 (0.688-0.744) |
+| Alignment score (new) | 0.597 (0.566-0.627) | 0.683 | 0.721 (0.692-0.748) |
+| Splink, name and sex, 5 levels | 0.422 (0.392-0.453) | 0.580 | 0.679 (0.649-0.707) |
+
+Test split, corrected neutral tie-break, one run per method (7 Dec 2026, approved by the user). Same protocol: first 1,000 test queries with a findable answer. 95% Wilson intervals; they do not account for pairing.
+
+- The ranking on test with the neutral tie-break matches dev: CPIMS-style best at @1 and @10; the alignment score and the name and sex score are close; Splink is lowest at @1.
+- The 5-level Splink setting and the alignment score's comparison with the score were chosen under the leak; they are reported as measured here, not as confirmed.
