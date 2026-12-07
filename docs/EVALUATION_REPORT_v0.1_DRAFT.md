@@ -99,7 +99,15 @@ CPIMS-style beats the name and sex score at recall@1 (+0.039, +0.013 to +0.065; 
 - Commands: `python -m namebridge.benchmark.world`, `records`, `queries`, then the evaluation modules listed in §3.
 
 
-## 10. Week 8 summary (7 Dec 2026)
-- Splink was not reproducible; two causes fixed: unseeded u sampling, and ties ordered by DuckDB row order. Its @1 remains low because its name weights for "no agreement" are estimated with m = 0 and non-monotone values (EM with blocking). A labelled-m variant reaches 0.565 @1 on dev; not confirmed on test.
-- A new alignment score (learned edit-operation weights from train) was added. Dev: 0.618 @1. Test (one approved run): 0.609 @1, 0.721 @10.
-- Province distances are carried with a confidence level, low by default. No province result is reported as a finding.
+## 10. Week 8 conclusion (7 Dec 2026)
+**Result, stated with its limits.** On the synthetic benchmark (frozen, seed 20261124), the Double Metaphone method with field boosts (CPIMS-style) is the strongest of the methods tested. On the held-out test split, one run per method, it beats the name and sex score at recall@1 (0.625 against 0.586, p = 0.003) and at recall@10 (0.778 against 0.717, p < 0.001), and beats the new alignment score at recall@1 (p = 0.036) and recall@10 (p < 0.001). On dev, the recall@1 comparison with the score was only suggestive (p = 0.048), and the comparison with the alignment score was not significant at @1 (p = 0.12).
+
+**What was corrected during the week.**
+- Ties in the rankings were broken by record id. Records of the same person have consecutive ids, so this leaked the answer. All rankings now use a neutral hash. Results from the leaking tie-break were withdrawn and rerun.
+- Splink was not reproducible (unseeded sampling, then the same tie problem). With these fixed, it is still the weakest at recall@1. Its cause is diagnosed (the "no agreement" level estimated with m = 0, and non-monotone m from EM with blocking). A variant with m taken from labelled pairs reached 0.565 on dev under the leaking tie-break; it was not measured again and is not reported as a result.
+
+**What this does not establish.**
+- Synthetic data only. No method has been run on real corpus data.
+- Province is a low-confidence field. Province distances carry a confidence level, low by default; no province result is reported as a finding.
+- Age and birth year are not used by any method (G10 open).
+- One benchmark, one split per comparison; the intervals and p-values do not correct for the number of comparisons made in the week.
