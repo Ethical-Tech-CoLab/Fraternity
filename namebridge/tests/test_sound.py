@@ -30,3 +30,18 @@ def test_a_confused_pair_costs_less_than_a_different_sound():
 @pytest.mark.parametrize("a,b", [("Havyarimana", "Havyarimana"), ("", "")])
 def test_identical_names_score_one(a, b):
     assert sound_similarity(a, b, PACK) == 1.0
+
+
+def test_a_set_of_readings_covers_both_spellings_of_a_sound():
+    from namebridge.sound import read_all, set_similarity
+    readings = read_all("Chema", PACK)
+    firsts = {r[0][0] for r in readings if r}
+    assert "/ʃ/" in firsts
+    assert len(readings) <= 4
+    assert set_similarity("Chema", "Shema", PACK) == 1.0
+
+
+def test_set_similarity_is_at_least_the_single_reading_score():
+    from namebridge.sound import set_similarity
+    single = sound_similarity("Rukundo", "Lukundo", PACK)
+    assert set_similarity("Rukundo", "Lukundo", PACK) >= single - 1e-9

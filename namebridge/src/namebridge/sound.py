@@ -87,3 +87,65 @@ def sound_similarity(name_a, name_b, pack, writer_a=None, writer_b=None):
     if not sa and not sb:
         return 1.0
     return 1.0 - sound_distance(sa, sb, pack) / max(len(sa), len(sb))
+
+
+MAX_READINGS = 6
+MAX_COLLECTED = 200  # enumerate this many before ranking, so the cap does not hide alternatives
+
+
+def read_all(name, pack, writer_language=None, max_readings=MAX_READINGS):
+    """A set of readings of one name (CONCEPT-IDEA §5.4A): every spelling that can match at a
+    position gives its own branch, and a sound a listener confuses gives its alternative branch.
+    Each reading is [(sound, rule), ...]. Duplicates are removed; at most `max_readings` are kept,
+    the first ones found (longest spellings first)."""
+    table = _spelling_table(pack, writer_language)
+    keys = sorted(table, key=len, reverse=True)
+    text = name.casefold()
+    confused = {}
+    for conf in pack.get("listener_confusions", []):
+        group = conf.get("sounds", [])
+        for s in group:
+            confused.setdefault(s, set()).update(x for x in group if x != s)
+
+    readings = []
+
+    def walk(i, acc):
+        if len(readings) >= MAX_COLLECTED:
+            return
+        if i >= len(text):
+            if acc not in readings:
+                readings.append(acc)
+            return
+        if text[i] == " " or not text[i].isalpha():
+            walk(i + 1, acc)
+            return
+        matches = [k for k in keys if text.startswith(k, i)]
+        if not matches:
+            sound = f"/{text[i]}/"
+            walk(i + 1, acc + [(sound, "letter")])
+            for alt in sorted(confused.get(sound, ())):
+                walk(i + 1, acc + [(alt, f"letter (heard as {alt})")])
+            return
+        for k in matches:
+            sound, rule = table[k]
+            walk(i + len(k), acc + [(sound, rule)])
+            for alt in sorted(confused.get(sound, ())):
+                walk(i + len(k), acc + [(alt, f"{rule} (heard as {alt})")])
+
+    walk(0, [])
+    # Fewest alternatives first: the plain spelling readings, then one confusion, and so on.
+    readings.sort(key=lambda r: sum(" (heard as" in rule or "heard as" in rule for _, rule in r))
+    return readings[:max_readings] or [[]]
+
+
+def set_similarity(name_a, name_b, pack, writer_a=None, writer_b=None):
+    """Best similarity over the pairs of readings: the names match if some reading of each agrees."""
+    best = 0.0
+    for ra in read_all(name_a, pack, writer_a):
+        for rb in read_all(name_b, pack, writer_b):
+            sa = [s for s, _ in ra]
+            sb = [s for s, _ in rb]
+            if not sa and not sb:
+                return 1.0
+            best = max(best, 1.0 - sound_distance(sa, sb, pack) / max(len(sa), len(sb), 1))
+    return best
