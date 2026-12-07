@@ -2455,3 +2455,7 @@ Next: check whether province-as-low-confidence (a weight capped by validation) s
 The user answered all 300 pairs (dev split, same pairs as the redo; aids on the page: name, country, age, sex). Exported to `build/benchmark/human_check_current/export/`; comparison in `comparison.json` (local). Agreement when decided: overall 80% (232 agree, 59 disagree, 9 unsure); same person 96%; relatives 100%; request vs record 93%; shared element 79%; look-alikes 25% (14 agree, 43 disagree, 3 unsure). For the 13 look-alike pairs with the same name: 11 answered "same", 1 "different", 1 unsure. Nothing was marked unrealistic.
 
 Reading: on the hard cases (look-alikes, especially same-name ones) the reviewer tends to call the pair the same person. The province difference, which the redo was meant to make visible, was not enough. The label for look-alikes is "different" in the gold data, but the records alone do not show that. This goes to the professor with the province rule.
+
+## 2026-12-07 — Letter tolerance: 2 vs 3 letters
+
+Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @20 0.803; 0 letters 0.638, @20 0.797. Three letters adds distractors and does not improve recall@20. Recommendation: keep 2 letters. Report in the v0.1 evaluation.

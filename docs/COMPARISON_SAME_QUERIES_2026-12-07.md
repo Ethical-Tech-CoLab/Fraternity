@@ -19,3 +19,12 @@ Limits: synthetic data; sound results partly circular; the Splink model uses EM 
 
 ## Addendum (7 Dec 2026): spelling tolerance
 Exact token blocking misses true matches whose spelling differs by 1–2 letters: 48 of the 1,000 queries had no shared token, but a token within 2 letters (`namebridge/src/namebridge/fuzzy.py`). The spelling-tolerant method adds those candidates. Ranking by Jaro-Winkler alone over the larger pool lost recall (@20 0.716), because similar distractors compete; ranking by exact tokens first, then near tokens, recovers it (@20 0.823, @1 0.658). The near-token weight (0.6) was set before the first run and not tuned. Evaluation: `namebridge/src/namebridge/benchmark/spelling_eval.py`.
+
+### Letter tolerance: 0, 2 or 3 letters (same 1,000 dev queries)
+| Letter changes allowed | recall@1 | recall@5 | recall@10 | recall@20 |
+|---|---|---|---|---|
+| 0 (exact tokens, token-first ranking) | 0.638 | 0.727 | 0.752 | 0.797 |
+| 2 | 0.658 | 0.750 | 0.778 | 0.823 |
+| 3 | 0.659 | 0.737 | 0.764 | 0.803 |
+
+Reading: 2 letters gives the best recall@20. 3 letters adds more similar but wrong candidates, and recall@20 falls back. The gain over 0 comes from both the extra candidates and the token-first ranking. Recommendation: keep 2 letters.
