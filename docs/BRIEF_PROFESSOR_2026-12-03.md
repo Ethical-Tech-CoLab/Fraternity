@@ -24,6 +24,9 @@
 - **What we need:** (a) which difference counts: opposite sides of the country, or a different large region; (b) whether to build an official region table for each country first; (c) confirm that flagged records do not count. The reporting also needs a decision: a separate group, with the 13 same-name pairs reported on their own.
 - **Status:** the 300-pair check is being redone by the user, in parallel.
 
+**Status (7 Dec 2026): deferred.** The decision waits until the structure exists: (1) an official region table for Rwanda, Burundi and DR Congo, with sources; (2) a record flag for place or nationality errors, honoured by the rule; (3) the rule implemented and tested, so the decision can be tested on data. Nothing is decided by the professor for now.
+
+
 ## 3. Error costs (G4): how bad is each kind of mistake? (decided by you, 23 Nov)
 - **What it is:** the system can make two kinds of mistake: missing a real relative, or wrongly linking two people. We need a ratio between them and a minimum accuracy.
 - **What we use now:** the ratios we chose on 26 Oct, until you answer. A change means regenerating the benchmark.
