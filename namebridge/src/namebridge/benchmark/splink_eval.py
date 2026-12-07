@@ -79,7 +79,7 @@ def evaluate(build, limit=1000, use_province=True):
     train_df["source_dataset"] = "train"
     db = DuckDBAPI()
     trainer = Linker(train_df, _settings("dedupe_only", use_province), db)
-    trainer.training.estimate_u_using_random_sampling(max_pairs=2e5)
+    trainer.training.estimate_u_using_random_sampling(max_pairs=2e5, seed=20261124)
     trainer.training.estimate_parameters_using_expectation_maximisation(block_on("first_token"))
     trainer.training.estimate_parameters_using_expectation_maximisation(block_on("dm_first"))
 
