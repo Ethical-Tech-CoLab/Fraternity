@@ -23,3 +23,10 @@ The rule for look-alike pairs needs the distance between two provinces. The deci
 ## Sources
 - UK PCGN, Toponymic Factfile, Congo (Democratic Republic), 2023: centre coordinates.
 - UK PCGN, Toponymic Factfile, Burundi, 2025: centre coordinates.
+
+
+## Confidence (decided by the user, 7 Dec 2026)
+- Every province distance is **low confidence** by default, whatever the centre basis. The code returns `confidence: low` and lists the sources and the basis.
+- The level is raised only by a reviewed, documented piece of evidence from the list in `regions.py` (UPGRADES): a second official source for the same centre; a check against records of the same family or place; or a reviewer decision recorded in `data/reviews/` with the evidence.
+- Nothing in the code raises the level by itself. A raised level is a decision recorded by a person, and each raise is logged with its evidence.
+- Levels are kept as separate states (low, raised); they are not turned into a single percentage, because no percentage can be justified yet.
