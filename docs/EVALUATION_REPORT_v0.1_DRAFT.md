@@ -41,8 +41,21 @@ Reading: on dev, the Double Metaphone baseline is best at @1, @5 and @10. The al
 
 Note: the earlier CPIMS value of 0.641 in `COMPARISON_SAME_QUERIES_2026-12-07.md` was not reproduced by the run of 7 Dec (0.630). The table uses the 7 Dec run. The cause of the difference is not yet checked.
 
-## 4b. Held-out test split: INVALID, to be rerun
-The test-split numbers from earlier on 7 Dec were produced with the leaking tie-break and are withdrawn. A rerun of each method on the test split needs the user's approval, because it is another look at the test split. Until then, no test result is reported.
+## 4b. Held-out test split (corrected, one run per method, 7 Dec 2026)
+| Method | recall@1 (CI) | recall@5 | recall@10 (CI) |
+|---|---|---|---|
+| Name-only (Jaro-Winkler) | 0.574 (0.543-0.604) | 0.667 | 0.708 (0.679-0.735) |
+| CPIMS-style, Double Metaphone | 0.625 (0.595-0.654) | 0.735 | 0.778 (0.751-0.803) |
+| Name and sex score | 0.586 (0.555-0.616) | 0.675 | 0.717 (0.688-0.744) |
+| Alignment score (new) | 0.597 (0.566-0.627) | 0.683 | 0.721 (0.692-0.748) |
+| Splink, name and sex, 5 levels | 0.422 (0.392-0.453) | 0.580 | 0.679 (0.649-0.707) |
+
+Test split, corrected neutral tie-break, one run per method (7 Dec 2026, approved by the user). Same protocol: first 1,000 test queries with a findable answer. 95% Wilson intervals; they do not account for pairing.
+
+- CPIMS-style is highest at @1, @5 and @10. Its @1 interval (0.595-0.652 approx.) overlaps the name and sex score's; at @10 it does not overlap the name-only method's.
+- The alignment score is above the name and sex score at @1 (0.597 against 0.586) and at @10 (0.721 against 0.717); the differences are inside the intervals. It is below the CPIMS-style method at @1 and @5.
+- Splink is clearly below the others at @1. Its variant with labelled m (0.565 on dev, measured with the leaking tie-break) is not reported on test.
+- Province is a low-confidence field and is not reported on test.
 
 ## 5. Human check (redone set)
 - 300 dev pairs, reviewed by the user with aids on screen (name similar, country, age ranges overlap, sex same). Answers and key are local; comparison summarised in `RESEARCH_LOG.md`, 7 Dec 2026.
