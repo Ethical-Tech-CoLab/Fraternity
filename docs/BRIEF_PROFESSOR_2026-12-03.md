@@ -47,3 +47,7 @@ A timeline of everything done so far is in `docs/TIMELINE_SO_FAR.md`.
 2. **Province and confidence:** confidence starts low and rises with validation; Splink is the tool.
 3. **Dependencies:** Splink and Double Metaphone approved; implementation starts now.
 
+## New result for the professor (7 Dec 2026)
+The 300-pair check on the redone set is finished (the user is the reviewer, with aids on screen). Same person 96%, relatives 100%. **Look-alike pairs 25%; of the 13 with the same name, 1 agrees** (11 said "same person"). So the province difference did not make the hard cases easy to separate.
+**Question:** for the report, do you accept treating look-alike pairs as "not verifiable from the record" (not counted as right or wrong), with the same-name pairs reported separately? Or should the province rule be decided first?
+
