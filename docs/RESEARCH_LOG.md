@@ -2431,3 +2431,7 @@ Set of readings (up to 6 per name, fewest confusion alternatives first), 944 dev
 ## 2026-12-03 — Look-alike pairs: province as a visible difference (user proposal)
 
 Proposal (user): a different province counts only when the regions are far apart. Check on the new 300-pair set: province strings are not standardised (no pair differs only in case or accents); the generator simulates place errors (`place:other_period`) and declared-origin errors (`false_nationality`); of 22 look-alike pairs with both provinces in Rwanda, 6 are on opposite sides (N–S or E–W) and 16 are neighbouring; Burundi and DR Congo have no sourced region table. Put to the professor in `DECISIONS_OPEN.md` and the brief, item 2.
+
+## 2026-12-03 — Week 8: probabilistic score, with and without sound (dev, 944 queries)
+
+Name-and-sex score (parameters from train only, no age): recall@20 0.796 vs 0.789 for Jaro-Winkler. With the sound feature added (one reading per name, record's own pack): recall@1 0.632, recall@20 0.796. The sound feature adds almost nothing on this benchmark, consistent with the earlier result. Same caveat as before: the by-ear errors come from the same pack rules, so the test is partly circular. Output: `build/score_eval_1000.json`.
