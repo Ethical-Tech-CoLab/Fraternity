@@ -7,7 +7,7 @@ def rec(pid, name, sex="F"):
     return {"person": pid, "name": name, "sex": sex}
 
 
-TRAIN = ([rec(f"p{i}", f"Name{i} Common") for i in range(30)]
+TRAIN = ([rec(f"p{i}", "Common Name") for i in range(30)]
          + [rec("rare", "Zebedee Quintus"), rec("rare", "Zebedee Quintus")]
          + [rec(f"x{i}", f"Other{i} Common", "M") for i in range(30)])
 
@@ -15,7 +15,7 @@ TRAIN = ([rec(f"p{i}", f"Name{i} Common") for i in range(30)]
 def test_rare_name_agreement_is_stronger_than_common():
     p = estimate(TRAIN)
     w_rare = weight(p, {"name": "Zebedee Quintus", "sex": "F"}, {"name": "Zebedee Quintus", "sex": "F"})
-    w_common = weight(p, {"name": "Name1 Common", "sex": "F"}, {"name": "Name1 Common", "sex": "F"})
+    w_common = weight(p, {"name": "Common Name", "sex": "F"}, {"name": "Common Name", "sex": "F"})
     assert w_rare > w_common
 
 
