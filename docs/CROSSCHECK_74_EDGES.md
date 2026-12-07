@@ -81,3 +81,35 @@ Not checked: adamu → adam (Hausa form, not searched), felikisi → felix (Swah
 - Not checked: about 26.
 
 Each "not checked" edge can be searched in a next pass if you want full coverage.
+
+
+## Third pass (7 Dec 2026): the 9 "unsure" edges and the rest
+
+Searches for the unsure edges and the remaining not-checked edges. Same limits: snippets from name-meaning and reference sites.
+
+### The 9 "unsure" (marked by the investigator)
+- **francoise -> francois (g04): supported as a feminine form.** Francoise is the feminine form of Francois (BabyNames.com, Ancestry, names.org). Keep, with the note that the feminine form is a different registry entry.
+- **daniele -> daniel (g16): supported as a language form.** Daniele is the Italian and French form of Daniel (Nameberry). Keep, with the same note.
+- **imanweli -> emmanouel (g17): not found** (no result for Imanweli).
+- **yobo -> iyyov (g22), yobu -> iyyov (g23): flagged.** No source links Yobo or Yobu to Iyyov (Job). Yobo appears as a Nigerian given name, a Korean term and a slang word. Recommend checking these two edges before keeping them.
+- **obadiah -> ovadyah (g31): supported** (Ovadyah is the Hebrew form of Obadiah).
+- **aaroni -> aharon (g47): supported** (Aharon is the Hebrew form of Aaron).
+- **debora -> devorah (g49): supported** (Devorah is the Hebrew form of Deborah).
+- **esawu -> esav (g53): supported** (Esav is the Hebrew form of Esau).
+
+### The six "wrong" marks, with the cross-check result (for the investigator to decide)
+- job -> iyyov (g21): supported. Keep unless the investigator meant the relation label.
+- abeli -> hevel (g58): supported (Hevel is the Hebrew form of Abel).
+- yusufu -> ioseph (g19): supported in part (Yusuf = Arabic form of Hebrew Yosef).
+- jide -> ioudas (g20): flagged. No source links Jide to Judas.
+- ezechias -> hizqiyahu (g59): not checked in this pass.
+- abidiasi -> ovadyah (g30): not checked in this pass for Abidiasi (Obadiah is supported).
+
+### Other edges searched
+- amosi -> amos: supported (Amosi is the Swahili form of Amos).
+- filemo -> philemon: supported (Filemoni is the Swahili form of Philemon).
+- Jeroboam, Jonathan, Rahab, Elisa, Kayina, Ribeni, Efereimu, Labani, Corneille: searched, no clear source found; still not checked.
+
+### Summary of this pass
+- Unsure edges: 6 supported (or supported as a feminine or language form), 2 flagged (yobo, yobu), 1 not found (imanweli).
+- The six "wrong" marks: 3 supported (job, abeli, yusufu in part), 1 flagged (jide), 2 not checked.

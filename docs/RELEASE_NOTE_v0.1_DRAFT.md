@@ -24,6 +24,9 @@ Not released. The tag needs the user's approval. Synthetic data only; not for us
 - No religion data is captured or shown (user decision, 3 Dec 2026).
 - Muslim-name spelling variants are included for now; the final decision to publish them is the user's (see `DECISIONS_OPEN.md`).
 
+## Decision (user, 7 Dec 2026)
+- The 503 name-relationship edges are not released yet: wait for more human review. The release note keeps the count and the review status.
+
 ## Before the tag (needs the user)
 1. Investigator review of the 74-edge sample (DATA_RULES DR-1.5).
 2. Decide whether the 503 edges are released as they are, with the count stated.

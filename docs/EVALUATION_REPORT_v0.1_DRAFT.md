@@ -38,6 +38,9 @@ All methods on the same list; a miss counts as a miss for every method (`docs/CO
 
 Reading: the Double Metaphone baseline is best at every cut-off. Adding sex helps a little. Sound does not help on this benchmark (and the by-ear errors were made with the same rules, so the test is partly circular). Splink does not beat the baseline at rank 1.
 
+### Spelling tolerance (decided by the investigator, 7 Dec 2026)
+Names are matched with up to 2 letters of difference (one more, one fewer, or changed). Exact-token blocking missed 48 of 1,000 true matches for this reason. Spelling-tolerant blocking with token-first ranking reaches recall@1 0.658 and recall@20 0.823 on the same 1,000 queries (exact tokens with the same ranking: 0.638 / 0.797; Jaro-Winkler only: 0.575 / 0.743). 1 letter gives 0.666 / 0.825, within noise. 3 letters gives 0.659 / 0.803 (more distractors). Decision: 2 letters. Code: `namebridge/src/namebridge/fuzzy.py`, `benchmark/spelling_eval.py`.
+
 ## 5. Human check (redone set)
 - 300 dev pairs, reviewed by the user with aids on screen (name similar, country, age ranges overlap, sex same). Answers and key are local; comparison summarised in `RESEARCH_LOG.md`, 7 Dec 2026.
 - Agreement when a decision was given: same person 96% (104/110); relatives 100% (50/50); request vs record 93%; shared element 79%; look-alike pairs 25% (14 of 57 decided).
