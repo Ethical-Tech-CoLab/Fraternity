@@ -348,6 +348,7 @@ Plan (all items done 26 Oct):
 - **Release v0.1:** graph, packs, code, benchmark generator, report. The release note states the corpus count against CONCEPT-IDEA §10 (G9, closed 16 Nov), and the result of the investigator review per stratum.
 - **Investigator review** (decided 16 Nov with the professor): the student source-checks the 74-edge sample (`DATA_RULES.md` DR-1.5) any time before the release.
 - **CPIMS+ synonym export:** reviewed, high-confidence attested variants only, as search synonym lists. Plus a design note for the companion service over the Primero API.
+  - *7 Dec 2026, paused by the user:* no export yet. No high-confidence attested entry today (the 0.8 attested relations are negative constraints); the 113 Christian-name concepts need a user decision under the religion rule. See `SYNONYM_EXPORT_STATUS.md`.
 - **Semester summary** for the professor.
 - **Done when:** the phase 2 exit is met: offline results, and no live case decisions; controls 4, 7, 8 and 9 pass their tests on synthetic data.
 
