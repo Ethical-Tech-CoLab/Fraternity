@@ -25,3 +25,11 @@ Done for the week 5 item "candidate sources" (`TIMETABLE.md`). Web sources only 
 ## Still open
 - Read the `name-equivalence` README and its row-level sources (who decided each equivalence, and how).
 - Confirm the frequency figures against the dataset itself, not only the website.
+
+## Update (7 Dec 2026): the name-equivalence graph, read from the publisher's pages
+
+- **Columns:** `name_id`, `name`, `type` (forename or surname), `related_id`, `related_name`, `relation`. The `relation` values are `variant`, `similar` or `cultural_equivalent`.
+- **There is no source column.** Each row gives a link between two names and its type, but not who decided it, from which record, or how. The per-row source is therefore **not available** in the published columns.
+- The folder README links to the full release and to a 50-row sample; its text on method was not read in this pass.
+- **Consequence:** the equivalence graph cannot be used as evidence for an edge. A row would need its own source (a dictionary, a registry or an official list) before it enters the graph. Its `similar` relation is too loose to count as a name equivalence.
+- **Revised verdict:** frequencies and transliterations: usable as aggregates (with attribution). Equivalence graph: not usable as a source of edges; at most a list of candidates to check against primary sources, one by one.
