@@ -2435,3 +2435,9 @@ Proposal (user): a different province counts only when the regions are far apart
 ## 2026-12-03 — Week 8: probabilistic score, with and without sound (dev, 944 queries)
 
 Name-and-sex score (parameters from train only, no age): recall@20 0.796 vs 0.789 for Jaro-Winkler. With the sound feature added (one reading per name, record's own pack): recall@1 0.632, recall@20 0.796. The sound feature adds almost nothing on this benchmark, consistent with the earlier result. Same caveat as before: the by-ear errors come from the same pack rules, so the test is partly circular. Output: `build/score_eval_1000.json`.
+
+## 2026-12-07 — Splink and Double Metaphone approved and implemented (first step)
+
+Approved by the professor (as reported by the user, 7 Dec 2026). Installed in the research environment: `splink` 4.0.16 (MIT; runs locally on DuckDB, data stays on the machine) and `metaphone` 0.6 (BSD; Double Metaphone). Added as the `research` extra in `pyproject.toml`.
+- CPIMS+-style baseline with Double Metaphone (`benchmark/cpims_baseline.py`): recall@20 0.830 on 972 dev queries. The denominator differs from the token-pool baseline (944), so it is not yet a like-for-like comparison. Tests: `tests/test_cpims_baseline.py`.
+- Next: a Splink model for name, sex and province, with m and u values estimated on the training split, and province treated as a low-confidence field until validated.
