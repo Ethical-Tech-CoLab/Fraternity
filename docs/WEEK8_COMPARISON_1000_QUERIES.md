@@ -189,3 +189,19 @@ Same 1,000 dev queries; exact McNemar test; difference (alignment minus CPIMS-st
 - At @10 the CPIMS-style method is better than the alignment score on dev.
 - At @1 the difference is not established (p = 0.12).
 - The alignment score is not better than CPIMS-style on dev; this does not depend on the test split.
+
+
+## Paired tests on the held-out test split (7 Dec 2026, approved, one run each, corrected tie-break)
+Same protocol as dev. McNemar exact (two-sided); bootstrap 95% interval for the difference.
+
+| Comparison | K | Method A | Method B | Only A hit | Only B hit | p | Difference (95%) |
+|---|---|---|---|---|---|---|---|
+| CPIMS-style vs name and sex score | @1 | 0.625 | 0.586 | 103 | 64 | 0.003 | +0.039 (+0.013 to +0.065) |
+| CPIMS-style vs name and sex score | @10 | 0.778 | 0.717 | 114 | 53 | < 0.001 | +0.061 (+0.036 to +0.087) |
+| Alignment vs CPIMS-style | @1 | 0.597 | 0.625 | 69 | 97 | 0.036 | -0.028 (-0.054 to -0.004) |
+| Alignment vs CPIMS-style | @10 | 0.721 | 0.778 | 44 | 101 | < 0.001 | -0.057 (-0.079 to -0.033) |
+
+Reading:
+- CPIMS-style beats the name and sex score on test at @1 and @10. At @1 this confirms the dev result, which was only suggestive (dev p = 0.048).
+- CPIMS-style beats the alignment score on test at @1 and @10. At @1 the dev result (p = 0.12) was not significant; on test it is (p = 0.036). The two splits disagree on this point, so the @1 comparison with the alignment score is still not settled.
+- The test split was used once per comparison. No further looks.

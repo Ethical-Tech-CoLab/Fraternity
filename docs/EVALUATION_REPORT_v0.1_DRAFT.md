@@ -63,6 +63,9 @@ Same 1,000 dev queries, exact McNemar test and bootstrap interval for the differ
 ### Paired comparison, alignment score vs CPIMS-style (dev, 7 Dec 2026)
 Same 1,000 dev queries. At recall@10 the CPIMS-style method is better (-0.047; -0.070 to -0.023; p < 0.001). At recall@1 the difference is -0.020 (-0.044 to +0.004; p = 0.12): not established. The alignment score does not beat CPIMS-style on dev.
 
+### Paired tests on the held-out test split (7 Dec 2026)
+CPIMS-style beats the name and sex score at recall@1 (+0.039, +0.013 to +0.065; p = 0.003) and recall@10 (+0.061; p < 0.001). CPIMS-style beats the alignment score at recall@10 (+0.057; p < 0.001) and at recall@1 (+0.028; p = 0.036). The alignment-versus-CPIMS result at @1 is not significant on dev and is on test; the two splits differ there, so it is reported as unsettled. Details in `WEEK8_COMPARISON_1000_QUERIES.md`.
+
 ## 5. Human check (redone set)
 - 300 dev pairs, reviewed by the user with aids on screen (name similar, country, age ranges overlap, sex same). Answers and key are local; comparison summarised in `RESEARCH_LOG.md`, 7 Dec 2026.
 - Agreement when a decision was given: same person 96% (104/110); relatives 100% (50/50); request vs record 93%; shared element 79%; look-alike pairs 25% (14 of 57 decided).
