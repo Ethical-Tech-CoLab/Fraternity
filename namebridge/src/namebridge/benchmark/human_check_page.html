@@ -89,10 +89,10 @@ details li + li { margin-top: 4px; }
     <summary>How to judge a pair</summary>
     <ul>
       <li><b>Same person</b>: you would treat the two records as one person, despite spelling, order or age differences.</li>
-      <li><b>Different people</b>: they look like two people (another person with a similar name, a relative, a different age or sex).</li>
+      <li><b>Different people</b>: they look like two people (another person with a similar name, a relative, or a different sex). Ages and provinces are low confidence: a different age or province alone does not make two people different.</li>
       <li><b>Can't tell</b>: the records do not give enough to decide. This is a valid answer, not a failure.</li>
       <li>Tick <b>Looks unrealistic</b> when a record could not occur in real life (an impossible name, age or place). Add a note if you can say why.</li>
-      <li>Ages are as recorded: "about 20 (in 2017)" means the record, made in 2017, gave an age of about 20. A tracing request describes the sought person as a relative remembers them.</li>
+      <li>Ages are as recorded and are <b>low confidence</b> unless a document supports them: "about 20 (in 2017)" means the record, made in 2017, gave an age of about 20. "Born 1988" is only what the record says, not a checked fact. A tracing request describes the sought person as a relative remembers them.</li>
     </ul>
   </details>
 
@@ -153,8 +153,8 @@ const $ = (id) => document.getElementById(id);
 
 function ageText(a) {
   if (!a) return "not given";
-  if (a.birth_year != null) return "born " + a.birth_year;
-  return "about " + a.age_about + " (in " + a.at_year + ")";
+  if (a.birth_year != null) return "recorded as born " + a.birth_year + " (low confidence)";
+  return "recorded as about " + a.age_about + " (in " + a.at_year + ", low confidence)";
 }
 function row(dl, label, value) {
   const dt = document.createElement("dt"); dt.textContent = label;
@@ -169,8 +169,8 @@ function renderCard(el, r, letter) {
   const dl = document.createElement("dl");
   row(dl, "Recorded", r.record_year);
   row(dl, "Sex", r.sex === "F" ? "female" : r.sex === "M" ? "male" : null);
-  row(dl, "Age", ageText(r.age_or_birth));
-  row(dl, "Province", r.province_of_origin);
+  row(dl, "Age (low confidence)", ageText(r.age_or_birth));
+  row(dl, "Province (may be wrong or from another period)", r.province_of_origin);
   if (r.kind === "request") {
     row(dl, "Relationship", "searcher's " + r.relationship_said);
     row(dl, "Told by", r.requester_is_child ? "a child" : "an adult relative");
