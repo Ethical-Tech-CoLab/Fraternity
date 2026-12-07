@@ -59,6 +59,10 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-
 dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 0.9rem; }
 dt { color: var(--muted); }
 dd { margin: 0; font-family: var(--font-data); font-size: 0.85rem; overflow-wrap: anywhere; }
+.hints { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.hint { font-size: 14px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.hint.yes { border-color: var(--same); }
+.hint.no { border-color: var(--diff); }
 .verdict { display: grid; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
 .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 @media (max-width: 520px) { .choices { grid-template-columns: 1fr; } }
@@ -125,6 +129,8 @@ details li + li { margin-top: 4px; }
     <section class="card" id="card-a" aria-label="Record A"></section>
     <section class="card" id="card-b" aria-label="Record B"></section>
   </div>
+
+  <div class="hints" id="hints" aria-label="Aids (not evidence on their own)"></div>
 
   <section class="verdict" aria-label="Your answer">
     <div class="choices">
@@ -199,8 +205,53 @@ function renderCard(el, r, letter) {
 function order() {
   return $("show").value === "open" ? PAIRS.map((p, i) => i).filter((i) => !answers[PAIRS[i].pair_id] || i === idx) : PAIRS.map((p, i) => i);
 }
+function ageInterval(a) {
+  if (!a) return null;
+  const today = new Date().getFullYear();
+  const now = a.birth_year != null ? today - a.birth_year : a.age_about + (today - a.at_year);
+  return [Math.max(0, now - AGE_TOLERANCE), now + AGE_TOLERANCE];
+}
+function plainName(s) {
+  return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z ]/g, " ").trim();
+}
+function nameSim(x, y) {
+  const a = plainName(x), b = plainName(y);
+  if (!a || !b) return 0;
+  const m = [];
+  for (let i = 0; i <= a.length; i++) { m[i] = [i]; }
+  for (let j = 0; j <= b.length; j++) { m[0][j] = j; }
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return 1 - m[a.length][b.length] / Math.max(a.length, b.length);
+}
+function bestNameSim(na, nb) {
+  let best = 0;
+  for (const x of na) for (const y of nb) best = Math.max(best, nameSim(x, y));
+  return best;
+}
+function hint(label, ok, text) {
+  const s = document.createElement("span");
+  s.className = "hint " + (ok === true ? "yes" : ok === false ? "no" : "");
+  s.textContent = label + ": " + text;
+  return s;
+}
+function renderHints(p) {
+  const box = $("hints"); box.replaceChildren();
+  const na = [p.a.name, p.b.name].filter(Boolean);
+  const sim = bestNameSim([p.a.name || ""], [p.b.name || ""]);
+  box.append(hint("Name", sim >= 0.85, sim >= 0.85 ? "similar (" + Math.round(sim * 100) + "%)" : "not similar (" + Math.round(sim * 100) + "%)"));
+  const ca = p.a.claimed_origin, cb = p.b.claimed_origin;
+  if (ca && cb) box.append(hint("Country", ca === cb, ca === cb ? "same (" + ca + ")" : "different (" + ca + " / " + cb + ")"));
+  const ia = ageInterval(p.a.age_or_birth), ib = ageInterval(p.b.age_or_birth);
+  if (ia && ib) {
+    const overlap = ia[0] <= ib[1] && ib[0] <= ia[1];
+    box.append(hint("Age today", overlap, overlap ? "ranges overlap" : "ranges do not overlap"));
+  } else box.append(hint("Age today", null, "not given"));
+  box.append(hint("Note", null, "aids only; judge the records yourself"));
+}
 function render() {
   const p = PAIRS[idx];
+  renderHints(p);
   $("pairno").textContent = "Pair " + p.pair_id + " · " + (idx + 1) + " of " + PAIRS.length;
   renderCard($("card-a"), p.a, "A"); renderCard($("card-b"), p.b, "B");
   const a = answers[p.pair_id] || {};
