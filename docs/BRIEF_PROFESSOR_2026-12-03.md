@@ -24,7 +24,7 @@
 - **What we need:** (a) which difference counts: opposite sides of the country, or a different large region; (b) whether to build an official region table for each country first; (c) confirm that flagged records do not count. The reporting also needs a decision: a separate group, with the 13 same-name pairs reported on their own.
 - **Status:** the 300-pair check is being redone by the user, in parallel.
 
-**Status (7 Dec 2026): deferred.** The decision waits until the structure exists: (1) an official region table for Rwanda, Burundi and DR Congo, with sources; (2) a record flag for place or nationality errors, honoured by the rule; (3) the rule implemented and tested, so the decision can be tested on data. Nothing is decided by the professor for now.
+**Status (7 Dec 2026):** not sent to the professor as a decision. The user decided that province distances carry a confidence level, low by default and raised only by reviewed evidence (`REGION_TABLE_STATUS.md`).
 
 
 ## 3. Error costs (G4): how bad is each kind of mistake? (decided by you, 23 Nov)
