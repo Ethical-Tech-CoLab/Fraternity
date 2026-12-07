@@ -21,7 +21,7 @@ NEAR_WEIGHT = 0.6
 MAX_EDITS = 2
 
 
-def evaluate(build, limit=1000):
+def evaluate(build, limit=1000, max_edits=MAX_EDITS):
     build = Path(build)
     gold_r = {r["record_id"]: r for r in _read(build / "gold" / "records.jsonl")}
     pub_r = {r["record_id"]: r for r in _read(build / "public" / "records.jsonl")}
@@ -32,17 +32,17 @@ def evaluate(build, limit=1000):
     person = defaultdict(set)
     for rid, p, _ in dev:
         person[p].add(rid)
-    index = FuzzyIndex({i: _tokens(n) for i, (_, _, n) in enumerate(dev)}, max_edits=MAX_EDITS)
+    index = FuzzyIndex({i: _tokens(n) for i, (_, _, n) in enumerate(dev)}, max_edits=max_edits)
     queries = [q for q, g in sorted(gold_q.items())
                if g.get("split") == "dev" and g["expected"] == "found" and g["sought_person"] in person][:limit]
 
-    def score(qt, qf, name):
+    def score(qt, qf, name):  # noqa: E306
         rt = _tokens(name)
         s = 0.0
         for t in qt:
             if t in rt:
                 s += 1.0
-            elif min((edit_distance(t, x) for x in rt), default=99) <= MAX_EDITS:
+            elif min((edit_distance(t, x) for x in rt), default=99) <= max_edits:
                 s += NEAR_WEIGHT
         return (s / max(1, len(qt)), jaro_winkler(qf, fold(name)))
 
@@ -58,13 +58,13 @@ def evaluate(build, limit=1000):
             if truth & set(top[:k]):
                 hits[k] += 1
     n = len(queries)
-    return {"queries": n, "recall_at": {f"@{k}": round(hits[k] / n, 4) for k in KS},
+    return {"max_edits": max_edits, "queries": n, "recall_at": {f"@{k}": round(hits[k] / n, 4) for k in KS},
             "uses": "spelling-tolerant blocking (2 letters) and token-first ranking; no age or birth year"}
 
 
 def main(argv):
     opt = lambda flag, default=None: argv[argv.index(flag) + 1] if flag in argv else default
-    print(json.dumps(evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000))), ensure_ascii=False, indent=2))
+    print(json.dumps(evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000)), int(opt("--edits", MAX_EDITS))), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
