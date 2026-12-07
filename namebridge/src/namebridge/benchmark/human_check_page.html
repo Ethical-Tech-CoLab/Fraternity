@@ -151,15 +151,27 @@ const answers = {};
 let idx = 0, db = null, canSave = true;
 const $ = (id) => document.getElementById(id);
 
-const TODAY_YEAR = 2026; // reference year of the benchmark
-const AGE_TOLERANCE = 2; // years either side, since a recorded age or birth year is not exact
-function ageText(a) {
-  if (!a) return "not given";
-  let now;
-  if (a.birth_year != null) now = TODAY_YEAR - a.birth_year;
-  else now = a.age_about + (TODAY_YEAR - a.at_year);
+const AGE_TOLERANCE = 2; // years either side: a recorded age or birth year is not exact
+function ageRow(dl, a) {
+  const dt = document.createElement("dt"); dt.textContent = "Age (low confidence)";
+  const dd = document.createElement("dd");
+  if (!a) { dd.textContent = "not given"; dl.append(dt, dd); return; }
+  const today = new Date().getFullYear(); // read on the day the page is opened
+  let birthYear, now;
+  if (a.birth_year != null) {
+    birthYear = a.birth_year;
+    now = today - birthYear;
+    dd.append("recorded as born " + birthYear + " (low confidence); ");
+  } else {
+    birthYear = a.at_year - a.age_about;
+    now = a.age_about + (today - a.at_year);
+    dd.append("recorded as about " + a.age_about + " in " + a.at_year + " (low confidence); ");
+  }
   const lo = Math.max(0, now - AGE_TOLERANCE), hi = now + AGE_TOLERANCE;
-  return "about " + lo + " to " + hi + " years today";
+  const b = document.createElement("b");
+  b.textContent = "about " + lo + " to " + hi + " years old today";
+  dd.append(b);
+  dl.append(dt, dd);
 }
 function row(dl, label, value) {
   const dt = document.createElement("dt"); dt.textContent = label;
@@ -174,7 +186,7 @@ function renderCard(el, r, letter) {
   const dl = document.createElement("dl");
   row(dl, "Recorded", r.record_year);
   row(dl, "Sex", r.sex === "F" ? "female" : r.sex === "M" ? "male" : null);
-  row(dl, "Age today (estimate, low confidence)", ageText(r.age_or_birth));
+  ageRow(dl, r.age_or_birth);
   row(dl, "Province (may be wrong or from another period)", r.province_of_origin);
   if (r.kind === "request") {
     row(dl, "Relationship", "searcher's " + r.relationship_said);
