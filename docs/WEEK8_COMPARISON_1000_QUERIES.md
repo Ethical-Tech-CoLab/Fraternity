@@ -163,3 +163,16 @@ Test split, corrected neutral tie-break, one run per method (7 Dec 2026, approve
 
 - The ranking on test with the neutral tie-break matches dev: CPIMS-style best at @1 and @10; the alignment score and the name and sex score are close; Splink is lowest at @1.
 - The 5-level Splink setting and the alignment score's comparison with the score were chosen under the leak; they are reported as measured here, not as confirmed.
+
+
+## Paired test: CPIMS-style vs name and sex score, dev split (7 Dec 2026, corrected tie-break)
+Same 1,000 dev queries. Per query: hit or miss for each method. Exact McNemar test (two-sided) on the discordant queries; difference with a 95% bootstrap interval (2,000 resamples of queries, seed 1).
+
+| K | CPIMS-style | Score | Only CPIMS hit | Only score hit | McNemar p | Difference (95% bootstrap) |
+|---|---|---|---|---|---|---|
+| @1 | 0.624 | 0.598 | 93 | 67 | 0.048 | +0.026 (0.000 to 0.050) |
+| @10 | 0.765 | 0.711 | 101 | 47 | < 0.001 | +0.054 (0.030 to 0.077) |
+
+- At @10 the CPIMS-style method is clearly better on dev.
+- At @1 the difference is small and its interval reaches zero; p = 0.048 with one comparison, and the question was chosen after the results. Treat it as suggestive.
+- Dev only. The test split was not used for this comparison.
