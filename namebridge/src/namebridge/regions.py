@@ -24,12 +24,38 @@ def haversine_km(a, b):
     return 2 * EARTH_KM * math.asin(math.sqrt(h))
 
 
-def province_distance_km(country, prov_a, prov_b, period="current", centres=None):
-    """Kilometres between two provinces of one country in one period, or None if either is unknown.
-    Never mixes periods: a pre-2025 province is not compared with a current one here."""
+# Confidence levels, kept as separate states (never merged into a single "yes"):
+#   low      default for every province distance: the centre basis is official or geometric, but the
+#            distance has not been checked against any record or second source
+#   raised   a documented piece of evidence has been added (see UPGRADES); the level is then set by the
+#            person who reviewed the evidence, never by this code
+LOW = "low"
+RAISED = "raised"
+UPGRADES = ("second official source for the same centre", "checked against records of the same family or place",
+            "reviewer decision recorded in data/reviews/ with the evidence")
+
+
+def province_distance(country, prov_a, prov_b, period="current", centres=None, evidence=None):
+    """Distance between two provinces of one country and period, with its confidence.
+
+    Returns None when either province is unknown (never a guess). The confidence is "low" unless
+    `evidence` names a reviewed upgrade in UPGRADES. Periods are never mixed.
+    """
     centres = centres or load_centres()
     a = centres.get((country, prov_a.casefold(), period))
     b = centres.get((country, prov_b.casefold(), period))
     if a is None or b is None:
         return None
-    return haversine_km(a, b)
+    level = LOW
+    if evidence and all(e in UPGRADES for e in evidence):
+        level = RAISED
+    return {"km": round(haversine_km(a, b), 1), "confidence": level,
+            "basis": sorted({a["basis"], b["basis"]}),
+            "sources": sorted({a["source_name"], b["source_name"]}),
+            "evidence": list(evidence or [])}
+
+
+def province_distance_km(country, prov_a, prov_b, period="current", centres=None):
+    """Kilometres only, for callers that need a number. Carries no confidence: use province_distance."""
+    d = province_distance(country, prov_a, prov_b, period, centres)
+    return None if d is None else d["km"]
