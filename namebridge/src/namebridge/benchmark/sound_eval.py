@@ -16,7 +16,7 @@ from pathlib import Path
 
 from namebridge.benchmark.baseline import KS, _read, _tokens, build_index
 from namebridge.similarity import fold, jaro_winkler
-from namebridge.sound import sound_similarity
+from namebridge.sound import set_similarity, sound_similarity
 
 PACK_BY_ORIGIN = {"RW": "rw-kiny-2026.1", "BI": "bi-kirundi-2026.1", "CD": "cd-swc-ln-2026.1"}
 PACKS = Path(__file__).resolve().parents[3] / "data" / "packs"
@@ -26,7 +26,7 @@ def _pack(pack_id):
     return json.loads((PACKS / f"{pack_id}.json").read_text(encoding="utf-8"))
 
 
-def evaluate(build, limit=1000):
+def evaluate(build, limit=1000, method="single"):
     build = Path(build)
     gold_q = {q["query_id"]: q for q in _read(build / "gold" / "queries.jsonl")}
     gold_r = {r["record_id"]: r for r in _read(build / "gold" / "records.jsonl")}
@@ -67,12 +67,11 @@ def evaluate(build, limit=1000):
             rid, person, name = cands[i]
             rec_writer = public_r[rid]["writer_language"]
             jw = jaro_winkler(fold(q["sought"]["name"]), fold(name))
-            snd = sound_similarity(q["sought"]["name"], name, pack, writer_a=writer, writer_b=rec_writer)
+            score = set_similarity if method == "set" else sound_similarity
+            snd = score(q["sought"]["name"], name, pack, writer_a=writer, writer_b=rec_writer)
             scored.append((jw, snd, (jw + snd) / 2, rid, person))
         truth = person_records[sought]
-        if not any(s[4] == sought for s in scored):
-            continue
-        ceiling += 1
+        ceiling += 1  # every query in the fixed list counts; a miss is a miss
         slice_key = "by_ear" if "ear" in written[sought] else "self_or_document"
         count[slice_key] += 1
         for name_idx, key in ((0, "jw"), (1, "sound"), (2, "avg")):
@@ -98,7 +97,8 @@ def evaluate(build, limit=1000):
 
 def main(argv):
     opt = lambda flag, default=None: argv[argv.index(flag) + 1] if flag in argv else default
-    print(json.dumps(evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000))), ensure_ascii=False, indent=2))
+    print(json.dumps(evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000)), opt("--method", "single")),
+                     ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

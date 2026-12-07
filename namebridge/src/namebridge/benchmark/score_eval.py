@@ -69,9 +69,7 @@ def evaluate(build, limit=1000):
             scored_jw.append((jaro_winkler(fold(q["name"]), fold(name)), rid, person))
             scored_score.append((weight(params, q, rec), jaro_winkler(fold(q["name"]), fold(name)), rid, person))
             scored_sound.append((weight(params, q, rec, use_sound=True), jaro_winkler(fold(q["name"]), fold(name)), rid, person))
-        if not any(p == sought for _, _, p in [(s[2], None, s[3]) for s in scored_score]):
-            continue
-        used += 1
+        used += 1  # every query in the fixed list counts; a miss is a miss
         truth = person_records[sought]
         for key, ranked in (("jw", sorted(scored_jw, key=lambda s: -s[0])),
                             ("score", sorted(scored_score, key=lambda s: (-s[0], -s[1]))),
