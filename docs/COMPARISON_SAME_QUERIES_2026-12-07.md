@@ -11,7 +11,11 @@ All methods on the **same 1,000 dev queries** (first 1,000 queries with a findab
 | CPIMS-style, Double Metaphone | 0.641 | 0.737 | 0.777 | 0.814 |
 | Splink, with province | 0.601 | 0.693 | 0.724 | 0.771 |
 | Splink, without province | 0.570 | 0.651 | 0.701 | 0.753 |
+| Spelling-tolerant blocking, token-first ranking (2 letters) | 0.658 | 0.751 | 0.779 | 0.823 |
 
 Reading: the CPIMS-style Double Metaphone baseline is the best on this set at every K. The Splink model with province is second at rank 1 after the Double Metaphone baseline; Splink without province is not better than the simple Jaro-Winkler at rank 1. The sound comparison alone is below spelling.
 
 Limits: synthetic data; sound results partly circular; the Splink model uses EM on the train split with a simple two-rule blocking; not tuned on dev.
+
+## Addendum (7 Dec 2026): spelling tolerance
+Exact token blocking misses true matches whose spelling differs by 1–2 letters: 48 of the 1,000 queries had no shared token, but a token within 2 letters (`namebridge/src/namebridge/fuzzy.py`). The spelling-tolerant method adds those candidates. Ranking by Jaro-Winkler alone over the larger pool lost recall (@20 0.716), because similar distractors compete; ranking by exact tokens first, then near tokens, recovers it (@20 0.823, @1 0.658). The near-token weight (0.6) was set before the first run and not tuned. Evaluation: `namebridge/src/namebridge/benchmark/spelling_eval.py`.
