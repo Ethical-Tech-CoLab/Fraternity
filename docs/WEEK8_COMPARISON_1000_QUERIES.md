@@ -98,3 +98,21 @@ Test on dev (1,000 queries, same protocol):
 - The labelled-m result is close to the score on dev (0.594 at @1). It is not yet a result on test.
 - **Not adopted.** This is a second choice made on dev. Using the test split again would be a second look at it. Its final number needs a decision on whether to use the test split once more.
 - The label-based estimate in Splink itself failed (an SQL error in the library), so the m values were computed directly from the labelled train pairs and written into the model.
+
+
+## New method: alignment score (7 Dec 2026), dev split only
+`namebridge/src/namebridge/alignment.py`, evaluated by `namebridge/benchmark/align_eval.py`.
+Each name is aligned with the record's name by edit operations (match, substitution, insertion, deletion). The log-odds of each operation are learned from the train split: how often it appears in same-person pairs against random pairs. The score is the best alignment, plus the sex evidence from `score.py`.
+
+Design fixed before the result; one design was run. No parameter was changed after seeing dev.
+
+| Method | @1 | @5 | @10 | @20 |
+| --- | --- | --- | --- | --- |
+| Alignment score (new) | **0.618** | 0.691 | 0.718 | 0.749 |
+| Score, name and sex | 0.594 | 0.677 | 0.707 | 0.751 |
+| CPIMS+-style | 0.630 | 0.739 | 0.774 | 0.812 |
+| Splink, name and sex (5 levels, EM m) | 0.426 | 0.594 | 0.693 | 0.774 |
+
+- On dev, the alignment score is above the score at @1 and @10, and below CPIMS+ at @5 and @10.
+- **Not run on the test split.** Running it there is the one-time confirmation you need to approve. Nothing has been adopted as the result.
+- Tests: `tests/test_alignment.py` (4 tests).
