@@ -48,7 +48,8 @@ def _frame(rows):
 
 
 def _settings(link_type, use_province):
-    comps = [cl.JaroWinklerAtThresholds("name", [0.9, 0.7]), cl.ExactMatch("sex").configure(term_frequency_adjustments=False)]
+    # five name-similarity levels: chosen on dev (7 Dec), confirmed once on the held-out test split (7 Dec)
+    comps = [cl.JaroWinklerAtThresholds("name", [0.95, 0.9, 0.8, 0.7, 0.6]), cl.ExactMatch("sex").configure(term_frequency_adjustments=False)]
     if use_province:
         comps.append(cl.ExactMatch("province").configure(term_frequency_adjustments=False))
     return SettingsCreator(link_type=link_type, comparisons=comps,

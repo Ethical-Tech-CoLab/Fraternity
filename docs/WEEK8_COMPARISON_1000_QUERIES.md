@@ -44,3 +44,16 @@ Reading:
 - Dev split only, 1,000 queries: a difference of about 0.02 in recall@1 is not clearly beyond chance.
 - Synthetic benchmark; no age or birth year is used by any method (G10 open).
 - No method has been run on real corpus data.
+
+
+## Confirmation on the held-out test split (7 Dec 2026)
+Run once per configuration, with the same protocol as dev (first 1,000 test queries with a findable answer; name and sex; no province; record-id tie-break; seed 20261124). No further settings were tried on test.
+
+| Name levels | @1 | @5 | @10 | @20 |
+| --- | --- | --- | --- | --- |
+| 2 levels (0.9, 0.7), control | 0.420 | 0.588 | 0.694 | 0.773 |
+| 5 levels (0.95 to 0.6), adopted | **0.446** | **0.603** | 0.697 | 0.780 |
+
+- The gain is the same direction as on dev (+0.03 at @1 on dev, +0.026 on test). Two independent splits agree, which makes the finer levels more credible than the dev result alone.
+- The five levels are now the setting in `splink_eval.py` (`_settings`). The comparison with the other methods (table above) should be read with this setting.
+- Limits: 1,000 queries per split; differences of about 0.02 are close to chance for this size; synthetic data only.
