@@ -2463,3 +2463,14 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 ## 2026-12-07 — Letter tolerance: 1 letter added
 
 1 letter: recall@1 0.666, @20 0.825 (vs 2 letters 0.658 / 0.823). The difference is about 8 queries out of 1,000 and within noise. 2 letters kept because it covers the real variations (two-letter differences) at almost no cost. The earlier recommendation was made before this test was run.
+
+
+## 2026-12-07 — Week 8 closed for the report (methods and evaluation)
+
+- Benchmark: frozen, seed 20261124. Dev and test splits used under the protocol: first 1,000 queries with a findable answer.
+- Ties in rankings: broken by record id until 7 Dec, which leaked the answer (ascending 0.682, descending 0.583, random 0.631 for CPIMS-style). Replaced by a neutral hash (`namebridge/src/namebridge/tiebreak.py`). All dev and test results were rerun with it; earlier values withdrawn.
+- Test split used once per method and once per paired comparison, under the user's approval (7 Dec). Splink name levels: the 5-level setting was chosen on dev and confirmed once on test, before the tie leak was found; this choice is to be checked again.
+- Results on test (recall@1 / @10): CPIMS-style 0.625 / 0.778; name and sex score 0.586 / 0.717; alignment 0.597 / 0.721; name only 0.574 / 0.708; Splink 0.422 / 0.679.
+- Paired tests on test: CPIMS-style > score (@1 p=0.003; @10 p<0.001); CPIMS-style > alignment (@1 p=0.036; @10 p<0.001).
+- Open: Splink variant with labelled m (0.565 on dev under the leak; not re-measured with the neutral tie-break); graph features; calibration; full slices; commercial option.
+- Not used: any age or birth-year data (G10 open). Synthetic data only.
