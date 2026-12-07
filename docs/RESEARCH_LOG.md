@@ -2441,3 +2441,11 @@ Name-and-sex score (parameters from train only, no age): recall@20 0.796 vs 0.78
 Approved by the professor (as reported by the user, 7 Dec 2026). Installed in the research environment: `splink` 4.0.16 (MIT; runs locally on DuckDB, data stays on the machine) and `metaphone` 0.6 (BSD; Double Metaphone). Added as the `research` extra in `pyproject.toml`.
 - CPIMS+-style baseline with Double Metaphone (`benchmark/cpims_baseline.py`): recall@20 0.830 on 972 dev queries. The denominator differs from the token-pool baseline (944), so it is not yet a like-for-like comparison. Tests: `tests/test_cpims_baseline.py`.
 - Next: a Splink model for name, sex and province, with m and u values estimated on the training split, and province treated as a low-confidence field until validated.
+
+## 2026-12-07 — Splink model: first evaluation (dev, 962 queries in pool)
+
+Splink 4.0.16, DuckDB (local), parameters trained on the train split only (EM with token and Double Metaphone blocking), linking queries to dev records. No age. Results (recall@1 / @20): with province (low confidence) 0.483 / 0.803; without province 0.584 / 0.766; Jaro-Winkler baseline 0.623 / 0.789 (944 queries). The Splink model does not beat the baseline at rank 1. Province raises recall@20 and lowers rank-1 precision.
+
+Technical note: the linker must use its own DuckDB database; reusing the trainer's database returned no predictions (fixed in `splink_eval.py`).
+
+Next: check whether province-as-low-confidence (a weight capped by validation) should be used for ranking, or only as a review hint; decide with the user.
