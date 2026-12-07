@@ -72,6 +72,20 @@ CPIMS-style beats the name and sex score at recall@1 (+0.039, +0.013 to +0.065; 
 - Look-alike pairs with the same name (13): 11 answered "same person", 1 "different", 1 unsure.
 - Province differed in 59 of 60 look-alike pairs. Because the aids and the province field do not separate the hard cases, the report treats look-alikes as a separate stratum, **not verifiable from the record**, not counted as right or wrong in the headline numbers (`DECISIONS_OPEN.md`).
 
+## 5b. Results against the design judgments (CONCEPT-IDEA §6)
+The concept scores each option on five criteria (utility 30%, feasibility 20%, explainability 15%, privacy and safety 20%, maintainability 15%). The benchmark measures only utility, and only on synthetic data. What it says about the scores:
+
+| Option in §6 | Concept weighted score | What the benchmark shows (utility) |
+|---|---|---|
+| 5. Deterministic and phonetic matching ("baseline only") | 3.42 | The CPIMS-style phonetic method is the strongest tested at recall@1 and @10 on test (0.625 and 0.778), above the probabilistic name and sex score (0.586 and 0.717) and the alignment score (0.597 and 0.721). |
+| 2. Probabilistic linkage ("recommended MVP core") | 4.11 | Name and sex score and Splink are below the phonetic method. The probabilistic score is close to name-only search. |
+| 1. Hybrid (graph, probabilistic linkage, review) | 4.63 | Not tested. The graph and review parts are not in this benchmark. |
+
+Reading, for the investigator and the professor:
+- On utility, the phonetic method is the strongest of the methods tested, against the concept's view that it is a baseline only. The concept's utility score of 5.0 for the hybrid option is not tested here.
+- The phonetic method has lower maintainability (language-specific rules) and is not scored in this benchmark on explainability or privacy. Those criteria are still judgments.
+- **Not changed.** The concept's scores are the professor's and the investigator's to revise. This section only states the evidence.
+
 ## 6. What was built and tested (not results)
 - Access controls: roles, protected routing, purpose check, retention, deletion, tamper-evident audit log, minimum view, logged field openings (`access.py`, tests).
 - Decision corrections: hash-chained log; a reversal flags dependent decisions (`corrections.py`).
