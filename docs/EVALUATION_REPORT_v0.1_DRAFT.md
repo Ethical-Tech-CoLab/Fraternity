@@ -52,7 +52,7 @@ Note: the earlier CPIMS value of 0.641 in `COMPARISON_SAME_QUERIES_2026-12-07.md
 
 Test split, corrected neutral tie-break, one run per method (7 Dec 2026, approved by the user). Same protocol: first 1,000 test queries with a findable answer. 95% Wilson intervals; they do not account for pairing.
 
-- CPIMS-style is highest at @1, @5 and @10. Its @1 interval (0.595-0.652 approx.) overlaps the name and sex score's; at @10 it does not overlap the name-only method's.
+- CPIMS-style is highest at @1, @5 and @10. Its @1 interval (0.595-0.654) overlaps the name and sex score's; at @10 it does not overlap the name-only method's.
 - The alignment score is above the name and sex score at @1 (0.597 against 0.586) and at @10 (0.721 against 0.717); the differences are inside the intervals. It is below the CPIMS-style method at @1 and @5.
 - Splink is clearly below the others at @1. Its variant with labelled m (0.565 on dev, measured with the leaking tie-break) is not reported on test.
 - Province is a low-confidence field and is not reported on test.
