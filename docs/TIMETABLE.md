@@ -289,22 +289,22 @@ Plan (all items done 26 Oct):
 - **Oral-report errors** (§5.4A): names generated as heard and written down by a caseworker with another language's spelling habits, using each pack's conventions and confusions.
 - **Done when:** the gold set passes the realism checks, and a sample of 300 pairs has had a human check.
 
-**Checks for week 6 (status on 23 Nov 2026)**
+**Checks for week 6 (status updated 7 Dec 2026; the 23 Nov results are kept where they still hold)**
 
 | # | Check | Result | Where |
 | --- | --- | --- | --- |
-| C1 | Fidelity test (9 pre-registered limits) on the frozen world | ✔ 9/9 pass under the rule in force at freeze (commit `63a40e9`) | `realism.py`; `params-2026.1.json` |
+| C1 | Fidelity test (9 pre-registered limits) on the frozen world | ✔ 9/9 pass on the 3 Dec freeze (seed 20261124, after the pre-registered seed rule; seed 20261123 failed one check). The 23 Nov freeze (`63a40e9`) is superseded | `realism.py`; `params-2026.1.json` |
 | C2 | Copy test (how often a synthetic name is shared) | ✔ reported (RW 32%, BI 36% of homonyms in the 16 Nov run) | `realism.py` |
 | C3 | Size check: people needed for the targets at 26 Oct ratios | ✔ 31,206 people, 31,016 needed, binding: minor precision | `world.py`; `manifest.json` |
 | C4 | Query size check: at least 414 findable test queries per key slice | ✔ passes | `queries.py`; `manifest.json` |
-| C5 | Reproducibility: rebuild from the frozen commit gives identical file hashes | ✔ 15 of 15 hashes identical (23 Nov) | `FREEZE.json` |
+| C5 | Reproducibility: rebuild from the frozen commit gives identical file hashes | ✔ 15 of 15 hashes identical on the 3 Dec freeze (commit `b9a6e82`); the file was rewritten on 3 Dec | `FREEZE.json` |
 | C6 | Test suite | ✔ 211 pass (23 Nov) | `namebridge/tests` |
-| C7 | Human check on 300 pairs (dev split) | ✔ done 23 Nov. Agreement with the gold: same person 99%, relatives 98%, request vs record 100%, shared element 90%, **look-alikes 12.5%** | `comparison.json` (local) |
+| C7 | Human check on 300 pairs (dev split) | ✔ done 23 Nov, and a redone set of 300 pairs on 7 Dec (visible-difference look-alikes, aids on screen): same person 96%, relatives 100%, look-alikes 25%, same-name look-alikes 1 of 13 agree. 23 Nov: Agreement with the gold: same person 99%, relatives 98%, request vs record 100%, shared element 90%, **look-alikes 12.5%** | `comparison.json` (local) |
 | C8 | Unrealistic flags from the reviewer | ✔ none of the 300 pairs flagged | `comparison.json` |
-| C9 | Look-alike labels: reporting rule | ✔ decided by the user 23 Nov: separate stratum, "not verifiable from the record", not counted as correct or wrong (`BENCHMARK_PROTOCOL.md` §5). **For the professor to confirm** (`DECISIONS_OPEN.md`) | `BENCHMARK_PROTOCOL.md` §5 |
+| C9 | Look-alike labels: reporting rule | ⏳ the professor has not confirmed it yet. The user decided on 23 Nov: separate stratum, "not verifiable from the record", not counted as correct or wrong (`BENCHMARK_PROTOCOL.md` §5). **For the professor to confirm** (`DECISIONS_OPEN.md`) | `BENCHMARK_PROTOCOL.md` §5 |
 | C10 | Soft-gate override (G4, freeze on the 26 Oct ratios) | ✔ recorded 23 Nov, with what may need redoing | `RESEARCH_LOG.md` |
-| C11 | G4 levels | ✔ kept as decided on 26 Oct (user, 23 Nov); no numeric reference found in the family-tracing field. A change later means regenerating and re-freezing the test and holdout | `RESEARCH_LOG.md` (23 Nov); `G4_REVERSE_STRESS.md` §5B |
-| C12 | Not applied: the look-alike redesign and the F6 band amendment | ⏸ stashed (`git stash`), not applied: applying them needs the 300 pairs answered again | `RESEARCH_LOG.md` (23 Nov) |
+| C11 | G4 levels | ✔ kept as decided on 26 Oct (user, 23 Nov; resolved, 3 Dec); no numeric reference found in the family-tracing field. A change later means regenerating and re-freezing the test and holdout | `RESEARCH_LOG.md` (23 Nov); `G4_REVERSE_STRESS.md` §5B |
+| C12 | The look-alike redesign and the F6 band amendment | ✔ applied on 3 Dec (commit `b9a6e82`); the redone 300-pair check was answered on 7 Dec | `RESEARCH_LOG.md` (23 Nov) |
 
 **Done-when, read literally:** the gold set passes the realism checks (C1) and the 300-pair human check is done (C7). The human check did not agree with the gold on the look-alike pairs (C7, C9), so the benchmark is reported with that limit stated.
 
