@@ -18,6 +18,7 @@ from metaphone import doublemetaphone
 
 from namebridge.benchmark.baseline import KS, _read, _tokens
 from namebridge.similarity import fold
+from namebridge.tiebreak import neutral
 
 EXACT_BOOST = 1.5
 
@@ -81,7 +82,7 @@ def evaluate(build, limit=1000, split="dev"):
             for c in toks:
                 pool |= by_code.get(c, set())
         used += 1  # every query in the fixed list counts
-        ranked = sorted(pool, key=lambda rid: -score(qc, rec_codes[rid]))
+        ranked = sorted(pool, key=lambda rid: (-score(qc, rec_codes[rid]), neutral(qid, rid)))
         for k in KS:
             if person_records[sought] & set(ranked[:k]):
                 hits[k] += 1

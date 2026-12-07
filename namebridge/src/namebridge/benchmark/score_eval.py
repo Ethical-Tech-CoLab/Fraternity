@@ -16,6 +16,7 @@ from namebridge.sound import sound_similarity  # noqa: F401 (used via score)
 import json as _json
 from pathlib import Path as _P
 from namebridge.similarity import fold, jaro_winkler
+from namebridge.tiebreak import neutral
 
 
 def _rows(build):
@@ -71,9 +72,9 @@ def evaluate(build, limit=1000, split="dev"):
             scored_sound.append((weight(params, q, rec, use_sound=True), jaro_winkler(fold(q["name"]), fold(name)), rid, person))
         used += 1  # every query in the fixed list counts; a miss is a miss
         truth = person_records[sought]
-        for key, ranked in (("jw", sorted(scored_jw, key=lambda s: -s[0])),
-                            ("score", sorted(scored_score, key=lambda s: (-s[0], -s[1]))),
-                            ("score_sound", sorted(scored_sound, key=lambda s: (-s[0], -s[1])))):
+        for key, ranked in (("jw", sorted(scored_jw, key=lambda s: (-s[0], neutral(qid, s[1])))),
+                            ("score", sorted(scored_score, key=lambda s: (-s[0], -s[1], neutral(qid, s[2])))),
+                            ("score_sound", sorted(scored_sound, key=lambda s: (-s[0], -s[1], neutral(qid, s[2]))))):
             top = [s[-2] for s in ranked[:max(KS)]]
             for k in KS:
                 if truth & set(top[:k]):
