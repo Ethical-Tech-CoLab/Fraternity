@@ -24,7 +24,8 @@ Exact token blocking misses true matches whose spelling differs by 1–2 letters
 | Letter changes allowed | recall@1 | recall@5 | recall@10 | recall@20 |
 |---|---|---|---|---|
 | 0 (exact tokens, token-first ranking) | 0.638 | 0.727 | 0.752 | 0.797 |
+| 1 | 0.666 | 0.752 | 0.781 | 0.825 |
 | 2 | 0.658 | 0.750 | 0.778 | 0.823 |
 | 3 | 0.659 | 0.737 | 0.764 | 0.803 |
 
-Reading: 2 letters gives the best recall@20. 3 letters adds more similar but wrong candidates, and recall@20 falls back. The gain over 0 comes from both the extra candidates and the token-first ranking. Recommendation: keep 2 letters.
+Reading: 1 letter is marginally the best (about 8 queries above 2 letters, within the noise of 1,000 queries). 2 letters is almost as good and covers the real variations the investigator named (for example, Maryah from Mariah: two letters). 3 letters adds more similar but wrong candidates, and recall@20 falls back. Recommendation: keep 2 letters, because it covers more real spellings for a small cost; 1 letter is the alternative if false candidates matter more.

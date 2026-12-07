@@ -2459,3 +2459,7 @@ Reading: on the hard cases (look-alikes, especially same-name ones) the reviewer
 ## 2026-12-07 — Letter tolerance: 2 vs 3 letters
 
 Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @20 0.803; 0 letters 0.638, @20 0.797. Three letters adds distractors and does not improve recall@20. Recommendation: keep 2 letters. Report in the v0.1 evaluation.
+
+## 2026-12-07 — Letter tolerance: 1 letter added
+
+1 letter: recall@1 0.666, @20 0.825 (vs 2 letters 0.658 / 0.823). The difference is about 8 queries out of 1,000 and within noise. 2 letters kept because it covers the real variations (two-letter differences) at almost no cost. The earlier recommendation was made before this test was run.
