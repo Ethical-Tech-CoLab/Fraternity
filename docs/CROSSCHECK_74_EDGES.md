@@ -75,9 +75,9 @@ Not checked: amosi → amos, daniele → daniel, imanweli → emmanouel, yobo an
 Supported: aaron / aaroni → aharon (Hebrew form of Aaron); abeli → hevel (Hebrew form of Abel); dinah → dinah (same); hannah → hannah (same); goliath / goliyati → golyat (Hebrew form of Goliath); esawu → esav (Hebrew form of Esau); debora → devorah (Hebrew form of Deborah); rebecca → rivqah (Hebrew form of Rebecca); solomon → shlomo (Hebrew); absalom → avshalom (Hebrew form); joabi → yoav (Hebrew form of Joab); miriyamu → miryam (Hebrew, Miriam); natan → natan (same); zakayo → zakchaios (Swahili Zakayo = Zacchaeus).
 Not checked: adamu → adam (Hausa form, not searched), felikisi → felix (Swahili form), rahabu / rahab → rahav, jeroboam → yarovam, jonathan → yehonatan, kayina → qayin, ribeni → reuven, elisa → elisha, efereimu → efrayim, labani → lavan, corneille / korneliyo → kornelios, ezechias → hizqiyahu.
 
-### Totals after the second pass
-- Supported or consistent: about 45 of 74 (first and second pass together).
-- Flagged or raising a question: impano/mpano, nishimwe, uwineza, jide, plus the "same root, different label" pairs (claudine, francoise, jeanne, justine).
-- Not checked: about 20, mostly the less common forms (Swahili, Yoruba, Hausa or French spellings).
+### Totals after the second pass (counted by hand from the lists above; approximate)
+- Supported or consistent: about 40.
+- Flagged or raising a question: 8 (impano/mpano, nishimwe x2, uwineza, jide, and the four French feminine pairs claudine, francoise, jeanne, justine).
+- Not checked: about 26.
 
 Each "not checked" edge can be searched in a next pass if you want full coverage.
