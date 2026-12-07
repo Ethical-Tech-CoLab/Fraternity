@@ -92,7 +92,7 @@ details li + li { margin-top: 4px; }
       <li><b>Different people</b>: they look like two people (another person with a similar name, a relative, or a different sex). Ages and provinces are low confidence: a different age or province alone does not make two people different.</li>
       <li><b>Can't tell</b>: the records do not give enough to decide. This is a valid answer, not a failure.</li>
       <li>Tick <b>Looks unrealistic</b> when a record could not occur in real life (an impossible name, age or place). Add a note if you can say why.</li>
-      <li>Ages are as recorded and are <b>low confidence</b> unless a document supports them: "about 20 (in 2017)" means the record, made in 2017, gave an age of about 20. "Born 1988" is only what the record says, not a checked fact. A tracing request describes the sought person as a relative remembers them.</li>
+      <li>Ages are an estimate of the age today, with a margin of 2 years either side, and are <b>low confidence</b>. A tracing request describes the sought person as a relative remembers them.</li>
     </ul>
   </details>
 
@@ -151,10 +151,15 @@ const answers = {};
 let idx = 0, db = null, canSave = true;
 const $ = (id) => document.getElementById(id);
 
+const TODAY_YEAR = 2026; // reference year of the benchmark
+const AGE_TOLERANCE = 2; // years either side, since a recorded age or birth year is not exact
 function ageText(a) {
   if (!a) return "not given";
-  if (a.birth_year != null) return "recorded as born " + a.birth_year + " (low confidence)";
-  return "recorded as about " + a.age_about + " (in " + a.at_year + ", low confidence)";
+  let now;
+  if (a.birth_year != null) now = TODAY_YEAR - a.birth_year;
+  else now = a.age_about + (TODAY_YEAR - a.at_year);
+  const lo = Math.max(0, now - AGE_TOLERANCE), hi = now + AGE_TOLERANCE;
+  return "about " + lo + " to " + hi + " years today";
 }
 function row(dl, label, value) {
   const dt = document.createElement("dt"); dt.textContent = label;
@@ -169,7 +174,7 @@ function renderCard(el, r, letter) {
   const dl = document.createElement("dl");
   row(dl, "Recorded", r.record_year);
   row(dl, "Sex", r.sex === "F" ? "female" : r.sex === "M" ? "male" : null);
-  row(dl, "Age (low confidence)", ageText(r.age_or_birth));
+  row(dl, "Age today (estimate, low confidence)", ageText(r.age_or_birth));
   row(dl, "Province (may be wrong or from another period)", r.province_of_origin);
   if (r.kind === "request") {
     row(dl, "Relationship", "searcher's " + r.relationship_said);
