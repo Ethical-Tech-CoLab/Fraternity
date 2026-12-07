@@ -1,0 +1,275 @@
+{
+ "description": "Administrative centre of each current province (official gazetteer, UK PCGN factfiles). Used only to measure the distance between two provinces. Rwanda not yet added.",
+ "units": [
+  {
+   "country": "CD",
+   "province": "Bas-Uélé",
+   "admin_centre": "Buta",
+   "lat": 2.78583,
+   "lon": 24.73,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Équateur",
+   "admin_centre": "Mbandaka",
+   "lat": 0.04861,
+   "lon": 18.26028,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Haut-Katanga",
+   "admin_centre": "Lubumbashi",
+   "lat": -11.67139,
+   "lon": 27.47917,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Haut-Lomami",
+   "admin_centre": "Kamina",
+   "lat": -8.735,
+   "lon": 24.99806,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Haut-Uélé",
+   "admin_centre": "Isiro",
+   "lat": 2.77389,
+   "lon": 27.61611,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Ituri",
+   "admin_centre": "Bunia",
+   "lat": 1.55944,
+   "lon": 30.25222,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Kasaï",
+   "admin_centre": "Tshikapa",
+   "lat": -6.41917,
+   "lon": 20.79333,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Kasaï Central",
+   "admin_centre": "Kananga",
+   "lat": -5.89611,
+   "lon": 22.41667,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Kasaï Oriental",
+   "admin_centre": "Mbuji-Mayi",
+   "lat": -6.13417,
+   "lon": 23.61028,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Kinshasa",
+   "admin_centre": "Kinshasa",
+   "lat": -4.325,
+   "lon": 15.32222,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Kongo Central",
+   "admin_centre": "Matadi",
+   "lat": -5.83861,
+   "lon": 13.46306,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Kwango",
+   "admin_centre": "Kenge",
+   "lat": -4.85361,
+   "lon": 16.96444,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Kwilu",
+   "admin_centre": "Bandundu",
+   "lat": -3.31694,
+   "lon": 17.38056,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Lomami",
+   "admin_centre": "Kabinda",
+   "lat": -6.13917,
+   "lon": 24.48333,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Lualaba",
+   "admin_centre": "Kolwezi",
+   "lat": -10.71667,
+   "lon": 25.4725,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Mai-Ndombe",
+   "admin_centre": "Inongo",
+   "lat": -1.9275,
+   "lon": 18.28806,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Maniema",
+   "admin_centre": "Kindu",
+   "lat": -2.94361,
+   "lon": 25.9225,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Mongala",
+   "admin_centre": "Lisala",
+   "lat": 2.15389,
+   "lon": 21.515,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Nord-Kivu",
+   "admin_centre": "Goma",
+   "lat": 1.67417,
+   "lon": 29.22833,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Nord-Ubangi",
+   "admin_centre": "Gbadolite",
+   "lat": 4.27889,
+   "lon": 21.00278,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Sankuru",
+   "admin_centre": "Lusambo",
+   "lat": -4.975,
+   "lon": 23.44389,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Sud-Kivu",
+   "admin_centre": "Bukavu",
+   "lat": -2.49083,
+   "lon": 28.84278,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Sud-Ubangi",
+   "admin_centre": "Gemena",
+   "lat": 3.25639,
+   "lon": 19.77222,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Tanganyika",
+   "admin_centre": "Kalemie",
+   "lat": -5.91889,
+   "lon": 29.19028,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "CD",
+   "province": "Tshopo",
+   "admin_centre": "Kisangani",
+   "lat": -0.51667,
+   "lon": 25.18333,
+   "source": "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, DR Congo (2023)"
+  },
+  {
+   "country": "BI",
+   "province": "Bujumbura",
+   "admin_centre": "Bujumbura",
+   "lat": -3.38194,
+   "lon": 29.36139,
+   "source": "https://assets.publishing.service.gov.uk/media/68b99685b0a373a01819fe3c/Burundi_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)"
+  },
+  {
+   "country": "BI",
+   "province": "Buhumuza",
+   "admin_centre": "Cankuzo",
+   "lat": -3.21861,
+   "lon": 30.55278,
+   "source": "https://assets.publishing.service.gov.uk/media/68b99685b0a373a01819fe3c/Burundi_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)"
+  },
+  {
+   "country": "BI",
+   "province": "Gitega",
+   "admin_centre": "Gitega",
+   "lat": -3.42694,
+   "lon": 29.92472,
+   "source": "https://assets.publishing.service.gov.uk/media/68b99685b0a373a01819fe3c/Burundi_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)"
+  },
+  {
+   "country": "BI",
+   "province": "Burunga",
+   "admin_centre": "Makamba",
+   "lat": -4.13472,
+   "lon": 29.80389,
+   "source": "https://assets.publishing.service.gov.uk/media/68b99685b0a373a01819fe3c/Burundi_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)"
+  },
+  {
+   "country": "BI",
+   "province": "Butanyerera",
+   "admin_centre": "Ngozi",
+   "lat": -2.9075,
+   "lon": 29.83056,
+   "source": "https://assets.publishing.service.gov.uk/media/68b99685b0a373a01819fe3c/Burundi_Toponymic_Factfile.pdf",
+   "source_name": "UK PCGN Toponymic Factfile, Burundi (2025)"
+  }
+ ]
+}
