@@ -176,3 +176,16 @@ Same 1,000 dev queries. Per query: hit or miss for each method. Exact McNemar te
 - At @10 the CPIMS-style method is clearly better on dev.
 - At @1 the difference is small and its interval reaches zero; p = 0.048 with one comparison, and the question was chosen after the results. Treat it as suggestive.
 - Dev only. The test split was not used for this comparison.
+
+
+## Paired test: alignment score vs CPIMS-style, dev split (7 Dec 2026, corrected tie-break)
+Same 1,000 dev queries; exact McNemar test; difference (alignment minus CPIMS-style) with a 95% bootstrap interval.
+
+| K | Alignment | CPIMS-style | Only alignment hit | Only CPIMS hit | McNemar p | Difference (95% bootstrap) |
+|---|---|---|---|---|---|---|
+| @1 | 0.604 | 0.624 | 63 | 83 | 0.116 | -0.020 (-0.044 to +0.004) |
+| @10 | 0.718 | 0.765 | 44 | 91 | < 0.001 | -0.047 (-0.070 to -0.023) |
+
+- At @10 the CPIMS-style method is better than the alignment score on dev.
+- At @1 the difference is not established (p = 0.12).
+- The alignment score is not better than CPIMS-style on dev; this does not depend on the test split.
