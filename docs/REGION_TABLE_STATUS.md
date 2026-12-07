@@ -12,7 +12,10 @@ The rule for look-alike pairs needs the distance between two provinces. The deci
 
 ## What is missing
 - **Kigali City:** a city, not a province; the rule must decide how to treat it (open).
-- **The older Burundi provinces** (18): needed for records written before 2025. The places file links old to new names; the mapping is not yet used by the distance function.
+- **The older Burundi provinces** (18, before 2025). Checked 7 Dec 2026:
+  - **Confirmed:** the 18 names and their chefs-lieux (CIA World Factbook archive, editions 2014–2024; Statoids; French Wikipedia table, a pointer only). The mapping from each old province to the 2025 province is in  (sources , , ; 2025 merges, with  flags where a province was split).
+  - **Missing:** coordinates for the 18 old centres. The PCGN 2025 factfile lists only the five new provinces. No official source with these coordinates was found in one search. Options: the OCHA COD-AB 2017 dataset (version 01, 18 provinces), if its attribute table has centres; or use the new province for each old one, which loses precision where the merge was partial.
+  - **Decision for now:** a record from before 2025 is mapped to its 2025 province through the existing mapping, and flagged as coarse. No coordinates are invented.
 - **The threshold** (what counts as "far"): not set. It is a parameter for the rule, to be decided with the professor.
 - **Error flags** on records (place from another period; nationality changed): not yet used by the rule.
 
