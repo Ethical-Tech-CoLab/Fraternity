@@ -116,3 +116,18 @@ Design fixed before the result; one design was run. No parameter was changed aft
 - On dev, the alignment score is above the score at @1 and @10, and below CPIMS+ at @5 and @10.
 - **Not run on the test split.** Running it there is the one-time confirmation you need to approve. Nothing has been adopted as the result.
 - Tests: `tests/test_alignment.py` (4 tests).
+
+
+## Alignment score on the held-out test split (7 Dec 2026): one confirmation run
+Approved by the user. Same protocol: first 1,000 test queries, frozen benchmark, no parameter changed.
+
+| Method | recall@1 (95% CI) | recall@5 | recall@10 (95% CI) |
+| --- | --- | --- | --- |
+| Alignment score (new) | 0.609 (0.578-0.639) | 0.684 | 0.721 (0.694-0.747) |
+| CPIMS+-style (test) | 0.622 (0.592-0.652) | 0.737 | 0.779 (0.752-0.804) |
+| Score, name and sex (test) | 0.593 (0.562-0.623) | 0.675 | 0.717 (0.688-0.744) |
+
+- The alignment score holds its gain over the score at @1 on test (0.609 against 0.593), though the intervals overlap.
+- It is below the CPIMS+-style method at @5 (0.684 against 0.737) and @10 (0.721 against 0.779). The intervals of recall@10 do not overlap.
+- So the alignment score is a reasonable method, not the best one. The CPIMS+-style method remains the best on test at @5 and @10.
+- Not established: whether the alignment score beats the score or CPIMS+ at @1, without a paired test on the same queries.
