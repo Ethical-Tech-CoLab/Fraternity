@@ -44,3 +44,4 @@ Not checked. The 30 sampled edges were not searched in this pass. Next step: sea
 - Dictionary and name-list pages are not etymology research. They give a common, reasonable reading, and they can be wrong or simplified.
 - A "supported" verdict does not confirm that the registry entries are linked in the way the edge says.
 - Wikipedia is not used as a source (project rule).
+- Review page for the 74 edges: https://claude.ai/artifact/DCkYHvRmYtHMc5RcycFVKU
