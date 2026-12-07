@@ -20,7 +20,22 @@ Run on the frozen benchmark (seed 20261124), dev split, the first 1,000 queries 
 - **Fixed: not reproducible.** Two causes. (1) The random sample for the u estimate had no seed (fixed: seed 20261124). (2) Candidates with equal weight were ordered by the order DuckDB returned the rows, which changes between runs; ties are now broken by record id. With both fixed, three runs give identical numbers.
 - **Coarse name levels.** The name comparison has only two levels (similarity at or above 0.9, and at or above 0.7). Spelling variants below 0.7 fall to the lowest level, which carries a large penalty (weight about -33), so Splink cannot tell them apart. The score uses the continuous similarity and the sound layer, so it does not have this problem.
 - **Ties (still open).** Many candidates share the top weight (40 tied in one query). The tie-break by record id is deterministic but meaningless: a tie is still a guess. The score breaks ties by similarity, which Splink does not do.
-- **Finer levels (not yet tested with the fixed seed and tie-break).** With five levels (0.95 to 0.6) recall@1 was 0.519 in one run, and with two levels 0.563 in another, both unseeded. Not conclusive; see the next step.
+## Variants tested on the dev split (7 Dec, after the fixes; name and sex, no province)
+Test script: scratch only; the control reproduced 0.396 exactly, which checks the script against the evaluation.
+
+| Name levels | Tie-break | @1 | @5 | @10 | @20 |
+| --- | --- | --- | --- | --- | --- |
+| 2 levels (0.9, 0.7) | record id | 0.396 | 0.584 | 0.687 | 0.777 |
+| 2 levels (0.9, 0.7) | name similarity | 0.395 | 0.568 | 0.664 | 0.744 |
+| 5 levels (0.95 to 0.6) | record id | **0.426** | **0.594** | 0.693 | 0.774 |
+| 5 levels (0.95 to 0.6) | name similarity | 0.406 | 0.571 | 0.667 | 0.747 |
+
+Reading:
+- Finer name levels help @1 by 0.03 and @5 by 0.01 on dev. The gain is small against 1,000 queries; it is not yet a finding.
+- Breaking ties by name similarity makes the result worse in every combination. The score does this differently (similarity is part of its weight), so the two should not be compared on this point.
+- **Not adopted.** The choice of five levels was made after seeing the dev split. The code is unchanged. If it is adopted, its final number must come from the held-out test split, which is not used for this choice.
+
+- **Finer levels (done above).** With five levels (0.95 to 0.6) recall@1 was 0.519 in one run, and with two levels 0.563 in another, both unseeded. Not conclusive; see the next step.
 - Splink without province (0.357 @1) is far below the probabilistic score on the same fields (0.594 @1). The two should be close, since they use the same name and sex. The gap points to a setup error (blocking, term-frequency settings or the m and u estimates), not to a property of Splink.
 - The Splink rows are kept as a warning. They are not compared with the other methods until the gap is explained.
 - Next step: compare name levels and a similarity tie-break on the dev split, now that runs are reproducible. Any change to the comparison made after seeing dev results is marked as tuned on dev, and its final number must be confirmed on the held-out test split.
