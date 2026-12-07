@@ -118,9 +118,7 @@ def evaluate(build, limit=1000, use_province=True):
     for qid in queries:
         truth = person_records[sought[qid]]
         cands = by_query.get(qid, [])
-        if not (truth & {rid for _, rid in cands}):
-            continue
-        used += 1
+        used += 1  # every query in the fixed list counts
         ranked = [rid for _, rid in sorted(cands, key=lambda c: -c[0])]
         for k in KS:
             if truth & set(ranked[:k]):

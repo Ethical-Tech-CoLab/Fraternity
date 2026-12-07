@@ -80,9 +80,7 @@ def evaluate(build, limit=1000):
         for toks in qc.values():
             for c in toks:
                 pool |= by_code.get(c, set())
-        if not (person_records[sought] & pool):
-            continue
-        used += 1
+        used += 1  # every query in the fixed list counts
         ranked = sorted(pool, key=lambda rid: -score(qc, rec_codes[rid]))
         for k in KS:
             if person_records[sought] & set(ranked[:k]):
