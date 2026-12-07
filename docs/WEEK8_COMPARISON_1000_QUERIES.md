@@ -57,3 +57,23 @@ Run once per configuration, with the same protocol as dev (first 1,000 test quer
 - The gain is the same direction as on dev (+0.03 at @1 on dev, +0.026 on test). Two independent splits agree, which makes the finer levels more credible than the dev result alone.
 - The five levels are now the setting in `splink_eval.py` (`_settings`). The comparison with the other methods (table above) should be read with this setting.
 - Limits: 1,000 queries per split; differences of about 0.02 are close to chance for this size; synthetic data only.
+
+
+## All methods on the held-out test split (7 Dec 2026)
+Same protocol as dev: first 1,000 test queries with a findable answer; the frozen benchmark (seed 20261124). Every method was run once. Intervals are 95% Wilson intervals for one proportion (n = 1,000). They do not account for the pairing of the methods on the same queries.
+
+| Method | recall@1 (95% CI) | recall@5 | recall@10 (95% CI) |
+| --- | --- | --- | --- |
+| Name-only (Jaro-Winkler) | 0.561 (0.530-0.591) | 0.661 | 0.705 (0.676-0.732) |
+| CPIMS+-style (Double Metaphone) | 0.622 (0.592-0.652) | 0.737 | 0.779 (0.752-0.804) |
+| Score, name and sex | 0.593 (0.562-0.623) | 0.675 | 0.717 (0.688-0.744) |
+| Score with sound layer | 0.597 (0.566-0.627) | 0.677 | 0.718 (0.689-0.745) |
+| Splink, name and sex (5 levels) | 0.446 (0.415-0.477) | 0.603 | 0.697 (0.668-0.725) |
+
+Reading:
+- Splink is clearly below the others at recall@1: its interval does not overlap the score's. At recall@10 the methods are close.
+- The CPIMS+-style method is higher than the score at recall@1 (0.622 against 0.593), but the intervals overlap. The difference is not established without a paired test on the same queries.
+- The sound layer adds 0.004 at @1 on test: within the interval, not a finding.
+- **Open:** Splink uses the same name and sex fields as the score and still ranks worse at the top. The reproducibility is fixed, but the cause of this gap is not explained yet (ranking within equal weights, and how the score combines name and sex).
+- Province was not run on test (low confidence; see `REGION_TABLE_STATUS.md`).
+- Synthetic data only; no age or birth year in any method (G10 open).

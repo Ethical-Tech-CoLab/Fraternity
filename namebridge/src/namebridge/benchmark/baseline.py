@@ -46,7 +46,7 @@ def rank(query_name, records, index, k=20):
     return [rid for _, rid in scored[:k]]
 
 
-def evaluate(build, limit=1000):
+def evaluate(build, limit=1000, split="dev"):
     build = Path(build)
     gold_q = {q["query_id"]: q for q in _read(build / "gold" / "queries.jsonl")}
     gold_r = {r["record_id"]: r for r in _read(build / "gold" / "records.jsonl")}
@@ -54,14 +54,14 @@ def evaluate(build, limit=1000):
     public_r = _read(build / "public" / "records.jsonl")
 
     dev_records = [(r["record_id"], gold_r[r["record_id"]]["person"], r["name"]) for r in public_r
-                   if gold_r[r["record_id"]]["split"] == "dev" and gold_r[r["record_id"]]["searchable"]]
+                   if gold_r[r["record_id"]]["split"] == split and gold_r[r["record_id"]]["searchable"]]
     person_records = defaultdict(set)
     for rid, person, _ in dev_records:
         person_records[person].add(rid)
     index = build_index(dev_records)
 
     queries = [qid for qid, g in sorted(gold_q.items())
-               if g.get("split") == "dev" and g["expected"] == "found" and g["sought_person"] in person_records]
+               if g.get("split") == split and g["expected"] == "found" and g["sought_person"] in person_records]
     queries = queries[:limit]
     hits = {k: 0 for k in KS}
     for qid in queries:
@@ -78,7 +78,7 @@ def evaluate(build, limit=1000):
 
 def main(argv):
     opt = lambda flag, default=None: argv[argv.index(flag) + 1] if flag in argv else default
-    result = evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000)))
+    result = evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000)), opt("--split", "dev"))
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
