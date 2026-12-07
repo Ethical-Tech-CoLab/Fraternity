@@ -20,7 +20,7 @@ These six are standard equivalences in name lists (the cross-check supports them
 
 ## Unsure
 - g04 francoise / francois, g16 daniele / daniel, g17 imanweli / emmanouel: the name is used for both men and women (or the form is uncertain). Options: keep the link with a note, or drop it.
-- Others with "unsure" are in `comparison` of the review log.
+- Also unsure: g22 yobo → iyyov, g23 yobu → iyyov (Job), g31 obadiah → ovadyah, g47 aaroni → aharon, g49 debora → devorah, g53 esawu → esav.
 
 ## Next step
 Once you confirm the points above, the answers can be recorded with the review command (`python -m namebridge.review record <edge-id> <decision> --by "<name>" --role investigator --note "<reason>"`). Until then the graph is unchanged.
