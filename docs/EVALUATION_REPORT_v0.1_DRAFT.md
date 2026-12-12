@@ -34,6 +34,8 @@ All methods on the same list; a miss counts as a miss for every method (`docs/CO
 | Alignment score (new) | 0.604 | 0.691 | 0.718 | 0.748 |
 | Splink, name and sex, 5 levels | 0.376 | 0.576 | 0.672 | 0.742 |
 | Splink, with province, 5 levels | 0.475 | 0.646 | 0.723 | 0.779 |
+| Splink, name and sex, m from labelled train pairs (re-run 12 Dec) | 0.520 | 0.678 | 0.723 | 0.747 |
+| Splink, with province, m from labelled train pairs (re-run 12 Dec) | 0.587 | 0.719 | 0.752 | 0.785 |
 
 Corrected on 7 Dec: ties were broken by record id, which leaked the answer. Ties now use a neutral hash (`tiebreak.py`). Each number reproduces across hash seeds.
 
@@ -54,7 +56,7 @@ Test split, corrected neutral tie-break, one run per method (7 Dec 2026, approve
 
 - CPIMS-style is highest at @1, @5 and @10. Its @1 interval (0.595-0.654) overlaps the name and sex score's; at @10 it does not overlap the name-only method's.
 - The alignment score is above the name and sex score at @1 (0.597 against 0.586) and at @10 (0.721 against 0.717); the differences are inside the intervals. It is below the CPIMS-style method at @1 and @5.
-- Splink is clearly below the others at @1. Its variant with labelled m (0.565 on dev, measured with the leaking tie-break) is not reported on test.
+- Splink is clearly below the others at @1. Its variant with labelled m was re-measured on dev on 12 Dec 2026 with the neutral tie-break: 0.520 at @1 without province and 0.587 with province, close to the name and sex score (0.598 on dev). It was not run on the test split; the earlier 0.565 came from the leaking tie-break and is withdrawn.
 - Province is a low-confidence field and is not reported on test.
 
 ### Paired comparison, CPIMS-style vs name and sex score (dev, 7 Dec 2026)
@@ -118,7 +120,7 @@ Reading, for the investigator and the professor:
 
 **What was corrected during the week.**
 - Ties in the rankings were broken by record id. Records of the same person have consecutive ids, so this leaked the answer. All rankings now use a neutral hash. Results from the leaking tie-break were withdrawn and rerun.
-- Splink was not reproducible (unseeded sampling, then the same tie problem). With these fixed, it is still the weakest at recall@1. Its cause is diagnosed (the "no agreement" level estimated with m = 0, and non-monotone m from EM with blocking). A variant with m taken from labelled pairs reached 0.565 on dev under the leaking tie-break; it was not measured again and is not reported as a result.
+- Splink was not reproducible (unseeded sampling, then the same tie problem). With these fixed, it is still the weakest at recall@1. Its cause is diagnosed (the "no agreement" level estimated with m = 0, and non-monotone m from EM with blocking). A variant with m taken from labelled train pairs (name levels only; u still from random sampling) was measured again on 12 Dec 2026 on dev, with the neutral tie-break: recall@1 0.520 without province and 0.587 with province. The earlier 0.565 came from the leaking tie-break and is withdrawn. Not run on the test split.
 
 **What this does not establish.**
 - Synthetic data only. No method has been run on real corpus data.
