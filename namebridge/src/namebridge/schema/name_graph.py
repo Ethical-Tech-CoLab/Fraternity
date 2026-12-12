@@ -71,7 +71,7 @@ REQUIRED_EDGE_FIELDS = (
     "source_language", "applicable_languages", "applicable_regions",
     "confidence", "confidence_basis", "reversible", "review_status", "license",
 )
-CONFIDENCE_BASES = {"attested", "statistical", "expert", "generated", "disputed"}
+CONFIDENCE_BASES = {"attested", "statistical", "aligned", "expert", "generated", "disputed"}  # aligned: count alignment of attested translations (reviewable)
 REVIEW_STATUSES = {"proposed", "reviewed", "deprecated"}
 REVIEWER_ROLES = {"linguist", "community_expert", "investigator", "data_steward"}
 REVERSIBLE = {True, False, "unknown"}

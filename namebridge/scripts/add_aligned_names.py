@@ -1,6 +1,6 @@
 """Add pre-screened alignment proposals (scripts/align_bible_names.py) to the cross-pack dataset.
 
-Forms enter with basis 'statistical' and confidence 0.4, proposed. Proposals rejected in the
+Forms enter with basis 'aligned' and confidence 0.4, proposed. Proposals rejected in the
 author's pre-screen (9 Nov 2026) are listed in REJECTED with the reason; the pre-screen is not
 a review in the sense of namebridge.review (no reviewer role is claimed).
 
@@ -45,13 +45,13 @@ for p in align["proposals"]:
     seeds[p["concept"]] = p["seed"]
     if any(f["text"] == p["text"] and f["lang"] == p["lang"] for f in c["forms"]):
         continue
-    c["forms"].append({"text": p["text"], "lang": p["lang"], "sources": [SRC[p["lang"]][0]], "basis": "statistical", "confidence": 0.4,
+    c["forms"].append({"text": p["text"], "lang": p["lang"], "sources": [SRC[p["lang"]][0]], "basis": "aligned", "confidence": 0.4,
                        "evidence": f"{p['count']} occurrences vs {p['seed_count']} for '{p['seed']}' in {p['passages']}; similarity {p['similarity']}"})
     added += 1
 for cid, seed in seeds.items():  # the English seed itself is the reference form
     c = concepts[cid]
     if not any(f["lang"] == "en" for f in c["forms"]):
-        c["forms"].append({"text": seed, "lang": "en", "sources": [EN[0]], "basis": "statistical", "confidence": 0.4,
+        c["forms"].append({"text": seed, "lang": "en", "sources": [EN[0]], "basis": "aligned", "confidence": 0.4,
                            "evidence": "English reference form used for the alignment"})
         added += 1
 v = data["version"].split("."); v[1] = str(int(v[1]) + 1); v[2] = "0"; data["version"] = ".".join(v)

@@ -724,7 +724,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "204 occurrences vs 153 for 'Joseph' in [['GEN', 37, 50]]; similarity 0.858"
         }
@@ -2029,7 +2029,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "306 occurrences vs 290 for 'Moses' in [['EXO', 3, 40]]; similarity 0.893"
         },
@@ -2039,7 +2039,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "304 occurrences vs 290 for 'Moses' in [['EXO', 3, 40]]; similarity 0.67"
         },
@@ -2049,7 +2049,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "340 occurrences vs 290 for 'Moses' in [['EXO', 3, 40]]; similarity 0.76"
         },
@@ -2059,7 +2059,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "315 occurrences vs 290 for 'Moses' in [['EXO', 3, 40]]; similarity 0.96"
         },
@@ -2069,7 +2069,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "305 occurrences vs 290 for 'Moses' in [['EXO', 3, 40]]; similarity 0.96"
         },
@@ -2079,7 +2079,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2095,7 +2095,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "297 occurrences vs 291 for 'David' in [['1SA', 16, 31]]; similarity 1.0"
         },
@@ -2105,7 +2105,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "303 occurrences vs 291 for 'David' in [['1SA', 16, 31]]; similarity 0.827"
         },
@@ -2115,7 +2115,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "340 occurrences vs 291 for 'David' in [['1SA', 16, 31]]; similarity 0.967"
         },
@@ -2125,7 +2125,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "312 occurrences vs 291 for 'David' in [['1SA', 16, 31]]; similarity 0.967"
         },
@@ -2135,7 +2135,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2151,7 +2151,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "119 occurrences vs 111 for 'Abraham' in [['GEN', 17, 25]]; similarity 1.0"
         },
@@ -2161,7 +2161,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "109 occurrences vs 111 for 'Abraham' in [['GEN', 17, 25]]; similarity 1.0"
         },
@@ -2171,7 +2171,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "137 occurrences vs 111 for 'Abraham' in [['GEN', 17, 25]]; similarity 0.921"
         },
@@ -2181,7 +2181,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "133 occurrences vs 111 for 'Abraham' in [['GEN', 17, 25]]; similarity 0.975"
         },
@@ -2191,7 +2191,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "118 occurrences vs 111 for 'Abraham' in [['GEN', 17, 25]]; similarity 0.941"
         },
@@ -2201,7 +2201,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2217,7 +2217,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "33 occurrences vs 32 for 'Sarah' in [['GEN', 17, 23]]; similarity 0.96"
         },
@@ -2227,7 +2227,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "32 occurrences vs 32 for 'Sarah' in [['GEN', 17, 23]]; similarity 0.96"
         },
@@ -2237,7 +2237,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "32 occurrences vs 32 for 'Sarah' in [['GEN', 17, 23]]; similarity 0.96"
         },
@@ -2247,7 +2247,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "29 occurrences vs 32 for 'Sarah' in [['GEN', 17, 23]]; similarity 0.96"
         },
@@ -2257,7 +2257,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "38 occurrences vs 32 for 'Sarah' in [['GEN', 17, 23]]; similarity 0.96"
         },
@@ -2267,7 +2267,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2283,7 +2283,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "62 occurrences vs 53 for 'Isaac' in [['GEN', 24, 28]]; similarity 1.0"
         },
@@ -2293,7 +2293,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "64 occurrences vs 53 for 'Isaac' in [['GEN', 24, 28]]; similarity 0.953"
         },
@@ -2303,7 +2303,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "68 occurrences vs 53 for 'Isaac' in [['GEN', 24, 28]]; similarity 0.76"
         },
@@ -2313,7 +2313,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "67 occurrences vs 53 for 'Isaac' in [['GEN', 24, 28]]; similarity 0.907"
         },
@@ -2323,7 +2323,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "58 occurrences vs 53 for 'Isaac' in [['GEN', 24, 28]]; similarity 0.953"
         },
@@ -2333,7 +2333,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2349,7 +2349,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "26 occurrences vs 25 for 'Rebekah' in [['GEN', 24, 27]]; similarity 0.943"
         },
@@ -2359,7 +2359,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "27 occurrences vs 25 for 'Rebekah' in [['GEN', 24, 27]]; similarity 0.971"
         },
@@ -2369,7 +2369,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "33 occurrences vs 25 for 'Rebekah' in [['GEN', 24, 27]]; similarity 0.971"
         },
@@ -2379,7 +2379,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "32 occurrences vs 25 for 'Rebekah' in [['GEN', 24, 27]]; similarity 0.971"
         },
@@ -2389,7 +2389,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "27 occurrences vs 25 for 'Rebekah' in [['GEN', 24, 27]]; similarity 0.971"
         },
@@ -2399,7 +2399,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2415,7 +2415,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "134 occurrences vs 124 for 'Jacob' in [['GEN', 28, 35]]; similarity 1.0"
         },
@@ -2425,7 +2425,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "138 occurrences vs 124 for 'Jacob' in [['GEN', 28, 35]]; similarity 0.967"
         },
@@ -2435,7 +2435,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "159 occurrences vs 124 for 'Jacob' in [['GEN', 28, 35]]; similarity 0.967"
         },
@@ -2445,7 +2445,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "154 occurrences vs 124 for 'Jacob' in [['GEN', 28, 35]]; similarity 0.967"
         },
@@ -2455,7 +2455,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "132 occurrences vs 124 for 'Jacob' in [['GEN', 28, 35]]; similarity 0.967"
         },
@@ -2465,7 +2465,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2481,7 +2481,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "31 occurrences vs 32 for 'Rachel' in [['GEN', 29, 31]]; similarity 1.0"
         },
@@ -2491,7 +2491,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "32 occurrences vs 32 for 'Rachel' in [['GEN', 29, 31]]; similarity 0.911"
         },
@@ -2501,7 +2501,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "36 occurrences vs 32 for 'Rachel' in [['GEN', 29, 31]]; similarity 0.879"
         },
@@ -2511,7 +2511,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "40 occurrences vs 32 for 'Rachel' in [['GEN', 29, 31]]; similarity 0.922"
         },
@@ -2521,7 +2521,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "35 occurrences vs 32 for 'Rachel' in [['GEN', 29, 31]]; similarity 0.879"
         },
@@ -2531,7 +2531,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2547,7 +2547,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "13 occurrences vs 12 for 'Benjamin' in [['GEN', 42, 45]]; similarity 1.0"
         },
@@ -2557,7 +2557,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "13 occurrences vs 12 for 'Benjamin' in [['GEN', 42, 45]]; similarity 0.978"
         },
@@ -2567,7 +2567,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "15 occurrences vs 12 for 'Benjamin' in [['GEN', 42, 45]]; similarity 0.921"
         },
@@ -2577,7 +2577,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "12 occurrences vs 12 for 'Benjamin' in [['GEN', 42, 45]]; similarity 0.978"
         },
@@ -2587,7 +2587,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "16 occurrences vs 12 for 'Benjamin' in [['GEN', 42, 45]]; similarity 0.978"
         },
@@ -2597,7 +2597,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2613,7 +2613,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "37 occurrences vs 35 for 'Noah' in [['GEN', 6, 9]]; similarity 0.778"
         },
@@ -2623,7 +2623,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "35 occurrences vs 35 for 'Noah' in [['GEN', 6, 9]]; similarity 0.7"
         },
@@ -2633,7 +2633,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "43 occurrences vs 35 for 'Noah' in [['GEN', 6, 9]]; similarity 0.942"
         },
@@ -2643,7 +2643,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "39 occurrences vs 35 for 'Noah' in [['GEN', 6, 9]]; similarity 0.867"
         },
@@ -2653,7 +2653,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "35 occurrences vs 35 for 'Noah' in [['GEN', 6, 9]]; similarity 0.867"
         },
@@ -2663,7 +2663,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2679,7 +2679,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "53 occurrences vs 39 for 'Gideon' in [['JDG', 6, 8]]; similarity 0.84"
         },
@@ -2689,7 +2689,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "51 occurrences vs 39 for 'Gideon' in [['JDG', 6, 8]]; similarity 0.971"
         },
@@ -2699,7 +2699,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "53 occurrences vs 39 for 'Gideon' in [['JDG', 6, 8]]; similarity 0.95"
         },
@@ -2709,7 +2709,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2725,7 +2725,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 9 for 'Deborah' in [['JDG', 4, 5]]; similarity 0.971"
         },
@@ -2735,7 +2735,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 9 for 'Deborah' in [['JDG', 4, 5]]; similarity 0.971"
         },
@@ -2745,7 +2745,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "12 occurrences vs 9 for 'Deborah' in [['JDG', 4, 5]]; similarity 0.971"
         },
@@ -2755,7 +2755,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 9 for 'Deborah' in [['JDG', 4, 5]]; similarity 0.971"
         },
@@ -2765,7 +2765,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2781,7 +2781,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "46 occurrences vs 38 for 'Samson' in [['JDG', 13, 16]]; similarity 1.0"
         },
@@ -2791,7 +2791,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "48 occurrences vs 38 for 'Samson' in [['JDG', 13, 16]]; similarity 0.942"
         },
@@ -2801,7 +2801,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2817,7 +2817,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "81 occurrences vs 59 for 'Elijah' in [['1KI', 17, 19], ['2KI', 1, 2]]; similarity 0.825"
         },
@@ -2827,7 +2827,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "81 occurrences vs 59 for 'Elijah' in [['1KI', 17, 19], ['2KI', 1, 2]]; similarity 0.967"
         },
@@ -2837,7 +2837,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "75 occurrences vs 59 for 'Elijah' in [['1KI', 17, 19], ['2KI', 1, 2]]; similarity 0.967"
         },
@@ -2847,7 +2847,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2863,7 +2863,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "63 occurrences vs 48 for 'Elisha' in [['2KI', 2, 8]]; similarity 0.967"
         },
@@ -2873,7 +2873,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2889,7 +2889,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "170 occurrences vs 153 for 'Solomon' in [['1KI', 1, 11]]; similarity 0.814"
         },
@@ -2899,7 +2899,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "162 occurrences vs 153 for 'Solomon' in [['1KI', 1, 11]]; similarity 0.721"
         },
@@ -2909,7 +2909,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "187 occurrences vs 153 for 'Solomon' in [['1KI', 1, 11]]; similarity 0.744"
         },
@@ -2919,7 +2919,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "173 occurrences vs 153 for 'Solomon' in [['1KI', 1, 11]]; similarity 0.975"
         },
@@ -2929,7 +2929,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "174 occurrences vs 153 for 'Solomon' in [['1KI', 1, 11]]; similarity 0.744"
         },
@@ -2939,7 +2939,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -2955,7 +2955,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "64 occurrences vs 65 for 'Jonathan' in [['1SA', 14, 14], ['1SA', 18, 20]]; similarity 1.0"
         },
@@ -2965,7 +2965,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "64 occurrences vs 65 for 'Jonathan' in [['1SA', 14, 14], ['1SA', 18, 20]]; similarity 0.975"
         },
@@ -2975,7 +2975,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "70 occurrences vs 65 for 'Jonathan' in [['1SA', 14, 14], ['1SA', 18, 20]]; similarity 1.0"
         },
@@ -2985,7 +2985,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "64 occurrences vs 65 for 'Jonathan' in [['1SA', 14, 14], ['1SA', 18, 20]]; similarity 0.975"
         },
@@ -2995,7 +2995,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "68 occurrences vs 65 for 'Jonathan' in [['1SA', 14, 14], ['1SA', 18, 20]]; similarity 0.975"
         },
@@ -3005,7 +3005,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3021,7 +3021,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "27 occurrences vs 23 for 'Naomi' in [['RUT', 1, 4]]; similarity 1.0"
         },
@@ -3031,7 +3031,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "27 occurrences vs 23 for 'Naomi' in [['RUT', 1, 4]]; similarity 1.0"
         },
@@ -3041,7 +3041,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "32 occurrences vs 23 for 'Naomi' in [['RUT', 1, 4]]; similarity 1.0"
         },
@@ -3051,7 +3051,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "29 occurrences vs 23 for 'Naomi' in [['RUT', 1, 4]]; similarity 1.0"
         },
@@ -3061,7 +3061,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "21 occurrences vs 23 for 'Naomi' in [['RUT', 1, 4]]; similarity 0.956"
         },
@@ -3071,7 +3071,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3087,7 +3087,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "43 occurrences vs 34 for 'Aaron' in [['LEV', 8, 10]]; similarity 1.0"
         },
@@ -3097,7 +3097,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "37 occurrences vs 34 for 'Aaron' in [['LEV', 8, 10]]; similarity 0.88"
         },
@@ -3107,7 +3107,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "41 occurrences vs 34 for 'Aaron' in [['LEV', 8, 10]]; similarity 0.967"
         },
@@ -3117,7 +3117,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "36 occurrences vs 34 for 'Aaron' in [['LEV', 8, 10]]; similarity 0.88"
         },
@@ -3127,7 +3127,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3143,7 +3143,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "5 occurrences vs 4 for 'Stephen' in [['ACT', 6, 7]]; similarity 0.838"
         },
@@ -3153,7 +3153,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3169,7 +3169,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "28 occurrences vs 22 for 'Barnabas' in [['ACT', 11, 15]]; similarity 1.0"
         },
@@ -3179,7 +3179,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "27 occurrences vs 22 for 'Barnabas' in [['ACT', 11, 15]]; similarity 0.975"
         },
@@ -3189,7 +3189,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "23 occurrences vs 22 for 'Barnabas' in [['ACT', 11, 15]]; similarity 0.942"
         },
@@ -3199,7 +3199,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3215,7 +3215,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "13 occurrences vs 12 for 'Silas' in [['ACT', 15, 17]]; similarity 0.96"
         },
@@ -3225,7 +3225,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3241,7 +3241,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "14 occurrences vs 11 for 'Lazarus' in [['JHN', 11, 12]]; similarity 0.91"
         },
@@ -3251,7 +3251,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "14 occurrences vs 11 for 'Lazarus' in [['JHN', 11, 12]]; similarity 0.91"
         },
@@ -3261,7 +3261,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3277,7 +3277,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "14 occurrences vs 13 for 'Martha' in [['LUK', 10, 10], ['JHN', 11, 12]]; similarity 0.92"
         },
@@ -3287,7 +3287,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "13 occurrences vs 13 for 'Martha' in [['LUK', 10, 10], ['JHN', 11, 12]]; similarity 1.0"
         },
@@ -3297,7 +3297,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "17 occurrences vs 13 for 'Martha' in [['LUK', 10, 10], ['JHN', 11, 12]]; similarity 0.92"
         },
@@ -3307,7 +3307,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "15 occurrences vs 13 for 'Martha' in [['LUK', 10, 10], ['JHN', 11, 12]]; similarity 0.961"
         },
@@ -3317,7 +3317,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "14 occurrences vs 13 for 'Martha' in [['LUK', 10, 10], ['JHN', 11, 12]]; similarity 0.961"
         },
@@ -3327,7 +3327,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3343,7 +3343,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 9 for 'Cornelius' in [['ACT', 10, 10]]; similarity 0.883"
         },
@@ -3353,7 +3353,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 9 for 'Cornelius' in [['ACT', 10, 10]]; similarity 0.931"
         },
@@ -3363,7 +3363,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 9 for 'Cornelius' in [['ACT', 10, 10]]; similarity 0.911"
         },
@@ -3373,7 +3373,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 9 for 'Cornelius' in [['ACT', 10, 10]]; similarity 0.854"
         },
@@ -3383,7 +3383,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3399,7 +3399,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 9 for 'Adam' in [['GEN', 2, 5]]; similarity 1.0"
         },
@@ -3409,7 +3409,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "12 occurrences vs 9 for 'Adam' in [['GEN', 2, 5]]; similarity 0.96"
         },
@@ -3419,7 +3419,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 9 for 'Adam' in [['GEN', 2, 5]]; similarity 0.96"
         },
@@ -3429,7 +3429,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3445,7 +3445,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 8 for 'Abel' in [['GEN', 4, 4]]; similarity 1.0"
         },
@@ -3455,7 +3455,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 8 for 'Abel' in [['GEN', 4, 4]]; similarity 0.75"
         },
@@ -3465,7 +3465,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 8 for 'Abel' in [['GEN', 4, 4]]; similarity 0.96"
         },
@@ -3475,7 +3475,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "8 occurrences vs 8 for 'Abel' in [['GEN', 4, 4]]; similarity 0.96"
         },
@@ -3485,7 +3485,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 8 for 'Abel' in [['GEN', 4, 4]]; similarity 0.96"
         },
@@ -3495,7 +3495,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3511,7 +3511,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "21 occurrences vs 19 for 'Cain' in [['GEN', 4, 4]]; similarity 1.0"
         },
@@ -3521,7 +3521,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "20 occurrences vs 19 for 'Cain' in [['GEN', 4, 4]]; similarity 0.96"
         },
@@ -3531,7 +3531,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "24 occurrences vs 19 for 'Cain' in [['GEN', 4, 4]]; similarity 0.911"
         },
@@ -3541,7 +3541,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "21 occurrences vs 19 for 'Cain' in [['GEN', 4, 4]]; similarity 0.96"
         },
@@ -3551,7 +3551,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "20 occurrences vs 19 for 'Cain' in [['GEN', 4, 4]]; similarity 0.911"
         },
@@ -3561,7 +3561,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3577,7 +3577,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "28 occurrences vs 27 for 'Lot' in [['GEN', 13, 14], ['GEN', 19, 19]]; similarity 1.0"
         },
@@ -3587,7 +3587,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "26 occurrences vs 27 for 'Lot' in [['GEN', 13, 14], ['GEN', 19, 19]]; similarity 0.75"
         },
@@ -3597,7 +3597,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "29 occurrences vs 27 for 'Lot' in [['GEN', 13, 14], ['GEN', 19, 19]]; similarity 0.942"
         },
@@ -3607,7 +3607,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "32 occurrences vs 27 for 'Lot' in [['GEN', 13, 14], ['GEN', 19, 19]]; similarity 0.942"
         },
@@ -3617,7 +3617,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "29 occurrences vs 27 for 'Lot' in [['GEN', 13, 14], ['GEN', 19, 19]]; similarity 0.942"
         },
@@ -3627,7 +3627,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3643,7 +3643,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "16 occurrences vs 14 for 'Ishmael' in [['GEN', 16, 17], ['GEN', 21, 21], ['GEN', 25, 25]]; similarity 0.962"
         },
@@ -3653,7 +3653,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "19 occurrences vs 14 for 'Ishmael' in [['GEN', 16, 17], ['GEN', 21, 21], ['GEN', 25, 25]]; similarity 0.895"
         },
@@ -3663,7 +3663,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "17 occurrences vs 14 for 'Ishmael' in [['GEN', 16, 17], ['GEN', 21, 21], ['GEN', 25, 25]]; similarity 0.924"
         },
@@ -3673,7 +3673,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "16 occurrences vs 14 for 'Ishmael' in [['GEN', 16, 17], ['GEN', 21, 21], ['GEN', 25, 25]]; similarity 0.93"
         },
@@ -3683,7 +3683,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3699,7 +3699,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "85 occurrences vs 76 for 'Esau' in [['GEN', 25, 28], ['GEN', 32, 33], ['GEN', 36, 36]]; similarity 1.0"
         },
@@ -3709,7 +3709,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "79 occurrences vs 76 for 'Esau' in [['GEN', 25, 28], ['GEN', 32, 33], ['GEN', 36, 36]]; similarity 1.0"
         },
@@ -3719,7 +3719,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "85 occurrences vs 76 for 'Esau' in [['GEN', 25, 28], ['GEN', 32, 33], ['GEN', 36, 36]]; similarity 0.805"
         },
@@ -3729,7 +3729,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "79 occurrences vs 76 for 'Esau' in [['GEN', 25, 28], ['GEN', 32, 33], ['GEN', 36, 36]]; similarity 1.0"
         },
@@ -3739,7 +3739,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "81 occurrences vs 76 for 'Esau' in [['GEN', 25, 28], ['GEN', 32, 33], ['GEN', 36, 36]]; similarity 0.953"
         },
@@ -3749,7 +3749,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3765,7 +3765,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "49 occurrences vs 45 for 'Laban' in [['GEN', 29, 31]]; similarity 1.0"
         },
@@ -3775,7 +3775,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "50 occurrences vs 45 for 'Laban' in [['GEN', 29, 31]]; similarity 0.967"
         },
@@ -3785,7 +3785,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "53 occurrences vs 45 for 'Laban' in [['GEN', 29, 31]]; similarity 0.967"
         },
@@ -3795,7 +3795,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "51 occurrences vs 45 for 'Laban' in [['GEN', 29, 31]]; similarity 0.967"
         },
@@ -3805,7 +3805,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "50 occurrences vs 45 for 'Laban' in [['GEN', 29, 31]]; similarity 0.967"
         },
@@ -3815,7 +3815,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3831,7 +3831,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "22 occurrences vs 21 for 'Leah' in [['GEN', 29, 30]]; similarity 0.942"
         },
@@ -3841,7 +3841,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "22 occurrences vs 21 for 'Leah' in [['GEN', 29, 30]]; similarity 0.942"
         },
@@ -3851,7 +3851,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "23 occurrences vs 21 for 'Leah' in [['GEN', 29, 30]]; similarity 0.942"
         },
@@ -3861,7 +3861,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "26 occurrences vs 21 for 'Leah' in [['GEN', 29, 30]]; similarity 0.867"
         },
@@ -3871,7 +3871,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "22 occurrences vs 21 for 'Leah' in [['GEN', 29, 30]]; similarity 0.867"
         },
@@ -3881,7 +3881,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3897,7 +3897,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "8 occurrences vs 6 for 'Dinah' in [['GEN', 34, 34]]; similarity 0.96"
         },
@@ -3907,7 +3907,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 6 for 'Dinah' in [['GEN', 34, 34]]; similarity 0.96"
         },
@@ -3917,7 +3917,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "8 occurrences vs 6 for 'Dinah' in [['GEN', 34, 34]]; similarity 0.96"
         },
@@ -3927,7 +3927,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3943,7 +3943,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "22 occurrences vs 20 for 'Judah' in [['GEN', 38, 38], ['GEN', 43, 44]]; similarity 0.96"
         },
@@ -3953,7 +3953,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "19 occurrences vs 20 for 'Judah' in [['GEN', 38, 38], ['GEN', 43, 44]]; similarity 0.96"
         },
@@ -3963,7 +3963,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "25 occurrences vs 20 for 'Judah' in [['GEN', 38, 38], ['GEN', 43, 44]]; similarity 0.96"
         },
@@ -3973,7 +3973,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "23 occurrences vs 20 for 'Judah' in [['GEN', 38, 38], ['GEN', 43, 44]]; similarity 0.96"
         },
@@ -3983,7 +3983,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -3999,7 +3999,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "5 occurrences vs 5 for 'Reuben' in [['GEN', 37, 37], ['GEN', 42, 42]]; similarity 0.86"
         },
@@ -4009,7 +4009,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "5 occurrences vs 5 for 'Reuben' in [['GEN', 37, 37], ['GEN', 42, 42]]; similarity 0.81"
         },
@@ -4019,7 +4019,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "5 occurrences vs 5 for 'Reuben' in [['GEN', 37, 37], ['GEN', 42, 42]]; similarity 0.725"
         },
@@ -4029,7 +4029,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "5 occurrences vs 5 for 'Reuben' in [['GEN', 37, 37], ['GEN', 42, 42]]; similarity 0.81"
         },
@@ -4039,7 +4039,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 5 for 'Reuben' in [['GEN', 37, 37], ['GEN', 42, 42]]; similarity 0.81"
         },
@@ -4049,7 +4049,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4065,7 +4065,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "8 occurrences vs 8 for 'Ephraim' in [['GEN', 48, 48]]; similarity 1.0"
         },
@@ -4075,7 +4075,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "7 occurrences vs 8 for 'Ephraim' in [['GEN', 48, 48]]; similarity 0.95"
         },
@@ -4085,7 +4085,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 8 for 'Ephraim' in [['GEN', 48, 48]]; similarity 0.95"
         },
@@ -4095,7 +4095,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 8 for 'Ephraim' in [['GEN', 48, 48]]; similarity 0.856"
         },
@@ -4105,7 +4105,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 8 for 'Ephraim' in [['GEN', 48, 48]]; similarity 0.911"
         },
@@ -4115,7 +4115,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4131,7 +4131,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "8 occurrences vs 8 for 'Manasseh' in [['GEN', 48, 48]]; similarity 0.975"
         },
@@ -4141,7 +4141,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "7 occurrences vs 8 for 'Manasseh' in [['GEN', 48, 48]]; similarity 0.95"
         },
@@ -4151,7 +4151,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 8 for 'Manasseh' in [['GEN', 48, 48]]; similarity 0.95"
         },
@@ -4161,7 +4161,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "8 occurrences vs 8 for 'Manasseh' in [['GEN', 48, 48]]; similarity 0.95"
         },
@@ -4171,7 +4171,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 8 for 'Manasseh' in [['GEN', 48, 48]]; similarity 0.95"
         },
@@ -4181,7 +4181,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4197,7 +4197,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 7 for 'Miriam' in [['NUM', 12, 12]]; similarity 0.971"
         },
@@ -4207,7 +4207,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 7 for 'Miriam' in [['NUM', 12, 12]]; similarity 0.971"
         },
@@ -4217,7 +4217,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 7 for 'Miriam' in [['NUM', 12, 12]]; similarity 0.971"
         },
@@ -4227,7 +4227,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "8 occurrences vs 7 for 'Miriam' in [['NUM', 12, 12]]; similarity 0.95"
         },
@@ -4237,7 +4237,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4253,7 +4253,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 8 for 'Caleb' in [['JOS', 14, 15]]; similarity 1.0"
         },
@@ -4263,7 +4263,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 8 for 'Caleb' in [['JOS', 14, 15]]; similarity 0.967"
         },
@@ -4273,7 +4273,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4289,7 +4289,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 5 for 'Rahab' in [['JOS', 2, 2], ['JOS', 6, 6]]; similarity 1.0"
         },
@@ -4299,7 +4299,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 5 for 'Rahab' in [['JOS', 2, 2], ['JOS', 6, 6]]; similarity 0.967"
         },
@@ -4309,7 +4309,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "7 occurrences vs 5 for 'Rahab' in [['JOS', 2, 2], ['JOS', 6, 6]]; similarity 0.967"
         },
@@ -4319,7 +4319,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4335,7 +4335,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "25 occurrences vs 22 for 'Boaz' in [['RUT', 2, 4]]; similarity 1.0"
         },
@@ -4345,7 +4345,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "19 occurrences vs 22 for 'Boaz' in [['RUT', 2, 4]]; similarity 0.911"
         },
@@ -4355,7 +4355,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4371,7 +4371,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "16 occurrences vs 13 for 'Hannah' in [['1SA', 1, 2]]; similarity 0.75"
         },
@@ -4381,7 +4381,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "17 occurrences vs 13 for 'Hannah' in [['1SA', 1, 2]]; similarity 0.922"
         },
@@ -4391,7 +4391,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "15 occurrences vs 13 for 'Hannah' in [['1SA', 1, 2]]; similarity 0.922"
         },
@@ -4401,7 +4401,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4417,7 +4417,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "39 occurrences vs 32 for 'Eli' in [['1SA', 1, 4]]; similarity 1.0"
         },
@@ -4427,7 +4427,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "35 occurrences vs 32 for 'Eli' in [['1SA', 1, 4]]; similarity 1.0"
         },
@@ -4437,7 +4437,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "42 occurrences vs 32 for 'Eli' in [['1SA', 1, 4]]; similarity 1.0"
         },
@@ -4447,7 +4447,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "43 occurrences vs 32 for 'Eli' in [['1SA', 1, 4]]; similarity 1.0"
         },
@@ -4457,7 +4457,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "37 occurrences vs 32 for 'Eli' in [['1SA', 1, 4]]; similarity 1.0"
         },
@@ -4467,7 +4467,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4483,7 +4483,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "117 occurrences vs 106 for 'Saul' in [['1SA', 9, 15]]; similarity 1.0"
         },
@@ -4493,7 +4493,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "111 occurrences vs 106 for 'Saul' in [['1SA', 9, 15]]; similarity 0.96"
         },
@@ -4503,7 +4503,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "130 occurrences vs 106 for 'Saul' in [['1SA', 9, 15]]; similarity 0.96"
         },
@@ -4513,7 +4513,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "116 occurrences vs 106 for 'Saul' in [['1SA', 9, 15]]; similarity 0.96"
         },
@@ -4523,7 +4523,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "114 occurrences vs 106 for 'Saul' in [['1SA', 9, 15]]; similarity 0.911"
         },
@@ -4533,7 +4533,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4549,7 +4549,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "20 occurrences vs 18 for 'Jesse' in [['1SA', 16, 17]]; similarity 0.953"
         },
@@ -4559,7 +4559,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "18 occurrences vs 18 for 'Jesse' in [['1SA', 16, 17]]; similarity 0.953"
         },
@@ -4569,7 +4569,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "19 occurrences vs 18 for 'Jesse' in [['1SA', 16, 17]]; similarity 0.79"
         },
@@ -4579,7 +4579,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4595,7 +4595,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "3 occurrences vs 3 for 'Goliath' in [['1SA', 17, 17]]; similarity 1.0"
         },
@@ -4605,7 +4605,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "3 occurrences vs 3 for 'Goliath' in [['1SA', 17, 17]]; similarity 0.971"
         },
@@ -4615,7 +4615,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 3 for 'Goliath' in [['1SA', 17, 17]]; similarity 0.971"
         },
@@ -4625,7 +4625,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "3 occurrences vs 3 for 'Goliath' in [['1SA', 17, 17]]; similarity 0.971"
         },
@@ -4635,7 +4635,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "3 occurrences vs 3 for 'Goliath' in [['1SA', 17, 17]]; similarity 0.95"
         },
@@ -4645,7 +4645,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4661,7 +4661,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 9 for 'Abigail' in [['1SA', 25, 25]]; similarity 1.0"
         },
@@ -4671,7 +4671,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 9 for 'Abigail' in [['1SA', 25, 25]]; similarity 0.975"
         },
@@ -4681,7 +4681,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 9 for 'Abigail' in [['1SA', 25, 25]]; similarity 0.927"
         },
@@ -4691,7 +4691,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 9 for 'Abigail' in [['1SA', 25, 25]]; similarity 0.956"
         },
@@ -4701,7 +4701,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4717,7 +4717,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "101 occurrences vs 94 for 'Absalom' in [['2SA', 13, 18]]; similarity 1.0"
         },
@@ -4727,7 +4727,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "93 occurrences vs 94 for 'Absalom' in [['2SA', 13, 18]]; similarity 0.975"
         },
@@ -4737,7 +4737,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "99 occurrences vs 94 for 'Absalom' in [['2SA', 13, 18]]; similarity 0.941"
         },
@@ -4747,7 +4747,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "94 occurrences vs 94 for 'Absalom' in [['2SA', 13, 18]]; similarity 0.941"
         },
@@ -4757,7 +4757,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "95 occurrences vs 94 for 'Absalom' in [['2SA', 13, 18]]; similarity 0.941"
         },
@@ -4767,7 +4767,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4783,7 +4783,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "13 occurrences vs 11 for 'Nathan' in [['2SA', 7, 7], ['2SA', 12, 12]]; similarity 1.0"
         },
@@ -4793,7 +4793,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 11 for 'Nathan' in [['2SA', 7, 7], ['2SA', 12, 12]]; similarity 0.967"
         },
@@ -4803,7 +4803,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "12 occurrences vs 11 for 'Nathan' in [['2SA', 7, 7], ['2SA', 12, 12]]; similarity 1.0"
         },
@@ -4813,7 +4813,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "12 occurrences vs 11 for 'Nathan' in [['2SA', 7, 7], ['2SA', 12, 12]]; similarity 0.967"
         },
@@ -4823,7 +4823,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "12 occurrences vs 11 for 'Nathan' in [['2SA', 7, 7], ['2SA', 12, 12]]; similarity 0.967"
         },
@@ -4833,7 +4833,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4849,7 +4849,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "65 occurrences vs 58 for 'Joab' in [['2SA', 2, 3], ['2SA', 18, 20]]; similarity 1.0"
         },
@@ -4859,7 +4859,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "64 occurrences vs 58 for 'Joab' in [['2SA', 2, 3], ['2SA', 18, 20]]; similarity 0.96"
         },
@@ -4869,7 +4869,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "66 occurrences vs 58 for 'Joab' in [['2SA', 2, 3], ['2SA', 18, 20]]; similarity 0.96"
         },
@@ -4879,7 +4879,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "61 occurrences vs 58 for 'Joab' in [['2SA', 2, 3], ['2SA', 18, 20]]; similarity 0.911"
         },
@@ -4889,7 +4889,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "63 occurrences vs 58 for 'Joab' in [['2SA', 2, 3], ['2SA', 18, 20]]; similarity 0.911"
         },
@@ -4899,7 +4899,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4915,7 +4915,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "43 occurrences vs 44 for 'Abner' in [['2SA', 2, 3]]; similarity 1.0"
         },
@@ -4925,7 +4925,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "46 occurrences vs 44 for 'Abner' in [['2SA', 2, 3]]; similarity 0.967"
         },
@@ -4935,7 +4935,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "48 occurrences vs 44 for 'Abner' in [['2SA', 2, 3]]; similarity 0.924"
         },
@@ -4945,7 +4945,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "44 occurrences vs 44 for 'Abner' in [['2SA', 2, 3]]; similarity 0.924"
         },
@@ -4955,7 +4955,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "47 occurrences vs 44 for 'Abner' in [['2SA', 2, 3]]; similarity 0.924"
         },
@@ -4965,7 +4965,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -4981,7 +4981,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "22 occurrences vs 19 for 'Rehoboam' in [['1KI', 12, 14]]; similarity 0.925"
         },
@@ -4991,7 +4991,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "21 occurrences vs 19 for 'Rehoboam' in [['1KI', 12, 14]]; similarity 0.978"
         },
@@ -5001,7 +5001,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "24 occurrences vs 19 for 'Rehoboam' in [['1KI', 12, 14]]; similarity 0.882"
         },
@@ -5011,7 +5011,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "22 occurrences vs 19 for 'Rehoboam' in [['1KI', 12, 14]]; similarity 0.96"
         },
@@ -5021,7 +5021,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "20 occurrences vs 19 for 'Rehoboam' in [['1KI', 12, 14]]; similarity 0.96"
         },
@@ -5031,7 +5031,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5047,7 +5047,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "42 occurrences vs 38 for 'Jeroboam' in [['1KI', 11, 14]]; similarity 1.0"
         },
@@ -5057,7 +5057,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "34 occurrences vs 38 for 'Jeroboam' in [['1KI', 11, 14]]; similarity 0.978"
         },
@@ -5067,7 +5067,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "44 occurrences vs 38 for 'Jeroboam' in [['1KI', 11, 14]]; similarity 0.978"
         },
@@ -5077,7 +5077,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "37 occurrences vs 38 for 'Jeroboam' in [['1KI', 11, 14]]; similarity 0.978"
         },
@@ -5087,7 +5087,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "40 occurrences vs 38 for 'Jeroboam' in [['1KI', 11, 14]]; similarity 0.96"
         },
@@ -5097,7 +5097,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5113,7 +5113,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "61 occurrences vs 50 for 'Ahab' in [['1KI', 16, 22]]; similarity 0.94"
         },
@@ -5123,7 +5123,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "65 occurrences vs 50 for 'Ahab' in [['1KI', 16, 22]]; similarity 0.96"
         },
@@ -5133,7 +5133,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "64 occurrences vs 50 for 'Ahab' in [['1KI', 16, 22]]; similarity 0.96"
         },
@@ -5143,7 +5143,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "59 occurrences vs 50 for 'Ahab' in [['1KI', 16, 22]]; similarity 0.96"
         },
@@ -5153,7 +5153,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5169,7 +5169,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "14 occurrences vs 14 for 'Jezebel' in [['1KI', 18, 21]]; similarity 0.894"
         },
@@ -5179,7 +5179,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "14 occurrences vs 14 for 'Jezebel' in [['1KI', 18, 21]]; similarity 0.975"
         },
@@ -5189,7 +5189,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "15 occurrences vs 14 for 'Jezebel' in [['1KI', 18, 21]]; similarity 0.869"
         },
@@ -5199,7 +5199,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "15 occurrences vs 14 for 'Jezebel' in [['1KI', 18, 21]]; similarity 0.975"
         },
@@ -5209,7 +5209,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "13 occurrences vs 14 for 'Jezebel' in [['1KI', 18, 21]]; similarity 0.975"
         },
@@ -5219,7 +5219,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5235,7 +5235,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "44 occurrences vs 42 for 'Hezekiah' in [['2KI', 18, 20]]; similarity 0.845"
         },
@@ -5245,7 +5245,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "43 occurrences vs 42 for 'Hezekiah' in [['2KI', 18, 20]]; similarity 0.975"
         },
@@ -5255,7 +5255,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "48 occurrences vs 42 for 'Hezekiah' in [['2KI', 18, 20]]; similarity 0.833"
         },
@@ -5265,7 +5265,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "47 occurrences vs 42 for 'Hezekiah' in [['2KI', 18, 20]]; similarity 0.95"
         },
@@ -5275,7 +5275,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "48 occurrences vs 42 for 'Hezekiah' in [['2KI', 18, 20]]; similarity 0.95"
         },
@@ -5285,7 +5285,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5301,7 +5301,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "15 occurrences vs 11 for 'Josiah' in [['2KI', 22, 23]]; similarity 0.933"
         },
@@ -5311,7 +5311,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "14 occurrences vs 11 for 'Josiah' in [['2KI', 22, 23]]; similarity 0.933"
         },
@@ -5321,7 +5321,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5337,7 +5337,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "60 occurrences vs 58 for 'Mordecai' in [['EST', 2, 10]]; similarity 0.7"
         },
@@ -5347,7 +5347,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "63 occurrences vs 58 for 'Mordecai' in [['EST', 2, 10]]; similarity 0.967"
         },
@@ -5357,7 +5357,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "76 occurrences vs 58 for 'Mordecai' in [['EST', 2, 10]]; similarity 0.612"
         },
@@ -5367,7 +5367,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "66 occurrences vs 58 for 'Mordecai' in [['EST', 2, 10]]; similarity 1.0"
         },
@@ -5377,7 +5377,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "62 occurrences vs 58 for 'Mordecai' in [['EST', 2, 10]]; similarity 0.88"
         },
@@ -5387,7 +5387,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5403,7 +5403,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "54 occurrences vs 53 for 'Haman' in [['EST', 3, 9]]; similarity 1.0"
         },
@@ -5413,7 +5413,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "50 occurrences vs 53 for 'Haman' in [['EST', 3, 9]]; similarity 0.967"
         },
@@ -5423,7 +5423,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "59 occurrences vs 53 for 'Haman' in [['EST', 3, 9]]; similarity 0.867"
         },
@@ -5433,7 +5433,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "57 occurrences vs 53 for 'Haman' in [['EST', 3, 9]]; similarity 0.967"
         },
@@ -5443,7 +5443,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "52 occurrences vs 53 for 'Haman' in [['EST', 3, 9]]; similarity 0.967"
         },
@@ -5453,7 +5453,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5469,7 +5469,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "13 occurrences vs 12 for 'Zerubbabel' in [['EZR', 3, 5], ['HAG', 1, 2]]; similarity 0.8"
         },
@@ -5479,7 +5479,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 12 for 'Zerubbabel' in [['EZR', 3, 5], ['HAG', 1, 2]]; similarity 0.938"
         },
@@ -5489,7 +5489,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "12 occurrences vs 12 for 'Zerubbabel' in [['EZR', 3, 5], ['HAG', 1, 2]]; similarity 0.777"
         },
@@ -5499,7 +5499,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "13 occurrences vs 12 for 'Zerubbabel' in [['EZR', 3, 5], ['HAG', 1, 2]]; similarity 0.938"
         },
@@ -5509,7 +5509,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5525,7 +5525,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "32 occurrences vs 29 for 'Nebuchadnezzar' in [['DAN', 1, 4]]; similarity 0.926"
         },
@@ -5535,7 +5535,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "27 occurrences vs 29 for 'Nebuchadnezzar' in [['DAN', 1, 4]]; similarity 0.957"
         },
@@ -5545,7 +5545,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "30 occurrences vs 29 for 'Nebuchadnezzar' in [['DAN', 1, 4]]; similarity 0.719"
         },
@@ -5555,7 +5555,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "28 occurrences vs 29 for 'Nebuchadnezzar' in [['DAN', 1, 4]]; similarity 0.943"
         },
@@ -5565,7 +5565,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "28 occurrences vs 29 for 'Nebuchadnezzar' in [['DAN', 1, 4]]; similarity 0.943"
         },
@@ -5575,7 +5575,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5591,7 +5591,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 9 for 'Elizabeth' in [['LUK', 1, 1]]; similarity 0.942"
         },
@@ -5601,7 +5601,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "8 occurrences vs 9 for 'Elizabeth' in [['LUK', 1, 1]]; similarity 0.978"
         },
@@ -5611,7 +5611,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "12 occurrences vs 9 for 'Elizabeth' in [['LUK', 1, 1]]; similarity 0.978"
         },
@@ -5621,7 +5621,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 9 for 'Elizabeth' in [['LUK', 1, 1]]; similarity 0.978"
         },
@@ -5631,7 +5631,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 9 for 'Elizabeth' in [['LUK', 1, 1]]; similarity 0.978"
         },
@@ -5641,7 +5641,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5657,7 +5657,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 5 for 'Nicodemus' in [['JHN', 3, 3], ['JHN', 7, 7], ['JHN', 19, 19]]; similarity 0.931"
         },
@@ -5667,7 +5667,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 5 for 'Nicodemus' in [['JHN', 3, 3], ['JHN', 7, 7], ['JHN', 19, 19]]; similarity 0.931"
         },
@@ -5677,7 +5677,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 5 for 'Nicodemus' in [['JHN', 3, 3], ['JHN', 7, 7], ['JHN', 19, 19]]; similarity 0.931"
         },
@@ -5687,7 +5687,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 5 for 'Nicodemus' in [['JHN', 3, 3], ['JHN', 7, 7], ['JHN', 19, 19]]; similarity 0.754"
         },
@@ -5697,7 +5697,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5713,7 +5713,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "7 occurrences vs 8 for 'Thomas' in [['JHN', 11, 11], ['JHN', 14, 14], ['JHN', 20, 21]]; similarity 1.0"
         },
@@ -5723,7 +5723,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "5 occurrences vs 8 for 'Thomas' in [['JHN', 11, 11], ['JHN', 14, 14], ['JHN', 20, 21]]; similarity 0.967"
         },
@@ -5733,7 +5733,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 8 for 'Thomas' in [['JHN', 11, 11], ['JHN', 14, 14], ['JHN', 20, 21]]; similarity 0.96"
         },
@@ -5743,7 +5743,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 8 for 'Thomas' in [['JHN', 11, 11], ['JHN', 14, 14], ['JHN', 20, 21]]; similarity 0.967"
         },
@@ -5753,7 +5753,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 8 for 'Thomas' in [['JHN', 11, 11], ['JHN', 14, 14], ['JHN', 20, 21]]; similarity 0.96"
         },
@@ -5763,7 +5763,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5779,7 +5779,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "29 occurrences vs 26 for 'Philip' in [['ACT', 8, 8], ['JHN', 1, 1], ['JHN', 6, 6], ['JHN', 12, 12], ['JHN', 14, 14]]; similarity 0.943"
         },
@@ -5789,7 +5789,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "24 occurrences vs 26 for 'Philip' in [['ACT', 8, 8], ['JHN', 1, 1], ['JHN', 6, 6], ['JHN', 12, 12], ['JHN', 14, 14]]; similarity 0.967"
         },
@@ -5799,7 +5799,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "32 occurrences vs 26 for 'Philip' in [['ACT', 8, 8], ['JHN', 1, 1], ['JHN', 6, 6], ['JHN', 12, 12], ['JHN', 14, 14]]; similarity 0.967"
         },
@@ -5809,7 +5809,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "31 occurrences vs 26 for 'Philip' in [['ACT', 8, 8], ['JHN', 1, 1], ['JHN', 6, 6], ['JHN', 12, 12], ['JHN', 14, 14]]; similarity 0.967"
         },
@@ -5819,7 +5819,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "27 occurrences vs 26 for 'Philip' in [['ACT', 8, 8], ['JHN', 1, 1], ['JHN', 6, 6], ['JHN', 12, 12], ['JHN', 14, 14]]; similarity 0.967"
         },
@@ -5829,7 +5829,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5845,7 +5845,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "5 occurrences vs 5 for 'Andrew' in [['JHN', 1, 1], ['JHN', 6, 6], ['JHN', 12, 12]]; similarity 0.967"
         },
@@ -5855,7 +5855,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "5 occurrences vs 5 for 'Andrew' in [['JHN', 1, 1], ['JHN', 6, 6], ['JHN', 12, 12]]; similarity 0.933"
         },
@@ -5865,7 +5865,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "5 occurrences vs 5 for 'Andrew' in [['JHN', 1, 1], ['JHN', 6, 6], ['JHN', 12, 12]]; similarity 0.967"
         },
@@ -5875,7 +5875,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 5 for 'Andrew' in [['JHN', 1, 1], ['JHN', 6, 6], ['JHN', 12, 12]]; similarity 0.91"
         },
@@ -5885,7 +5885,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 5 for 'Andrew' in [['JHN', 1, 1], ['JHN', 6, 6], ['JHN', 12, 12]]; similarity 0.827"
         },
@@ -5895,7 +5895,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5911,7 +5911,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 6 for 'Nathanael' in [['JHN', 1, 1], ['JHN', 21, 21]]; similarity 1.0"
         },
@@ -5921,7 +5921,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 6 for 'Nathanael' in [['JHN', 1, 1], ['JHN', 21, 21]]; similarity 0.978"
         },
@@ -5931,7 +5931,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "6 occurrences vs 6 for 'Nathanael' in [['JHN', 1, 1], ['JHN', 21, 21]]; similarity 0.978"
         },
@@ -5941,7 +5941,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "7 occurrences vs 6 for 'Nathanael' in [['JHN', 1, 1], ['JHN', 21, 21]]; similarity 0.931"
         },
@@ -5951,7 +5951,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "7 occurrences vs 6 for 'Nathanael' in [['JHN', 1, 1], ['JHN', 21, 21]]; similarity 0.96"
         },
@@ -5961,7 +5961,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -5977,7 +5977,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 10 for 'Ananias' in [['ACT', 5, 5], ['ACT', 9, 9], ['ACT', 22, 23]]; similarity 1.0"
         },
@@ -5987,7 +5987,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 10 for 'Ananias' in [['ACT', 5, 5], ['ACT', 9, 9], ['ACT', 22, 23]]; similarity 0.971"
         },
@@ -5997,7 +5997,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "13 occurrences vs 10 for 'Ananias' in [['ACT', 5, 5], ['ACT', 9, 9], ['ACT', 22, 23]]; similarity 0.975"
         },
@@ -6007,7 +6007,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "12 occurrences vs 10 for 'Ananias' in [['ACT', 5, 5], ['ACT', 9, 9], ['ACT', 22, 23]]; similarity 0.869"
         },
@@ -6017,7 +6017,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 10 for 'Ananias' in [['ACT', 5, 5], ['ACT', 9, 9], ['ACT', 22, 23]]; similarity 0.943"
         },
@@ -6027,7 +6027,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -6043,7 +6043,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 8 for 'Apollos' in [['ACT', 18, 19], ['1CO', 1, 4]]; similarity 1.0"
         },
@@ -6053,7 +6053,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 8 for 'Apollos' in [['ACT', 18, 19], ['1CO', 1, 4]]; similarity 0.943"
         },
@@ -6063,7 +6063,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 8 for 'Apollos' in [['ACT', 18, 19], ['1CO', 1, 4]]; similarity 0.943"
         },
@@ -6073,7 +6073,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "11 occurrences vs 8 for 'Apollos' in [['ACT', 18, 19], ['1CO', 1, 4]]; similarity 0.943"
         },
@@ -6083,7 +6083,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "8 occurrences vs 8 for 'Apollos' in [['ACT', 18, 19], ['1CO', 1, 4]]; similarity 0.943"
         },
@@ -6093,7 +6093,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -6109,7 +6109,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 3 for 'Priscilla' in [['ACT', 18, 18]]; similarity 0.956"
         },
@@ -6119,7 +6119,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 3 for 'Priscilla' in [['ACT', 18, 18]]; similarity 0.956"
         },
@@ -6129,7 +6129,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 3 for 'Priscilla' in [['ACT', 18, 18]]; similarity 0.905"
         },
@@ -6139,7 +6139,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "3 occurrences vs 3 for 'Priscilla' in [['ACT', 18, 18]]; similarity 0.869"
         },
@@ -6149,7 +6149,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -6165,7 +6165,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 3 for 'Aquila' in [['ACT', 18, 18]]; similarity 0.971"
         },
@@ -6175,7 +6175,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 3 for 'Aquila' in [['ACT', 18, 18]]; similarity 0.911"
         },
@@ -6185,7 +6185,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 3 for 'Aquila' in [['ACT', 18, 18]]; similarity 0.879"
         },
@@ -6195,7 +6195,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "3 occurrences vs 3 for 'Aquila' in [['ACT', 18, 18]]; similarity 0.911"
         },
@@ -6205,7 +6205,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -6221,7 +6221,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "12 occurrences vs 9 for 'Felix' in [['ACT', 23, 25]]; similarity 1.0"
         },
@@ -6231,7 +6231,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 9 for 'Felix' in [['ACT', 23, 25]]; similarity 0.893"
         },
@@ -6241,7 +6241,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "12 occurrences vs 9 for 'Felix' in [['ACT', 23, 25]]; similarity 0.86"
         },
@@ -6251,7 +6251,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "10 occurrences vs 9 for 'Felix' in [['ACT', 23, 25]]; similarity 0.893"
         },
@@ -6261,7 +6261,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "9 occurrences vs 9 for 'Felix' in [['ACT', 23, 25]]; similarity 0.893"
         },
@@ -6271,7 +6271,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -6287,7 +6287,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "16 occurrences vs 13 for 'Festus' in [['ACT', 24, 26]]; similarity 1.0"
         },
@@ -6297,7 +6297,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "17 occurrences vs 13 for 'Festus' in [['ACT', 24, 26]]; similarity 0.893"
         },
@@ -6307,7 +6307,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "17 occurrences vs 13 for 'Festus' in [['ACT', 24, 26]]; similarity 0.91"
         },
@@ -6317,7 +6317,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "17 occurrences vs 13 for 'Festus' in [['ACT', 24, 26]]; similarity 0.893"
         },
@@ -6327,7 +6327,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "13 occurrences vs 13 for 'Festus' in [['ACT', 24, 26]]; similarity 0.844"
         },
@@ -6337,7 +6337,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -6353,7 +6353,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "3 occurrences vs 3 for 'Zacchaeus' in [['LUK', 19, 19]]; similarity 0.793"
         },
@@ -6363,7 +6363,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 3 for 'Zacchaeus' in [['LUK', 19, 19]]; similarity 0.857"
         },
@@ -6373,7 +6373,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 3 for 'Zacchaeus' in [['LUK', 19, 19]]; similarity 0.793"
         },
@@ -6383,7 +6383,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }
@@ -6399,7 +6399,7 @@
           "sources": [
             "ebible-fr-lsg-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "2 occurrences vs 3 for 'Dorcas' in [['ACT', 9, 9]]; similarity 1.0"
         },
@@ -6409,7 +6409,7 @@
           "sources": [
             "ebible-sw-ulb-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "2 occurrences vs 3 for 'Dorcas' in [['ACT', 9, 9]]; similarity 1.0"
         },
@@ -6419,7 +6419,7 @@
           "sources": [
             "ebible-ln-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "4 occurrences vs 3 for 'Dorcas' in [['ACT', 9, 9]]; similarity 0.971"
         },
@@ -6429,7 +6429,7 @@
           "sources": [
             "ebible-ny-biblica-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "2 occurrences vs 3 for 'Dorcas' in [['ACT', 9, 9]]; similarity 0.922"
         },
@@ -6439,7 +6439,7 @@
           "sources": [
             "rw-bibiliya-yera-align"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "2 occurrences vs 3 for 'Dorcas' in [['ACT', 9, 9]]; similarity 0.922"
         },
@@ -6449,7 +6449,7 @@
           "sources": [
             "ebible-en-web"
           ],
-          "basis": "statistical",
+          "basis": "aligned",
           "confidence": 0.4,
           "evidence": "English reference form used for the alignment"
         }

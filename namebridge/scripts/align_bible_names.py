@@ -6,8 +6,8 @@ tests: (1) its count in the same passage is within +-40% of the seed's, and (2) 
 the seed (Jaro-Winkler >= 0.6 after mapping j->y, ph->f, c->k, th->t, which these languages
 use for the same sounds), since the names are cognates. Count alone picked wrong words
 (Gideon -> "Madian", Rebekah -> "Tango"; review of 9 Nov 2026). Among passing candidates the
-most similar wins. The result is statistical, not attested: forms enter as
-'statistical', lower confidence, proposed, for human review. Ambiguous results (runner-up
+most similar wins. The result is aligned, not attested: forms enter as
+'aligned' (count alignment), lower confidence, proposed, for human review. Ambiguous results (runner-up
 within 10% of the winner's count) are reported and NOT written.
 
 Inputs: ebible USFM zips (fraLSG engwebp swhulb lin nya) in <ebible-folder>; the Kinyarwanda

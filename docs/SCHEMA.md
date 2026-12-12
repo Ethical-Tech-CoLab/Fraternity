@@ -18,7 +18,7 @@ Knowledge about names, **never about people**. Public, CC BY 4.0. Files: `namebr
 | --- | --- |
 | source name, URL, excerpt or page | where the claim comes from |
 | languages and regions | where it applies |
-| confidence (0–1) and its basis | attested, statistical, expert, generated or disputed |
+| confidence (0–1) and its basis | attested, statistical, aligned, expert, generated or disputed (`aligned`: count alignment of attested translations; reviewable like `statistical`) |
 | reversible | whether it works both ways |
 | review status | proposed, reviewed or deprecated |
 | reviewer role | required once reviewed: linguist, community expert, investigator or data steward |
