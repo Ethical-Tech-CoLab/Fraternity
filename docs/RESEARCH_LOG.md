@@ -2547,3 +2547,9 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - **Verification:** the benchmark was rebuilt. 11 of 15 frozen files are byte-identical to the previous freeze. The 4 record files differ only in the log label; after normalising that label they are identical to the previous build. Dev recall (Jaro-Winkler) is unchanged: 0.593 / 0.674 / 0.704 / 0.747.
 - **Freeze record:** `data/benchmark/FREEZE.json` now holds the new hashes and a `relabel_2026_12_12` entry with the previous hashes of the four changed files.
 - **Test split:** not run again. No reported test number changes, because the test-split records are identical except for the log label.
+
+## 2026-12-12 — Cross-check of the 256 statistical cognate edges (sub-agent, reviewed)
+
+- Result (`docs/CROSSCHECK_STATISTICAL_COGNATES_2026-12-12.md`): 90 supports, 162 partly, 4 not found (haman>amani, haman>hamani, lot>loti, ioseph>jozefi), 0 contradicts. WebSearch only; Wikipedia not used for verdicts.
+- All 429 proposed name edges have now been checked (115 + 58 + 256): 174 supports, 227 partly, 28 not found, 0 contradicts.
+- **Labelling problem (for the user's decision):** the 286 edges labelled `confidence_basis: statistical` are not frequency-based. Their sources are Bible translations (ebible.org), and the edges come from count alignment (`align_bible_names.py`, Jaro-Winkler at least 0.6). The label is therefore wrong, and the earlier description of them as "CongoNames statistical" is wrong too. No data was changed; correcting the label changes the data files and needs the user's decision.

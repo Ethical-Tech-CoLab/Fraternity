@@ -171,7 +171,7 @@ This section lists what was done after 9 Nov, so the rest of this file can stay 
 - Look-alike province rule and the 13 same-name pairs (professor).
 - ✔ Release v0.1 done 12 Dec (tag `v0.1`; 503 edges as they are, the user's decision).
 - Final decision to publish Muslim names (user).
-- Cross-check of the remaining edges: 173 of 429 checked (115 + 58); 256 statistical cognates not checked (optional).
+- ✔ Cross-check of all 429 proposed name edges (12 Dec): 174 supports, 227 partly, 28 not found, 0 contradicts. Finding: the 286 edges labelled `statistical` come from Bible alignment, not frequency lists; the label needs correcting (user decision).
 - Real ear-written names to test the sound comparison fairly (no data this semester).
 
 ## Assumptions
