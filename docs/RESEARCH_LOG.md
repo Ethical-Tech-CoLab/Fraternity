@@ -2499,3 +2499,11 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
   - Bible translations stay as sources (provenance), not as labels on people.
 - **Check:** `tests/test_no_religion.py` now also scans keys and short strings for christian/islam/muslim/musulman/faith/religio, with the exceptions above listed in the test. 299 tests pass. Rebuilding the frozen benchmark still matches all 15 frozen hashes. Graph validator: no errors.
 - **Not done:** the public history still contains earlier labels, and tag `v0.1` points to the earlier commit. Rewriting public history or moving a published tag needs the user's decision.
+
+## 2026-12-12 — History rewrite (approved by the user)
+
+- **What:** the public history was rewritten with git-filter-repo to replace the religion-label identifiers in every commit: `christian-names-2026.1` → `given-names-2026.1`, `structure-kirundi-first-then-christian` → `structure-kirundi-first-then-given`, `compound-christian-name-split` → `compound-given-name-split`, `structure-religious-vow-name` → `structure-vow-name`, and the source kind `"religious text"` → `"translation"`. The crosspack file was renamed in history too. Prose was not changed.
+- **Refs:** `main` (now 306 commits, tree identical to the previous head) and tag `v0.1` (moved to the rewritten commit) were force-pushed with lease protection. The branch `docs/decision-model-recommendation-20261011` (PR #1) has no matching labels and is unchanged.
+- **Backup:** a full mirror taken before the rewrite is kept outside the repository, in the user's home folder, for recovery.
+- **Limits:** clones, forks and caches made before the rewrite still hold the old history. Any other clone must be re-cloned or reset to `origin/main`.
+- **Kept on purpose:** the frozen benchmark's internal labels and the CongoNames token (see the entry above).
