@@ -1,6 +1,6 @@
-# NameBridge — evaluation report, v0.1 (DRAFT, 7 Dec 2026)
+# NameBridge — evaluation report, v0.1 (final, 12 Dec 2026)
 
-Status: draft for the week 9 report. Synthetic data only (SCOPE.md §4). Not for use on real cases. Numbers are from the frozen benchmark (seed 20261124, `data/benchmark/FREEZE.json`) and the logs cited.
+Status: final for the week 9 report (12 Dec 2026). Dev numbers reproduced on 12 Dec; test numbers as in §4b; the labelled-m Splink variant was run once on test (approved). Synthetic data only (SCOPE.md §4). Not for use on real cases. Numbers are from the frozen benchmark (seed 20261124, `data/benchmark/FREEZE.json`) and the logs cited.
 
 ## 1. Summary
 - On synthetic data, matching by name alone finds the right person in the top 20 for about 75–81% of queries. The best method tested (CPIMS-style, Double Metaphone) reaches 81% at 20. The target for retrieval is 95% (BENCHMARK_PROTOCOL §7). **No method meets the target.**
@@ -41,7 +41,7 @@ Corrected on 7 Dec: ties were broken by record id, which leaked the answer. Ties
 
 Reading: on dev, the Double Metaphone baseline is best at @1, @5 and @10. The alignment score is above the name and sex score at @1 and @10. Splink (reproducible since 7 Dec, see the week 8 note) is below the other methods at @1, with its cause diagnosed (`docs/WEEK8_COMPARISON_1000_QUERIES.md`) and a variant not yet confirmed. Sound does not help on this benchmark (and the by-ear errors were made with the same rules, so the test is partly circular).
 
-Note: the earlier CPIMS value of 0.641 in `COMPARISON_SAME_QUERIES_2026-12-07.md` was not reproduced by the run of 7 Dec (0.630). The table uses the 7 Dec run. The cause of the difference is not yet checked.
+Note (12 Dec 2026): the CPIMS-style value in the 7 Dec comparison file (0.641) and the 7 Dec run (0.630) do not match the current code, which gives 0.624 on dev (first 1,000 queries), as in the table. The cause of the earlier difference was not established; the current table is reproduced from the code as it stands.
 
 ## 4b. Held-out test split (corrected, one run per method, 7 Dec 2026)
 | Method | recall@1 (CI) | recall@5 | recall@10 (CI) |
@@ -106,7 +106,7 @@ Reading, for the investigator and the professor:
 - **Sound.** Partly circular on this benchmark; a fair test needs ear-written names, which the project does not have this semester.
 - **Aids in review.** The human check was done with the aids visible; agreement measures judgement with those aids.
 - **Error costs (G4).** The 26 Oct ratios, decided by the user (23 Nov); the professor's approval was not required (user, 3 Dec).
-- **Graph.** 503 name-relationship edges, none yet reviewed by a person; see the release note draft (`RELEASE_NOTE_v0.1_DRAFT.md`).
+- **Graph.** 503 name-relationship edges: 67 reviewed and 7 deprecated by the investigator (a 74-edge sample), 429 still proposed; released as they are, tag `v0.1`, see `RELEASE_NOTE_v0.1_DRAFT.md`.
 
 ## 8. Decisions still open
 - Province rule for look-alike pairs (professor): which difference counts, whether to build a region table, and whether error-flagged records are excluded.
