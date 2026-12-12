@@ -2540,3 +2540,10 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - Checked the 58 attested cognate edges not covered before (`docs/CROSSCHECK_ATTESTED_COGNATES_2026-12-12.md`): 24 supports, 17 partly, 17 not found, 0 contradicts. No data or review status was changed.
 - Caveats from the check: WebSearch only; the cited ebible USFM files and the Kinyarwanda Bibiliya PDF were not opened; many "not found" rows are search limits, not refutations. 17 single-sourced claims are listed in the file.
 - Still not checked: 256 statistical cognate edges.
+
+## 2026-12-12 — Internal "christian" slot label renamed in the benchmark (approved by the user)
+
+- **What:** the benchmark's internal slot label `christian` is now `given` in code, tests and `data/benchmark/params-2026.1.json` (`rec_given_language_rate`). The log label is now `crosspack:given-names`. The CongoNames source token "christian" is unchanged (it is data, not a label).
+- **Verification:** the benchmark was rebuilt. 11 of 15 frozen files are byte-identical to the previous freeze. The 4 record files differ only in the log label; after normalising that label they are identical to the previous build. Dev recall (Jaro-Winkler) is unchanged: 0.593 / 0.674 / 0.704 / 0.747.
+- **Freeze record:** `data/benchmark/FREEZE.json` now holds the new hashes and a `relabel_2026_12_12` entry with the previous hashes of the four changed files.
+- **Test split:** not run again. No reported test number changes, because the test-split records are identical except for the log label.

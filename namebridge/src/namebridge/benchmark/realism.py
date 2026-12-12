@@ -78,7 +78,7 @@ def fidelity(world, limits):
 
     cd_people = [p for p in base if p["origin"] == "CD"]
     native = [e["text"] for p in cd_people for e in p["name"] if e["slot"] in ("nom", "postnom")]
-    given = [e["text"] for p in cd_people for e in p["name"] if e["slot"] == "christian"]
+    given = [e["text"] for p in cd_people for e in p["name"] if e["slot"] == "given"]
     for key, words, table, n in (("F1_cd_native_trigrams", native, "probable_native_ngrams_3", 3),
                                  ("F2_cd_native_bigrams", native, "probable_native_ngrams_2", 2),
                                  ("F3_cd_given_trigrams", given, "probable_surname_ngrams_3", 3)):
@@ -108,7 +108,7 @@ def fidelity(world, limits):
         drawn = Counter(e["text"] for p in base if p["origin"] == origin and p["sex"] == sex
                         for e in p["name"] if e["basis"] == "profile" and e.get("source") == pool.source
                         and e["slot"] == slot.replace("_young", ""))
-        if (slot == "christian") or sum(drawn.values()) < 200:
+        if (slot == "given") or sum(drawn.values()) < 200:
             continue  # Christian slots mix profile and corridor pool; small pools are noise
         ref = Counter()
         for e, w in pool.items:  # the newborn lists repeat names (two years; INEZA twice in 2024): sum them
@@ -134,7 +134,7 @@ def fidelity(world, limits):
         worst = max(worst, details[origin])
     put("F7_provinces", worst, limits["F7_provinces"]["limit"], "by_construction", {"per_origin": details})
 
-    bi = Counter(sum(e["slot"] == "christian" for e in p["name"]) for p in base if p["origin"] == "BI")
+    bi = Counter(sum(e["slot"] == "given" for e in p["name"]) for p in base if p["origin"] == "BI")
     bi_ref = {int(k): v for k, v in world.p["bi_prenom_tokens"]["value"].items()}
     rw = Counter(len(p["name"]) for p in base if p["origin"] == "RW")
     rw_ref = Counter()

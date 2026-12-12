@@ -53,7 +53,6 @@ def test_no_religion_label_in_data():
 LABEL_TERMS = re.compile(r"christian|islam|muslim|musulman|faith|religio", re.IGNORECASE)
 ALLOWED = {
     ("profiles/cd-congonames-2026.1.json", "christian"),  # source aggregate token (see above)
-    ("benchmark/params-2026.1.json", "rec_christian_language_rate"),  # generator parameter; renaming changes the frozen benchmark
 }
 # Negative statements in profiles ("No ethnicity, clan or religion pattern"): these state that no such
 # pattern is used, so they are not labels.

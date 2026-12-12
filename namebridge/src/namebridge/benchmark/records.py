@@ -98,7 +98,7 @@ def pack_entry(pack, section, key, writer=None):
     return None
 
 
-def christian_variants():
+def given_variants():
     """French form (folded) -> {language: [forms]} from the crosspack (attested translations)."""
     data = json.loads((ROOT / "data" / "crosspack" / "given-names-2026.1.json").read_text(encoding="utf-8"))
     out = {}
@@ -130,7 +130,7 @@ class Recorder:
         self.year = params["reference_year"]
         self.rng = random.Random((params["seed"] if seed is None else seed) + 1)
         self.packs = load_packs()
-        self.christian = christian_variants()
+        self.given = given_variants()
         self.places = place_alternatives()
         self.scale = self.p["rec_error_scale"]["value"]
         # a foreign-name rule applies only where that origin's pack holds its entry
@@ -157,9 +157,9 @@ class Recorder:
             p["name_change"] = change
             if change:
                 adopted = list(own)
-                gi = next((i for i, e in enumerate(p["name"]) if e["slot"] == "christian"), None)
+                gi = next((i for i, e in enumerate(p["name"]) if e["slot"] == "given"), None)
                 if gi is not None:
-                    pool = self.world.pools["ALL", "christian", p["sex"]]
+                    pool = self.world.pools["ALL", "given", p["sex"]]
                     for _ in range(20):
                         new = pool.draw(self.rng)
                         if new not in own:
@@ -224,7 +224,7 @@ class Recorder:
             out.append(c)
         return "".join(out)
 
-    def by_ear_christian(self, text, writer, origin, log):
+    def by_ear_given(self, text, writer, origin, log):
         """A French-form given name written by someone else (pack rules for foreign names)."""
         rate = self.p["rec_foreign_name_rate"]["value"] * self.scale
         pk = PACKS[origin]
@@ -277,15 +277,15 @@ class Recorder:
             log.append(f"name_change:step{person['name_change']}")
         if by_ear:
             texts = [self.by_ear_native(t, person["origin"], writer, log) if e["slot"] in NATIVE_SLOTS
-                     else self.by_ear_christian(t, writer, person["origin"], log)
+                     else self.by_ear_given(t, writer, person["origin"], log)
                      for t, e in zip(texts, person["name"])]
         slots = [e["slot"] for e in person["name"]]
         # Christian name in the writer's language (attested forms only)
         for i, s in enumerate(slots):
-            forms = self.christian.get(fold(texts[i]), {}).get(writer)
-            if s == "christian" and forms and writer != "fr" and rng.random() < P["rec_christian_language_rate"]["value"] * self.scale:
+            forms = self.given.get(fold(texts[i]), {}).get(writer)
+            if s == "given" and forms and writer != "fr" and rng.random() < P["rec_given_language_rate"]["value"] * self.scale:
                 texts[i] = rng.choice(forms).lower()
-                log.append(f"crosspack:christian-names:{writer}")
+                log.append(f"crosspack:given-names:{writer}")
         if person["origin"] == "CD" and "postnom" in slots:
             j = slots.index("postnom")
             if rng.random() < P["rec_postnom_dropped"]["value"] * self.scale:
@@ -312,8 +312,8 @@ class Recorder:
                     break
         given_first = rng.random() < P["rec_given_first"]["value"][source]
         name = self._format(texts, slots, person["origin"], source, given_first)
-        fields = {"surname": " ".join(t.upper() for t, s in zip(texts, slots) if s != "christian"),
-                  "given_names": " ".join(t.capitalize() for t, s in zip(texts, slots) if s == "christian")}
+        fields = {"surname": " ".join(t.upper() for t, s in zip(texts, slots) if s != "given"),
+                  "given_names": " ".join(t.capitalize() for t, s in zip(texts, slots) if s == "given")}
         if given_first:
             log.append("order:given_first")
         return {
@@ -335,12 +335,12 @@ class Recorder:
 
     def _format(self, texts, slots, origin, source, given_first):
         if source == "passport_mrz":
-            sur = [t for t, s in zip(texts, slots) if s != "christian"]
-            given = [t for t, s in zip(texts, slots) if s == "christian"]
+            sur = [t for t, s in zip(texts, slots) if s != "given"]
+            given = [t for t, s in zip(texts, slots) if s == "given"]
             mrz = "<".join(sur).upper() + "<<" + "<".join(given).upper()
             return re.sub(r"[^A-Z<]", "", fold(mrz).upper())[:39]
-        sur = [t.upper() for t, s in zip(texts, slots) if s != "christian"]
-        given = [t.capitalize() for t, s in zip(texts, slots) if s == "christian"]
+        sur = [t.upper() for t, s in zip(texts, slots) if s != "given"]
+        given = [t.capitalize() for t, s in zip(texts, slots) if s == "given"]
         return " ".join(given + sur if given_first else sur + given)
 
     def _age(self, person, record_year, log):

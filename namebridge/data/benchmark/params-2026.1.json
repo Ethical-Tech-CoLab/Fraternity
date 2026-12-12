@@ -278,7 +278,7 @@
       "source": "French-form names written by others: silent h, double letters, final vowel (pack rules); none found; plausible value, always varied in the sensitivity runs",
       "confidence": "none"
     },
-    "rec_christian_language_rate": {
+    "rec_given_language_rate": {
       "value": 0.25,
       "range": [
         0.1,

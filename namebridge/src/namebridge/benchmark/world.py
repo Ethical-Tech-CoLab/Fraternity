@@ -124,7 +124,7 @@ def build_pools():
         low = sex.lower()
         pools["BI", "kirundi", sex] = Pool(by_sex(ceni["elements_by_sex"]["nom"], sex),
                                            coverage(ceni["elements"]["nom"], ceni_rows), "bi-ceni-2026.1")
-        pools["BI", "christian", sex] = Pool(by_sex(ceni["elements_by_sex"]["prenom"], sex),
+        pools["BI", "given", sex] = Pool(by_sex(ceni["elements_by_sex"]["prenom"], sex),
                                              coverage(ceni["elements"]["prenom"], ceni_prenoms), "bi-ceni-2026.1")
         young_bi = [(r["element"], r["count"]) for k, rows in derived["elements"].items()
                     if k.split("_")[-2] == {"F": "female", "M": "male"}[sex] for r in rows]
@@ -132,14 +132,14 @@ def build_pools():
         pools["BI", "kirundi_young", sex] = Pool(young_bi, nisr_cov, "bi-derived-2026.1")
         pools["RW", "kinyarwanda", sex] = Pool(by_sex(nec["elements_by_sex"]["first_position"], sex),
                                                coverage(nec["elements"]["first_position"], nec_rows), "rw-nec-2026.1")
-        pools["RW", "christian", sex] = Pool(by_sex(nec["elements_by_sex"]["last_position"], sex),
+        pools["RW", "given", sex] = Pool(by_sex(nec["elements_by_sex"]["last_position"], sex),
                                              coverage(nec["elements"]["last_position"], nec_rows), "rw-nec-2026.1")
         young_rw = [(r["element"], r["count"]) for k, rows in nisr["elements"].items()
                     if k.split("_")[-2] == {"F": "female", "M": "male"}[sex] for r in rows]
         pools["RW", "kinyarwanda_young", sex] = Pool(young_rw, nisr_cov, "rw-nisr-2026.1")
         pools["CD", "nom", sex] = Pool([(r["element"], r[low]) for r in cd["elements"]["first_token_top50"]],
                                        coverage(cd["elements"]["first_token_top50"], cd_rows), "cd-congonames-2026.1")
-        pools["CD", "christian", sex] = Pool([(r["element"], r[low]) for r in cd["elements"]["last_token_top50"]],
+        pools["CD", "given", sex] = Pool([(r["element"], r[low]) for r in cd["elements"]["last_token_top50"]],
                                              coverage(cd["elements"]["last_token_top50"], cd_rows), "cd-congonames-2026.1")
     # NEC's middle position mixes sexes (jean, marie, de, jeanne). Compounds follow the given name's
     # sex (Jean Claude, Marie Claire, Jeanne d'Arc), so the pool is split by that rule; "de" is
@@ -152,18 +152,18 @@ def build_pools():
     for sex in SEXES:
         merged = Counter()
         for origin in ("BI", "RW", "CD"):
-            p = pools[origin, "christian", sex]
+            p = pools[origin, "given", sex]
             total = sum(w for _, w in p.items)
             for e, w in p.items:
                 merged[e] += w / total
-        pools["ALL", "christian", sex] = Pool(sorted(merged.items()), 1.0, "all three profiles")
+        pools["ALL", "given", sex] = Pool(sorted(merged.items()), 1.0, "all three profiles")
     return pools
 
 
 def build_inventors(pools, cd_blend=1.0):
     inv = {}
     for (origin, slot, sex), pool in pools.items():
-        if slot in ("christian", "middle") or origin == "ALL":
+        if slot in ("given", "middle") or origin == "ALL":
             continue
         key = (origin, slot.replace("_young", ""))
         inv.setdefault(key, []).extend(pool.items)
@@ -195,9 +195,9 @@ class World:
         pool = self.pools[origin, slot, sex]
         if self.rng.random() < pool.coverage:
             return {"text": pool.draw(self.rng), "slot": slot.replace("_young", ""), "basis": "profile", "source": pool.source}
-        if slot == "christian":
-            alt = self.pools["ALL", "christian", sex]
-            return {"text": alt.draw(self.rng), "slot": "christian", "basis": "corridor_pool", "source": alt.source}
+        if slot == "given":
+            alt = self.pools["ALL", "given", sex]
+            return {"text": alt.draw(self.rng), "slot": "given", "basis": "corridor_pool", "source": alt.source}
         word = self.inventors[origin, slot.replace("_young", "")].invent(self.rng)
         return {"text": word, "slot": slot.replace("_young", ""), "basis": "invented", "source": pool.source}
 
@@ -205,9 +205,9 @@ class World:
         keys = list(dist)
         return int(self.rng.choices(keys, [dist[k] for k in keys])[0])
 
-    def _christian(self, origin, sex, avoid=()):
+    def _given(self, origin, sex, avoid=()):
         for _ in range(50):
-            e = self._element(origin, "christian", sex)
+            e = self._element(origin, "given", sex)
             if e["text"] not in avoid:
                 return e
         return e
@@ -224,8 +224,8 @@ class World:
             elems = [kiny]
             if n == 3:
                 mid = self.pools["RW", "middle", sex]
-                elems.append({"text": mid.draw(self.rng), "slot": "christian", "basis": "profile", "source": mid.source})
-            elems.append(self._christian("RW", sex, avoid=father_texts))
+                elems.append({"text": mid.draw(self.rng), "slot": "given", "basis": "profile", "source": mid.source})
+            elems.append(self._given("RW", sex, avoid=father_texts))
             return elems  # civil order: Kinyarwanda name first (surname-first records)
         if origin == "BI":
             if father and sex == "M" and self.rng.random() < self.p["bi_son_father_name_p"]["value"]:
@@ -235,7 +235,7 @@ class World:
             n = self._count(self.p["bi_prenom_tokens"]["value"])
             prenoms, used = [], set(father_texts)
             for _ in range(n):
-                e = self._christian("BI", sex, avoid=used)
+                e = self._given("BI", sex, avoid=used)
                 used.add(e["text"])
                 prenoms.append(e)
             return [nom] + prenoms  # civil order: Nom then Prénoms
@@ -254,9 +254,9 @@ class World:
                 if post["text"] != nom["text"] and post["text"] not in taken:
                     break
             elems.append(post)
-        elems.append(self._christian("CD", sex, avoid=father_texts))
+        elems.append(self._given("CD", sex, avoid=father_texts))
         if n >= 4:
-            elems.append(self._christian("CD", sex, avoid={e["text"] for e in elems}))
+            elems.append(self._given("CD", sex, avoid={e["text"] for e in elems}))
         return elems
 
     # --- people and families ------------------------------------------------------------------

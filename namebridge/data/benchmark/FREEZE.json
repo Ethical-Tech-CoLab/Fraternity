@@ -16,22 +16,34 @@
     "gold/hard_negatives.jsonl": "e0f8c62896a0a171476f29c92f8169897974db3fbde2b0ee4193a56ee9e02310",
     "gold/people.jsonl": "d85d871730ac327045528da413a4f51d77784057c8afacc0e355de44fac4fe7c",
     "gold/queries.jsonl": "c5bace55177483516f4a1c11ef904878d5fb891db36e68e0ec1376330d32a3f1",
-    "gold/records.jsonl": "e1a7c6e09502c8e15f334739681711ffc7181c8d6e443264561e187bd065826b",
+    "gold/records.jsonl": "cab6eb62771dd1068af248d895841fc763d51a32586d7397f7dbb6b428d4542e",
     "gold/relations.jsonl": "2eb912154376f482b121af5627bc268abb4c07e637009389bb1676f9e1057781",
     "gold/splits.jsonl": "17b4416c0242fcc17039977d158300598d4a0844c1a8119f593256ad2ac70dff",
     "holdout/gold/hard_negatives.jsonl": "0ef82d40994269189f023b57a0912f05c3e1023dcd5c500cfb9431b6e37bde1d",
     "holdout/gold/people.jsonl": "919d2409919ea3c942202093abc253ec643e2fc3ada11fbeca2c85a7e529ace9",
     "holdout/gold/queries.jsonl": "d1c941a985c1b7c65529cc0c0e21f2e46fe8b081ce0a79be53cf7e97ab29deaa",
-    "holdout/gold/records.jsonl": "780e275bd382053190920d8f4ac93ade349e5d6635689eadedd46b7a1f42976f",
+    "holdout/gold/records.jsonl": "13e83a48ce8f3f35c4dbc9943da3857b58156cc50346a52e4fbc2d8512cbe508",
     "holdout/gold/relations.jsonl": "86d960cb20016c5f04d56ea48d49d087b43748c7762c04d694df145ef13b8a0f",
     "holdout/public/queries.jsonl": "53d43ad0e11fe4e02a6fb3862b4850eacedb9ff6c120a24cc7adefb2de9c5d22",
-    "holdout/public/records.jsonl": "7d7bfcfc3d3843694168c34f18a759a87ff5ff4136b2e7947ccd49ef26280efd",
+    "holdout/public/records.jsonl": "99f9b374bd05163f8d2cd4119b1a69adc0c15a431bfab45a85bf3047bcb5645e",
     "public/queries.jsonl": "b13c8e50f5b2fbbc0fe66e3899e544e8ca42543b536b42dc3aee42ac502120ec",
-    "public/records.jsonl": "76bfe2ae5d0e7e5c5084fc4f1e5db16979ff2900e35d07522eda1f374c4e0710"
+    "public/records.jsonl": "fbfadac27404e3a106ebca0853241308f837cc00aa8cb2922d04d8fe85c3e7c5"
   },
   "sizes": {
     "people": 31200,
     "needed": 31095,
     "query_size_check_ok": true
+  },
+  "relabel_2026_12_12": {
+    "what": "internal slot label 'christian' renamed to 'given' in code, tests and params (rec_given_language_rate); log label crosspack:given-names",
+    "verified": "after normalising the label, the four changed record files equal the previous frozen build byte for byte; the other 11 files are unchanged byte for byte",
+    "previous_hashes_of_changed_files": {
+      "gold/records.jsonl": "e1a7c6e09502c8e15f334739681711ffc7181c8d6e443264561e187bd065826b",
+      "holdout/gold/records.jsonl": "780e275bd382053190920d8f4ac93ade349e5d6635689eadedd46b7a1f42976f",
+      "holdout/public/records.jsonl": "7d7bfcfc3d3843694168c34f18a759a87ff5ff4136b2e7947ccd49ef26280efd",
+      "public/records.jsonl": "76bfe2ae5d0e7e5c5084fc4f1e5db16979ff2900e35d07522eda1f374c4e0710"
+    },
+    "dev_check": "Jaro-Winkler dev recall unchanged after relabel",
+    "test_split": "not run again"
   }
 }

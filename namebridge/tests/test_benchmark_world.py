@@ -51,7 +51,7 @@ def test_naming_rules(world):
             p = people[pid]
             slots = [e["slot"] for e in p["name"]]
             if p["origin"] == "CD":
-                assert slots[0] == "nom" and slots[-1] == "christian" or slots[-2] == "christian"
+                assert slots[0] == "nom" and slots[-1] == "given" or slots[-2] == "given"
                 if "postnom" in slots:
                     assert p["name"][0]["text"] != p["name"][1]["text"]
             else:
@@ -80,9 +80,9 @@ def test_no_forbidden_fields_and_written_output(world, tmp_path):
 
 
 def test_full_name_order():
-    rw = {"origin": "RW", "name": [{"text": "uwase", "slot": "kinyarwanda"}, {"text": "marie", "slot": "christian"}]}
+    rw = {"origin": "RW", "name": [{"text": "uwase", "slot": "kinyarwanda"}, {"text": "marie", "slot": "given"}]}
     cd = {"origin": "CD", "name": [{"text": "kasongo", "slot": "nom"}, {"text": "ilunga", "slot": "postnom"},
-                                   {"text": "jean", "slot": "christian"}]}
+                                   {"text": "jean", "slot": "given"}]}
     assert full_name(rw) == "UWASE Marie"
     assert full_name(cd) == "KASONGO ILUNGA Jean"
 

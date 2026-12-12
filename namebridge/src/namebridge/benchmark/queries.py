@@ -90,7 +90,7 @@ class Querier:
         slots = [e["slot"] for e in sought["name"]]
         child = self.year - searcher["birth_year"] < P["q_child_reporter_age"]["value"]
         if child and relation in ("mother", "father") and rng.random() < P["q_child_parent_word"]["value"]:
-            given = [t for t, s in zip(texts, slots) if s == "christian"] or texts[:1]
+            given = [t for t, s in zip(texts, slots) if s == "given"] or texts[:1]
             word = PARENT_WORD[sought["sex"]]
             said = given[0] if rng.random() < 0.7 else texts[0]
             if self.child_rules[sought["origin"]]:
@@ -98,10 +98,10 @@ class Querier:
             log.append("child:parent_word")
             return f"{word} {said.capitalize()}"
         if rng.random() < P["q_given_only"]["value"]:
-            keep = [i for i, s in enumerate(slots) if s == "christian"][:1]
+            keep = [i for i, s in enumerate(slots) if s == "given"][:1]
             log.append("recall:given_only")
         elif rng.random() < P["q_surname_only"]["value"]:
-            keep = [i for i, s in enumerate(slots) if s != "christian"][:1]
+            keep = [i for i, s in enumerate(slots) if s != "given"][:1]
             log.append("recall:surname_only")
         else:
             keep = list(range(len(texts)))
@@ -110,9 +110,9 @@ class Querier:
         if child and self.child_rules[sought["origin"]]:
             texts = [self._child_speech(t, sought["origin"], log) for t in texts]
         texts = [self.rec.by_ear_native(t, sought["origin"], writer, log) if s in ("kinyarwanda", "kirundi", "nom", "postnom")
-                 else self.rec.by_ear_christian(t, writer, sought["origin"], log) for t, s in zip(texts, slots)]
-        sur = [t.upper() for t, s in zip(texts, slots) if s != "christian"]
-        given = [t.capitalize() for t, s in zip(texts, slots) if s == "christian"]
+                 else self.rec.by_ear_given(t, writer, sought["origin"], log) for t, s in zip(texts, slots)]
+        sur = [t.upper() for t, s in zip(texts, slots) if s != "given"]
+        given = [t.capitalize() for t, s in zip(texts, slots) if s == "given"]
         return " ".join(sur + given)
 
     def _relation(self, searcher, sought):
