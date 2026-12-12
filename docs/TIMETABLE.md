@@ -159,7 +159,7 @@ This section lists what was done after 9 Nov, so the rest of this file can stay 
 ### Week 9 progress (12 Dec 2026)
 
 - ✔ Release v0.1 approved and tagged (`v0.1`), 503 name edges as they are (67 reviewed, 7 deprecated, 429 proposed).
-- ✔ Muslim-name spelling variants published without a religion label (user decision).
+- ✖ Muslim-name spelling variants: NOT published. No source links the forms (research log); publication waits for a source and the user's decision.
 - ✔ Given-name export: 38 forms in 9 groups, attested in two or more translations (user approved the rule).
 - ✔ Religion labels removed from identifiers; public history rewritten (backup kept outside the repository); guard test extended.
 - ✔ Splink labelled-m variant re-measured on dev with the neutral tie-break (0.520 / 0.587 at recall@1) and run once on test (0.537, approved by the user).

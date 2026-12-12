@@ -22,7 +22,7 @@ Released as tag `v0.1` on 12 Dec 2026, approved by the user. Synthetic data only
 - Birth year is treated as exact in the benchmark; age is not used in any score (G10 open).
 - Look-alike pairs are reported as a separate stratum, not counted as right or wrong, until the professor decides the province rule (see `DECISIONS_OPEN.md`).
 - No religion data is captured or shown (user decision, 3 Dec 2026).
-- Muslim-name spelling variants (e.g. Hassan / Hasani) are published as spelling variants only, with no religion label (user decision, 12 Dec 2026). The guard test `tests/test_no_religion.py` checks this.
+- Muslim-name spelling variants are **not published** in v0.1. No edge links the forms in question, and the research log (2026-11 entries, around line 2184) found no source that supports the relation. Publication waits for a primary source and the user's decision. The guard test `tests/test_no_religion.py` checks that no religion label appears in the data.
 - Given-name equivalents (38 forms in 9 groups, two-translation rule) are exported separately, 12 Dec (see below).
 
 ## Decisions (user, 12 Dec 2026)
