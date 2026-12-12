@@ -55,10 +55,11 @@ def test_public_cannot_search_or_read(store):
         store.read(PUBLIC, "c-ordinary", "tracing")
 
 
-def test_advocate_reads_ordinary_but_not_protected(store):
-    assert store.read(ADVOCATE, "c-ordinary", "tracing")["id"] == "c-ordinary"
-    with pytest.raises(AccessDenied):
-        store.read(ADVOCATE, "c-minor", "tracing")
+def test_advocate_reads_no_cases(store):
+    # SCOPE §2 does not list advocates as users; the advocate role is refused on ordinary and protected cases.
+    for cid in ("c-ordinary", "c-minor"):
+        with pytest.raises(AccessDenied):
+            store.read(ADVOCATE, cid, "tracing")
 
 
 def test_caseworker_reads_protected_only_with_a_purpose(store):
@@ -74,7 +75,7 @@ def test_expired_case_cannot_be_read_or_searched(store):
 
 
 def test_every_attempt_is_logged_with_ids_only(store, tmp_path):
-    store.read(ADVOCATE, "c-ordinary", "tracing")
+    store.read(CASEWORKER, "c-ordinary", "tracing")
     with pytest.raises(AccessDenied):
         store.read(ADVOCATE, "c-minor", "tracing")
     entries = AuditLog(tmp_path / "audit.jsonl").entries()
@@ -85,7 +86,7 @@ def test_every_attempt_is_logged_with_ids_only(store, tmp_path):
 
 
 def test_log_chain_verifies_and_detects_edits(store, tmp_path):
-    store.read(ADVOCATE, "c-ordinary", "tracing")
+    store.read(CASEWORKER, "c-ordinary", "tracing")
     store.read(CASEWORKER, "c-minor", "family_restoration")
     path = tmp_path / "audit.jsonl"
     assert verify_log(path) == (True, None)
@@ -98,8 +99,8 @@ def test_log_chain_verifies_and_detects_edits(store, tmp_path):
 
 
 def test_removing_an_entry_breaks_the_chain(store, tmp_path):
-    store.read(ADVOCATE, "c-ordinary", "tracing")
-    store.read(ADVOCATE, "c-ordinary", "tracing")
+    store.read(CASEWORKER, "c-ordinary", "tracing")
+    store.read(CASEWORKER, "c-ordinary", "tracing")
     path = tmp_path / "audit.jsonl"
     lines = path.read_text(encoding="utf-8").splitlines()
     path.write_text(lines[1] + "\n", encoding="utf-8")  # drop the first entry
@@ -181,7 +182,7 @@ def test_reviewer_sees_only_the_minimum_and_sensitive_fields_open_one_by_one(tmp
     c = case("c-ord2", ["Havyarimana"])
     c["contacts"] = [{"phone": "000-synthetic"}]
     s.add(CASEWORKER, c)
-    view = s.view_minimum(ADVOCATE, "c-ord2", "tracing")
+    view = s.view_minimum(CASEWORKER, "c-ord2", "tracing")
     assert "contacts" not in view and view["names"] == ["Havyarimana"]
     with pytest.raises(AccessDenied):
         s.open_sensitive(ADVOCATE, "c-ord2", "contacts", "tracing", "needed")

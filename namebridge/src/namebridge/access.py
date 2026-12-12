@@ -3,7 +3,7 @@
 Standard library only. Synthetic data only this semester (SCOPE.md §4; DATA_RULES.md DR-0).
 
 - Role separation (control 2): three roles. `public` reads nothing about cases. `advocate`
-  (family or advocate) reads ordinary cases only. `caseworker` reads ordinary cases, and
+  reads nothing about cases (removed 12 Dec 2026, audit item 2). `caseworker` reads ordinary cases, and
   protected cases only with a stated purpose. Law enforcement and governments have no role
   at all (G2, SCOPE.md §2).
 - Protected routing (control 7): a protected case never appears in an ordinary search, for any
@@ -28,7 +28,7 @@ ROLES = {"public", "advocate", "caseworker"}
 PURPOSES = {"tracing", "family_restoration"}
 # Roles allowed to read protected cases by id (control 2). Everyone else gets a refusal.
 PROTECTED_READERS = {"caseworker"}
-ORDINARY_READERS = {"advocate", "caseworker"}
+ORDINARY_READERS = {"caseworker"}  # advocates read nothing: SCOPE §2 does not list them as users (audit item 2)
 DELETION_REASONS = {"retention ended", "subject request", "correction", "consent withdrawn"}
 CASEWORKER_ADMIN = {"id": "system", "role": "caseworker"}  # used only by the constructor when loading seed cases
 

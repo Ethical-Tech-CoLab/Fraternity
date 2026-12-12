@@ -10,7 +10,7 @@ from namebridge.case_view import render_pair
 from namebridge.corrections import DecisionLog
 
 CW = {"id": "u-cw", "role": "caseworker"}
-ADV = {"id": "u-adv", "role": "advocate"}
+ADV = {"id": "u-cw-view", "role": "caseworker"}  # advocates read no cases (audit item 2)
 SECRET = "000-synthetic-contact"
 
 
