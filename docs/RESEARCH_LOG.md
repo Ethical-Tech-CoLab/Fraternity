@@ -2474,3 +2474,10 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - Paired tests on test: CPIMS-style > score (@1 p=0.003; @10 p<0.001); CPIMS-style > alignment (@1 p=0.036; @10 p<0.001).
 - Open: Splink variant with labelled m (0.565 on dev under the leak; not re-measured with the neutral tie-break); graph features; calibration; full slices; commercial option.
 - Not used: any age or birth-year data (G10 open). Synthetic data only.
+
+## 2026-12-12 — Week 9 decisions (user) and release v0.1
+
+- **Release v0.1:** approved by the user. The 503 name-relationship edges are released as they are: 67 reviewed, 7 deprecated, 429 proposed (counts stated in `RELEASE_NOTE_v0.1_DRAFT.md`). Tag `v0.1`. Graph validator: no errors. Tests: 298 pass.
+- **Muslim-name spelling variants:** published as spelling variants only, with no religion label (guard test passes).
+- **Christian given-name export:** decided "without the religion label", but **not done**. The 113 concepts still lack per-form confidence, and the export rule requires high-confidence attested forms. Open with the user; see `SYNONYM_EXPORT_STATUS.md`.
+- **Flag:** the repository `Ethical-Tech-CoLab/Fraternity` is public. Files already pushed are visible to anyone.
