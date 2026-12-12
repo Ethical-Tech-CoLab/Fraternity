@@ -34,5 +34,7 @@ None are blocking. The G10 age rule was decided by the professor on Monday 7 Dec
 
 ## For information
 
+- The semester summary is in `docs/SEMESTER_SUMMARY_2026-12-14.md`.
+
 - The benchmark seed change (3 Dec), the history rewrite and the label rename (12 Dec) are recorded in `docs/RESEARCH_LOG.md`.
 - The repository is public. Clones made before the rewrite still hold the old history.
