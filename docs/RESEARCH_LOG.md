@@ -2527,3 +2527,10 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - Compared with the test table in the evaluation report: CPIMS-style 0.625, name and sex score 0.586, trained-m Splink 0.422. The labelled-m variant sits between the trained-m Splink and the score at @1, and its interval overlaps the score's.
 - Province was not run on test, as the report already states (low-confidence field).
 - The test split has now been used once for this variant. No further test runs are planned without a new approval.
+
+## 2026-12-12 — Cross-check of the remaining name edges (sub-agent, reviewed)
+
+- Checked 115 of the 429 proposed name-relationship edges against web sources (`docs/CROSSCHECK_REMAINING_EDGES.md`): 60 supports, 48 partly, 7 not found, 0 contradicts. No data or review status was changed.
+- Not checked: 58 attested cognates and all 256 statistical cognates. The "26 unchecked" in the earlier notes belonged to the 74-edge sample, not to this scope.
+- Search tool: the Tavily connector returned "Unauthorized" on every call, so WebSearch was used. No Wikipedia source was used for any verdict.
+- Points for the reviewer: morpheme edges muka, munya and nyira (not found); ntakarutimana/ntakirutimana (partly, one informal source); rusi → rut, mariko, malako (not found). Single-sourced: jacques → iakobos, rute → rut, hungu.
