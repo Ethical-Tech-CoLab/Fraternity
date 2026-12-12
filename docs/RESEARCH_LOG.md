@@ -2581,3 +2581,10 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - **Family bootstrap (audit 2, dev only):** `baseline --family-bootstrap`, 2,000 resamples over 466 families, name-only. Intervals are close to the Wilson ones (recall@20 0.747, 0.720–0.773). The other methods still use Wilson; they need the same bootstrap before any difference is called significant.
 - **Handover bugs fixed (section 10, item 1):** the README places command now names the dataset file; `build_source_register.py` skips files without `sources`; the README install uses `.[dev,research]`.
 - **Advocate role (audit 2):** the advocate role no longer reads any case (ordinary or protected). SCOPE §2 does not list advocates as users. Tests updated; the advocate role is still refused for add, delete, purge, decide and open-sensitive.
+
+## 2026-12-12 — Two-stage matching and abstention (user decisions)
+
+- Stage 1 (tool): internal candidate list, K = 20. Not shown to the requester; no abstention on this list.
+- Stage 2 (human cross-check, outside the tool): deferred to next semester.
+- Targets 95% (adults) and 99.9% (minors) are stated by the user as agreed with the professor. **Not recorded as professor-approved in the repository**; the professor's written answer is still needed. `EVALUATION_DRAFT.md` says 0.99 for adults; the two values must be reconciled.
+- Measured on dev, name-only, for context: precision of a shown top-1 is 0.90 to 0.94 at thresholds 0.95 to 0.99, so no name-only threshold reaches 0.99 or 0.999.
