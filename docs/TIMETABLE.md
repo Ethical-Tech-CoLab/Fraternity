@@ -164,7 +164,7 @@ This section lists what was done after 9 Nov, so the rest of this file can stay 
 - ✔ Religion labels removed from identifiers; public history rewritten (backup kept outside the repository); guard test extended.
 - ✔ Splink labelled-m variant re-measured on dev with the neutral tie-break (0.520 / 0.587 at recall@1) and run once on test (0.537, approved by the user).
 - ◐ Evaluation report: draft being finalised (dev numbers being reproduced; caveats stated).
-- ◐ Cross-check of the remaining name edges against web sources (`docs/CROSSCHECK_REMAINING_EDGES.md`), 12 Dec: 115 of 429 checked: 60 supports, 48 partly, 7 not found, 0 contradicts. 314 not yet checked (58 attested cognates, 256 statistical cognates). Points for the reviewer are listed in the file.
+- ◐ Cross-check of the remaining name edges against web sources (`docs/CROSSCHECK_REMAINING_EDGES.md`), 12 Dec: 115 of 429 checked: 60 supports, 48 partly, 7 not found, 0 contradicts. Second pass, same day: the 58 attested cognates checked (`docs/CROSSCHECK_ATTESTED_COGNATES_2026-12-12.md`): 24 supports, 17 partly, 17 not found, 0 contradicts. 256 statistical cognates not yet checked. Points for the reviewer are listed in the files.
 - Open with others: professor (13 same-name pairs; written G10 confirmation); user (re-freeze decision for internal labels; notify the other contributor of the history rewrite).
 
 ### Still open

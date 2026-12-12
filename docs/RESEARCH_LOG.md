@@ -2534,3 +2534,9 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - Not checked: 58 attested cognates and all 256 statistical cognates. The "26 unchecked" in the earlier notes belonged to the 74-edge sample, not to this scope.
 - Search tool: the Tavily connector returned "Unauthorized" on every call, so WebSearch was used. No Wikipedia source was used for any verdict.
 - Points for the reviewer: morpheme edges muka, munya and nyira (not found); ntakarutimana/ntakirutimana (partly, one informal source); rusi → rut, mariko, malako (not found). Single-sourced: jacques → iakobos, rute → rut, hungu.
+
+## 2026-12-12 — Cross-check of the 58 attested cognates (sub-agent, reviewed)
+
+- Checked the 58 attested cognate edges not covered before (`docs/CROSSCHECK_ATTESTED_COGNATES_2026-12-12.md`): 24 supports, 17 partly, 17 not found, 0 contradicts. No data or review status was changed.
+- Caveats from the check: WebSearch only; the cited ebible USFM files and the Kinyarwanda Bibiliya PDF were not opened; many "not found" rows are search limits, not refutations. 17 single-sourced claims are listed in the file.
+- Still not checked: 256 statistical cognate edges.
