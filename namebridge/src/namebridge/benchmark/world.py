@@ -3,7 +3,7 @@
 BENCHMARK_PROTOCOL.md §2.1-2.2 and §2.4. Reality enters as patterns with sources, never as
 people: name elements are drawn from the naming profiles (elements seen 5+ times, aggregates
 only) in proportion to their counts, and the share of names a profile does not cover is filled
-with INVENTED elements (character trigrams of that slot's listed elements). Christian given
+with INVENTED elements (character trigrams of that slot's listed elements). Given
 names are a closed set, so they are never invented: uncovered slots draw from the corridor-wide
 pool of the same sex. No full name is ever copied, because no real full name is held.
 
@@ -148,7 +148,7 @@ def build_pools():
     for sex, keep in (("F", ("marie", "jeanne")), ("M", ("jean",))):
         pools["RW", "middle", sex] = Pool([(e, middle[e]) for e in keep if e in middle], 1.0, "rw-nec-2026.1")
 
-    # corridor-wide Christian pool per sex: each profile's shares, weighted equally
+    # corridor-wide given-name pool per sex: each profile's shares, weighted equally
     for sex in SEXES:
         merged = Counter()
         for origin in ("BI", "RW", "CD"):

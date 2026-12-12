@@ -63,7 +63,7 @@ Sample file: `namebridge/data/reviews/sample-2026-11-16.json` (drawn 16 Nov 2026
 | 29 | zacharie | historical_cognate_of | zekharyah |  | Louis Segond 1910 (public domain), USFM edition from ebible.org |  |  |
 | 30 | zechariah | historical_cognate_of | zekharyah |  | World English Bible (public domain), USFM edition from ebible.org |  |  |
 
-## D. Christian names, statistical (30 of 286)
+## D. Given names, aligned (30 of 286; formerly labelled statistical, relabelled 12 Dec 2026)
 
 | # | from | relation | to | confidence | source (excerpt) | right / wrong / unsure | note |
 |---|---|---|---|---|---|---|---|

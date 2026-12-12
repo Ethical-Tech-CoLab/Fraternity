@@ -80,9 +80,64 @@ def evaluate(build, limit=1000, split="dev"):
             "uses": "folded names only; no age or birth year (G10 does not affect this baseline)"}
 
 
+THRESHOLDS = (0.80, 0.90, 0.95)
+
+
+def false_candidates(build, split="dev", limit=1000):
+    """Measures what a shown top-1 candidate would do, at each threshold (audit item 3).
+
+    For 'found' queries: how often the top-1 is shown, and how often the shown top-1 is the right person.
+    For 'not_present' queries (the person is not in the records): how often a top-1 is shown anyway.
+    The baseline has no abstention, so this shows the cost of showing candidates at each threshold.
+    """
+    build = Path(build)
+    gold_q = {q["query_id"]: q for q in _read(build / "gold" / "queries.jsonl")}
+    gold_r = {r["record_id"]: r for r in _read(build / "gold" / "records.jsonl")}
+    public_q = {q["query_id"]: q for q in _read(build / "public" / "queries.jsonl")}
+    public_r = _read(build / "public" / "records.jsonl")
+    dev_records = [(r["record_id"], gold_r[r["record_id"]]["person"], r["name"]) for r in public_r
+                   if gold_r[r["record_id"]]["split"] == split and gold_r[r["record_id"]]["searchable"]]
+    person_records = defaultdict(set)
+    for rid, person, _ in dev_records:
+        person_records[person].add(rid)
+    index = build_index(dev_records)
+    owner = {rid: person for rid, person, _ in dev_records}
+
+    found = [qid for qid, g in sorted(gold_q.items())
+             if g.get("split") == split and g["expected"] == "found" and g["sought_person"] in person_records][:limit]
+    absent = [qid for qid, g in sorted(gold_q.items())
+              if g.get("split") == split and g["expected"] == "not_present"][:limit]
+
+    def top1(qid):
+        ranked = rank(public_q[qid]["sought"]["name"], dev_records, index, k=1)
+        if not ranked:
+            return None, None
+        rid = ranked[0]
+        score = jaro_winkler(fold(public_q[qid]["sought"]["name"]), fold(next(r[2] for r in dev_records if r[0] == rid)))
+        return rid, score
+
+    out = {"found_queries": len(found), "not_present_queries": len(absent), "by_threshold": {}}
+    top_found = {qid: top1(qid) for qid in found}
+    top_absent = {qid: top1(qid) for qid in absent}
+    for t in THRESHOLDS:
+        shown_f = [qid for qid, (rid, sc) in top_found.items() if rid is not None and sc >= t]
+        right = [qid for qid in shown_f if owner[top_found[qid][0]] == gold_q[qid]["sought_person"]]
+        shown_a = [qid for qid, (rid, sc) in top_absent.items() if rid is not None and sc >= t]
+        out["by_threshold"][f"{t:.2f}"] = {
+            "found_top1_shown": round(len(shown_f) / len(found), 4) if found else None,
+            "precision_of_shown_found": round(len(right) / len(shown_f), 4) if shown_f else None,
+            "not_present_top1_shown": round(len(shown_a) / len(absent), 4) if absent else None,
+        }
+    out["uses"] = "dev split only; folded names; Jaro-Winkler top-1; no abstention in the baseline"
+    return out
+
+
 def main(argv):
     opt = lambda flag, default=None: argv[argv.index(flag) + 1] if flag in argv else default
-    result = evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000)), opt("--split", "dev"))
+    if "--false-candidates" in argv:
+        result = false_candidates(opt("--build", "build/benchmark"), opt("--split", "dev"), int(opt("--limit", 1000)))
+    else:
+        result = evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000)), opt("--split", "dev"))
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

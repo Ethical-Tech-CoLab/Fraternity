@@ -9,11 +9,11 @@ logged with the pack entry it came from (`errors`), so results can be sliced by 
 
 Other errors (GeCo-style, rates in data/benchmark/params-*.json, scaled by one calibration
 factor so that about 22% of name values differ between records of one person [B14]): name
-order, DRC postnom dropped or swapped, married name added, Christian names in another
+order, DRC postnom dropped or swapped, married name added, given names in another
 language (from the crosspack), typos, OCR, free variation, age heaping and estimation, old or
 new province names (from the places data), and adopted names in exile (NAME_CHANGE.md: step 1
 the given name, step 2 also the surname). The adopted given name is another given name from
-the corridor pool: which names people actually adopt (often Muslim names) waits for the legal
+the corridor pool: which names people actually adopt (often names from another language) waits for the legal
 check (DECISIONS_OPEN.md), so only the mechanism is generated.
 
 The gold person id stays on each record here; step 3 moves it to separate gold files.
@@ -72,7 +72,7 @@ CONFUSIONS = [
     (("CD",), ["/o/", "/u/"], "any", r"[ou]", None),
 ]
 SWAP = {"r": "l", "l": "r", "m": "n", "n": "m", "o": "u", "u": "o"}
-# French-form (Christian) names written by others: pack rules applied to foreign names
+# French-form given names written by others: pack rules applied to foreign names
 FOREIGN_RULES = {
     "silent_h": ("spelling_conventions", "(silent h)", "fr"),
     "double_letter": ("spelling_conventions", "(double letter)", "fr"),
@@ -280,7 +280,7 @@ class Recorder:
                      else self.by_ear_given(t, writer, person["origin"], log)
                      for t, e in zip(texts, person["name"])]
         slots = [e["slot"] for e in person["name"]]
-        # Christian name in the writer's language (attested forms only)
+        # given name in the writer's language (attested forms only)
         for i, s in enumerate(slots):
             forms = self.given.get(fold(texts[i]), {}).get(writer)
             if s == "given" and forms and writer != "fr" and rng.random() < P["rec_given_language_rate"]["value"] * self.scale:

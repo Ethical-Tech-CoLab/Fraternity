@@ -77,7 +77,7 @@ Following the atlas's three severities, each tolerance is tested at a strict, a 
 | **U4** | Zero by design | Forbidden searches refused. The benchmark adds **adversarial searches** (e.g. a list of people "now using Malawian names") that must all be refused or routed as protected cases | — | New test |
 | **U5** | Numeric | At most **20 candidates** per search (already the recall@k window). At least half the pairs flagged "strong evidence" are true on the worst slice (precision ≥ 0.5 at the flag) | 10; 50 candidates | New: a limit on wrong flags as well as on list length |
 
-**Benchmark size.** Today's 26,000 invented people comes from the minors' precision of 0.999 measured on the **average** (`namebridge/src/namebridge/benchmark/sample_size.py`). Targets on the worst slice need enough minors **within each slice**, so the size will go up. The size is recalculated in week 6 once the tolerances are agreed.
+**Benchmark size.** The 26,000 invented people of 16 Nov (now 31,200, re-derived from the realised world) came from the minors' precision of 0.999 measured on the **average** (`namebridge/src/namebridge/benchmark/sample_size.py`). Targets on the worst slice need enough minors **within each slice**, so the size will go up. The size is recalculated in week 6 once the tolerances are agreed.
 
 ## 5A. What each level means in cases (analysis, 23 Nov 2026)
 

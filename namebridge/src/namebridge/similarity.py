@@ -9,8 +9,10 @@ import unicodedata
 
 
 def fold(text):
-    decomposed = unicodedata.normalize("NFKD", text.casefold())
-    return "".join(c for c in decomposed if not unicodedata.combining(c))
+    """Same folding as the shipped search (namebridge.normalize.fold), so evaluations score what ships.
+    Unified 12 Dec 2026 (audit item 5); dev evaluations were re-run after this change."""
+    from namebridge.normalize import fold as shipped_fold
+    return shipped_fold(text)
 
 
 def jaro(a, b):

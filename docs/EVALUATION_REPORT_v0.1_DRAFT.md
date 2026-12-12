@@ -9,7 +9,7 @@ Status: final for the week 9 report (12 Dec 2026). Dev numbers reproduced on 12 
 - A human check on 300 pairs (the user as reviewer, with aids on screen) agrees well on ordinary pairs (same person 95%, relatives 100%) and poorly on look-alike pairs (25%), and worst on look-alikes with the same name (1 of 13).
 
 ## 2. Data
-- Synthetic world: 31,200 invented people, about 8,900 families, 88,000 records with written errors, 18,000 queries (`benchmark/world.py`, `records.py`, `queries.py`).
+- Synthetic world: 31,200 invented people, about 8,900 families, about 89,000 records with written errors, 19,764 queries in the manifest (train 11,692; dev 3,879; test 3,793) (`benchmark/world.py`, `records.py`, `queries.py`).
 - Splits: train, dev and test by family; a temporal holdout of later arrivals. Parameters for scores are estimated on train only. Results below are on dev.
 - Naming profiles come from published aggregates only (CongoNames, NISR, CENI and NEC candidate lists read in memory; raw data deleted; `RESEARCH_LOG.md`).
 - Birth year is treated as exact in the benchmark. Age is not used in any score (G10, see §7).
@@ -31,7 +31,9 @@ All methods on the same list; a miss counts as a miss for every method (`docs/CO
 | Jaro-Winkler (token pool) | 0.593 | 0.674 | 0.704 | 0.747 |
 | Name and sex score | 0.598 | 0.679 | 0.711 | 0.751 |
 | CPIMS-style, Double Metaphone | 0.624 | 0.734 | 0.765 | 0.804 |
-| Alignment score (new) | 0.604 | 0.691 | 0.718 | 0.748 |
+| Alignment score (new) | 0.605 | 0.691 | 0.718 | 0.747 |
+
+> Re-run 12 Dec 2026 after the evaluators were switched to the shipped name fold (audit item 5). Alignment moved from 0.604 / 0.748 to 0.605 / 0.747 (recall@1 and @20). Name-only, CPIMS-style, score and Splink dev values were unchanged to the third decimal.
 | Splink, name and sex, 5 levels | 0.376 | 0.576 | 0.672 | 0.742 |
 | Splink, with province, 5 levels | 0.475 | 0.646 | 0.723 | 0.779 |
 | Splink, name and sex, m from labelled train pairs (re-run 12 Dec) | 0.520 | 0.678 | 0.723 | 0.747 |
@@ -43,7 +45,9 @@ Reading: on dev, the Double Metaphone baseline is best at @1, @5 and @10. The al
 
 Note (12 Dec 2026): the CPIMS-style value in the 7 Dec comparison file (0.641) and the 7 Dec run (0.630) do not match the current code, which gives 0.624 on dev (first 1,000 queries), as in the table. The cause of the earlier difference was not established; the current table is reproduced from the code as it stands.
 
-## 4b. Held-out test split (corrected, one run per method, 7 Dec 2026)
+## 4b. Held-out test split (corrected, 7 Dec 2026, and one later variant on 12 Dec 2026)
+
+**Use of the test split, declared in full.** (1) The corrected comparison of 7 Dec 2026 ran once per method, after the tie-break fix. (2) The labelled-m Splink variant ran once on 12 Dec 2026, with the user's approval. (3) Before the tie-break fix, test numbers were produced with the leaking tie-break; those are withdrawn and not reported. (4) The five Splink levels were chosen on dev, and a first test run confirmed them before the leak was found. So for Splink the test split is not a clean holdout. These are the only uses.
 | Method | recall@1 (CI) | recall@5 | recall@10 (CI) |
 |---|---|---|---|
 | Name-only (Jaro-Winkler) | 0.574 (0.543-0.604) | 0.667 | 0.708 (0.679-0.735) |
@@ -53,7 +57,7 @@ Note (12 Dec 2026): the CPIMS-style value in the 7 Dec comparison file (0.641) a
 | Splink, name and sex, 5 levels | 0.422 (0.392-0.453) | 0.580 | 0.679 (0.649-0.707) |
 | Splink, name and sex, m from labelled train pairs (run once, 12 Dec 2026) | 0.537 (0.506-0.568) | 0.675 | 0.723 (0.694-0.750) |
 
-Test split, corrected neutral tie-break, one run per method (7 Dec 2026, approved by the user). Same protocol: first 1,000 test queries with a findable answer. 95% Wilson intervals; they do not account for pairing.
+Test split, corrected neutral tie-break, one run per method (7 Dec 2026, approved by the user). Same protocol: first 1,000 test queries with a findable answer. 95% Wilson intervals. These intervals treat queries as independent and do not account for pairing or for family clustering. `BENCHMARK_PROTOCOL.md` §5 asks for a family-level bootstrap, which is not yet computed; treat the intervals as approximate.
 
 - CPIMS-style is highest at @1, @5 and @10. Its @1 interval (0.595-0.654) overlaps the name and sex score's; at @10 it does not overlap the name-only method's.
 - The alignment score is above the name and sex score at @1 (0.597 against 0.586) and at @10 (0.721 against 0.717); the differences are inside the intervals. It is below the CPIMS-style method at @1 and @5.
@@ -69,6 +73,18 @@ Same 1,000 dev queries. At recall@10 the CPIMS-style method is better (-0.047; -
 
 ### Paired tests on the held-out test split (7 Dec 2026)
 CPIMS-style beats the name and sex score at recall@1 (+0.039, +0.013 to +0.065; p = 0.003) and recall@10 (+0.061; p < 0.001). CPIMS-style beats the alignment score at recall@10 (+0.057; p < 0.001) and at recall@1 (+0.028; p = 0.036). The alignment-versus-CPIMS result at @1 is not significant on dev and is on test; the two splits differ there, so it is reported as unsettled. Details in `WEEK8_COMPARISON_1000_QUERIES.md`.
+
+## 4c. False candidates (dev, name-only baseline, measured 12 Dec 2026)
+
+Recall alone hides the cost of showing candidates. This measure uses the Jaro-Winkler top-1 on dev (`namebridge.benchmark.baseline --false-candidates`). It has no abstention, so every query shows its top-1 if one exists.
+
+| Threshold on the name score | Found queries with a top-1 shown | Precision of shown top-1 (found) | not_present queries that still show a top-1 |
+| --- | --- | --- | --- |
+| 0.80 | 92.3% | 62.2% | 86.1% |
+| 0.90 | 77.1% | 71.7% | 50.3% |
+| 0.95 | 56.4% | 89.5% | 12.7% |
+
+Found queries: 1,000. not_present queries: 589 (dev). Reading: no threshold on the name score is safe to act on. Even at 0.95, about one shown candidate in ten is wrong, and about one in eight queries for an absent person still shows a candidate. This supports SCOPE §4 (no action on a name-only score). It also means the reviewer load matters more than recall. The measure is for reporting only; no threshold is recommended for use.
 
 ## 5. Human check (redone set)
 - 300 dev pairs, reviewed by the user with aids on screen (name similar, country, age ranges overlap, sex same). Answers and key are local; comparison summarised in `RESEARCH_LOG.md`, 7 Dec 2026.

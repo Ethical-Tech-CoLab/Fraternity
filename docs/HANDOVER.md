@@ -115,7 +115,7 @@ Dev split, first 1,000 queries with a findable answer. Re-run and reproduced on 
 | Jaro-Winkler, name only (r) | 0.593 | 0.674 | 0.704 | 0.747 |
 | Name and sex score (r) | 0.598 | 0.679 | 0.711 | 0.751 |
 | CPIMS-style, Double Metaphone (r) | **0.624** | **0.734** | **0.765** | **0.804** |
-| Alignment score (report) | 0.604 | 0.691 | 0.718 | 0.748 |
+| Alignment score (report, re-run 12 Dec after the fold change) | 0.605 | 0.691 | 0.718 | 0.747 |
 | Splink, name and sex, trained m (report) | 0.376 | 0.576 | 0.672 | 0.742 |
 | Splink, with province, trained m (r) | 0.475 | 0.646 | 0.723 | 0.779 |
 | Splink, name and sex, labelled m (r) | 0.520 | 0.678 | 0.723 | 0.747 |
@@ -386,7 +386,7 @@ Run the evaluations from `namebridge/`. Results print as JSON. Each takes `--bui
 | Name only | `.venv/bin/python -m namebridge.benchmark.baseline --build build/benchmark --split dev` | 0.593 / 0.704 / 0.747 |
 | CPIMS-style | `.venv/bin/python -m namebridge.benchmark.cpims_baseline --build build/benchmark --split dev` | 0.624 / 0.765 / 0.804 |
 | Name and sex score | `.venv/bin/python -m namebridge.benchmark.score_eval --build build/benchmark --split dev` | 0.598 / 0.711 / 0.751 |
-| Alignment score | `.venv/bin/python -m namebridge.benchmark.align_eval --build build/benchmark --split dev` | not re-run for this table (report: 0.604 / 0.718 / 0.748) |
+| Alignment score | `.venv/bin/python -m namebridge.benchmark.align_eval --build build/benchmark --split dev` | re-run 12 Dec 2026 after the fold change: recall@1 0.605, @10 0.718, @20 0.747 |
 | Splink, with province, trained m | `.venv/bin/python -m namebridge.benchmark.splink_eval --build build/benchmark --split dev` | 0.475 / 0.723 / 0.779 |
 | Splink, labelled m, no province | `.venv/bin/python -m namebridge.benchmark.splink_eval --build build/benchmark --split dev --labelled-m --no-province` | 0.520 / 0.723 / 0.747 |
 | Splink, labelled m, with province | `.venv/bin/python -m namebridge.benchmark.splink_eval --build build/benchmark --split dev --labelled-m` | 0.587 / 0.752 / 0.785 |

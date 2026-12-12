@@ -219,26 +219,6 @@
      "translation_count": 2
     }
    ]
-  },
-  {
-   "concept": "given-009",
-   "forms": [
-    {
-     "text": "Mary",
-     "lang": "en",
-     "translation_count": 2
-    }
-   ]
-  },
-  {
-   "concept": "given-010",
-   "forms": [
-    {
-     "text": "Joseph",
-     "lang": "en",
-     "translation_count": 2
-    }
-   ]
   }
  ]
 }

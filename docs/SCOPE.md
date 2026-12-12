@@ -103,7 +103,7 @@ These come from §8 and the §12 "should not have" list. The code and the docume
 | Code | `namebridge/` |
 | Benchmark | Synthetic |
 | Evaluation report | Covers every option tested |
-| Release | v0.1, 18 Dec |
+| Release | v0.1, tagged 12 Dec 2026 (earlier than the 18 Dec plan) |
 | CPIMS+ synonym export | Week 9. **Reviewed, high-confidence attested variants only** (e.g. Jean / Yohana), never cognates or doubtful edges: a synonym list flattens type, confidence and context, so weak edges would cause false matches |
 | CPIMS+ companion service | A design note this semester; built after the semester with a partner. It is a separate service over the Primero API: it reads tracing requests and cases, returns explained candidates, and writes nothing back automatically. Staying separate keeps NameBridge under Apache-2.0 (Primero is AGPL-3.0) |
 | Licences | Code under Apache-2.0 (open source, with a patent grant). Name graph and packs under CC BY 4.0, compatible with CC BY sources such as CongoNames [S16] |

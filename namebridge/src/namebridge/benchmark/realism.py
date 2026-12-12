@@ -109,7 +109,7 @@ def fidelity(world, limits):
                         for e in p["name"] if e["basis"] == "profile" and e.get("source") == pool.source
                         and e["slot"] == slot.replace("_young", ""))
         if (slot == "given") or sum(drawn.values()) < 200:
-            continue  # Christian slots mix profile and corridor pool; small pools are noise
+            continue  # given-name slots mix profile and corridor pool; small pools are noise
         ref = Counter()
         for e, w in pool.items:  # the newborn lists repeat names (two years; INEZA twice in 2024): sum them
             ref[e] += w

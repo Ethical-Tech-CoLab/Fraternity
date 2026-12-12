@@ -2565,3 +2565,16 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - **Not changed:** the 3 `orthographic_variant_of` edges from the CongoNames profile (genuinely frequency-based), and the `generated` basis of morpheme and place edges.
 - **Checks:** 300 tests pass; graph validator reports no errors; benchmark rebuilt and all 15 frozen hashes still match; dev recall unchanged (0.593 / 0.674 / 0.704 / 0.747).
 - **Correction to earlier notes:** `CROSSCHECK_STATISTICAL_COGNATES_2026-12-12.md` said none of the 256 edges were reviewed. 30 were.
+
+## 2026-12-12 — Audit follow-up (items from the project audit)
+
+- **Access (audit 3):** the `identification` purpose is removed (SCOPE §3, §4). Ordinary name search is limited to caseworkers (SCOPE §2). Tests updated and added.
+- **Fold (audit 5):** `similarity.fold` now calls the shipped `normalize.fold`, so evaluators score what ships. Dev re-run: name-only, CPIMS-style, score and Splink unchanged; alignment moved from 0.604 / 0.748 to 0.605 / 0.747 (@1 / @20). Report and handover updated. A guard test covers the agreement.
+- **Export (audit 6):** two groups with one form each (`given-009`, `given-010`) are removed. Export now has 7 groups and 36 forms (the earlier note of 9 groups and 38 forms was wrong). Every remaining form has at least two translations.
+- **Staff email (audit 7):** replaced in this log with a pointer to the source. It remains in the git history; see the open decision on purging.
+- **Test split (audit 2):** the report's §4b now declares every use of the test split and the Splink test-split caveat. The query count is corrected to 19,764 (manifest). The Wilson intervals are flagged as approximate, pending the family bootstrap.
+- **False candidates (audit 3, measurement):** new dev-only measure (`baseline --false-candidates`). At a name-score threshold of 0.95, 56% of found queries show a top-1 with 90% precision, and 13% of absent-person queries still show a candidate. Reported as §4c. No threshold is recommended; SCOPE §4 bars action on a name-only score.
+- **Religion words in code (audit 9):** comments and docstrings in `benchmark/` reworded. A guard test covers code outside `schema/`. Comments only: no benchmark output changes.
+- **Tie-break guard (audit 10):** behavioural test that ties are not always resolved by record id.
+- **Stale documents (audit 5/10):** SCOPE release date (12 Dec), review-sheet heading (aligned), G4 size note, README `/tmp` path.
+- **Not done:** the family bootstrap; the GitHub purge request (optional per the 9 Nov entry; PR #1 does not contain the 9 Nov commit, and the repo has no forks); the `places` and `build_source_register` bugs (documented in HANDOVER, not fixed).
