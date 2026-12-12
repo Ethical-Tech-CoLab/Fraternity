@@ -2553,3 +2553,7 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - Result (`docs/CROSSCHECK_STATISTICAL_COGNATES_2026-12-12.md`): 90 supports, 162 partly, 4 not found (haman>amani, haman>hamani, lot>loti, ioseph>jozefi), 0 contradicts. WebSearch only; Wikipedia not used for verdicts.
 - All 429 proposed name edges have now been checked (115 + 58 + 256): 174 supports, 227 partly, 28 not found, 0 contradicts.
 - **Labelling problem (for the user's decision):** the 286 edges labelled `confidence_basis: statistical` are not frequency-based. Their sources are Bible translations (ebible.org), and the edges come from count alignment (`align_bible_names.py`, Jaro-Winkler at least 0.6). The label is therefore wrong, and the earlier description of them as "CongoNames statistical" is wrong too. No data was changed; correcting the label changes the data files and needs the user's decision.
+
+## 2026-12-12 — G10 closed (user report of the professor's Monday decision)
+
+- The user reports that on Monday 7 Dec the professor decided the age rule: an AI or intake estimate may be recorded, but it is always low confidence unless another confirmation (such as a document) supports it. Gate G10 is closed in `docs/TIMETABLE.md` on this basis. The written record is not yet in the repository; the brief asks that it be filed.

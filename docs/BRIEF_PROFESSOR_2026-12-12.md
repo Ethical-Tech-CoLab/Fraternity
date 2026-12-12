@@ -1,23 +1,14 @@
 # NameBridge: decisions for the professor (brief, 12 Dec 2026)
 
-For Prof. Yorke Rhodes. Answers are wanted by Monday 14 Dec 2026 (week 9). One item needs your answer (item 1). One is an optional sign-off (item 2). The student has already decided the rest, listed below for information.
+For Prof. Yorke Rhodes. Answers are wanted by Monday 14 Dec 2026 (week 9). No item blocks the work. The one optional request is the sign-off of the report (below). The rest is listed as decided, for information.
 
 **Where we are.** Synthetic data only. Release v0.1 is tagged (503 name edges: 67 reviewed, 7 deprecated, 429 proposed). On the dev split the best method reaches recall@20 of 0.80 (0.804) against a target of 0.95, so no method meets the target (`docs/EVALUATION_REPORT_v0.1_DRAFT.md`).
 
-## Item for the professor
+## Items for the professor
 
-### 1. Written confirmation of the age rule (G10), and whether it is filed
+None are blocking. The G10 age rule was decided by the professor on Monday 7 Dec (as reported by the student): an estimate is always low confidence unless another confirmation, such as a document, supports it. The written record is still to be filed (`docs/TIMETABLE.md`, gate G10).
 
-- **Question:** Do you confirm in writing that an age from an AI model or from an intake estimate stays low confidence until a document or other proof is seen, and can that confirmation be filed?
-- **Why it matters:** The rule was reported to us by the user on 7 Dec. The repository holds no written reply. The benchmark treats birth years as exact, and the look-alike rule uses birth-year gaps of 3 or more years, so the answer decides what is regenerated.
-- **Options:**
-  - A. A written reply by email, which the student files in `docs/` with its date.
-  - B. Confirmation at a meeting, recorded the same day in `docs/RESEARCH_LOG.md` as an informal record.
-  - C. No written confirmation. The rule stands as reported on 7 Dec.
-- **Default in use:** the 7 Dec rule as reported. Ages are held at low confidence, no score uses age, and the benchmark keeps exact years.
-- **If the answer changes:** the benchmark is regenerated and re-frozen with a new `FREEZE.json`, the realism checks are rerun, the review page and look-alike rule are updated, and the 300-pair check is redone on new pairs.
-
-## Optional: sign-off of the evaluation report v0.1
+## Optional: sign-off of the evaluation report v0.1 (item A)
 
 - **Question (optional):** Do you sign off the evaluation report v0.1 as final, with the limits it states?
 - **Why it matters:** The student marked the report "final" on 12 Dec. No professor sign-off is recorded. Sections 5, 7 and 8 depend on items 1, 2 and 5.
@@ -31,6 +22,7 @@ For Prof. Yorke Rhodes. Answers are wanted by Monday 14 Dec 2026 (week 9). One i
 
 ## Already decided (for information, no answer needed)
 
+- **Age rule (G10), decided by the professor on Monday 7 Dec (as reported by the student):** an AI or intake estimate is always low confidence unless another confirmation, such as a document, supports it. The written record is still to be filed.
 - **Look-alike pairs (13 same-name pairs):** reported as their own group, not counted as right or wrong in the headline numbers (user, 23 Nov; `docs/BENCHMARK_PROTOCOL.md` §5). Agreement: 1 of 13 in the 7 Dec check.
 - **Province:** a difference counts only as far as it is validated; confidence starts low and rises with validation (user, 7 Dec; `docs/DECISIONS_OPEN.md`). Province is not reported on test. The region-rule option is not being brought to the professor.
 - **Release v0.1:** approved and tagged by the user on 12 Dec, 503 name edges released as they are, with the counts stated. The web cross-check covers all 429 proposed edges: 174 supports, 227 partly, 28 not found, 0 contradicts (`docs/CROSSCHECK_*_2026-12-12.md`). Tag `v0.1` should not be moved again.
