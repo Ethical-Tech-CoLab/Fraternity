@@ -13,6 +13,11 @@ from namebridge.similarity import fold, jaro_winkler
 from namebridge.tiebreak import neutral
 
 DEFAULT_K = 20
+MIN_TOKEN = 3  # same tokenisation as namebridge.benchmark.baseline
+
+
+def _tokens(name):
+    return {t for t in fold(name).replace("-", " ").split() if len(t) >= MIN_TOKEN}
 NOTICE = "Unconfirmed lead for a human cross-check. Not an identification. Do not contact or disclose from this list."
 
 
@@ -24,7 +29,11 @@ def shortlist(query_name, records, k=DEFAULT_K):
     if k < 1:
         raise ValueError("k must be at least 1")
     q = fold(query_name)
-    scored = [(jaro_winkler(q, fold(name)), neutral(query_name, rid), rid) for rid, name in records]
+    qtoks = _tokens(query_name)
+    # Only records sharing a token with the query are candidates, as in the baseline. Without this gate,
+    # near-miss records with no shared token can push the true record out of the top k (0.711 vs 0.747).
+    scored = [(jaro_winkler(q, fold(name)), neutral(query_name, rid), rid)
+              for rid, name in records if qtoks & _tokens(name)]
     scored.sort(key=lambda s: (-s[0], s[1]))
     return {
         "status": "unconfirmed_lead",

@@ -4,10 +4,11 @@ from namebridge.shortlist import DEFAULT_K, NOTICE, shortlist
 RECORDS = [(1, "Temmoh Dunven"), (2, "Temmo Dunven"), (3, "Samo Undven"), (4, "Ketem Duntorsum")]
 
 
-def test_default_size_is_twenty_and_capped_by_records():
+def test_default_size_is_twenty_and_only_token_sharing_records_count():
     out = shortlist("Temmoh Dunven", RECORDS)
     assert DEFAULT_K == 20
-    assert len(out["leads"]) == len(RECORDS)
+    # Only records sharing a token with the query are candidates ("Temmo Dunven" and "Temmoh Dunven").
+    assert {lead["record_id"] for lead in out["leads"]} == {1, 2}
 
 
 def test_best_first_and_labelled_unconfirmed():
