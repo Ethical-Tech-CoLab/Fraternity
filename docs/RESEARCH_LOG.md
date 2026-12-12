@@ -2489,3 +2489,13 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - Neutral: no religion label, no concept descriptions, no translation names; concepts are numbered `given-NNN`. The guard test `tests/test_no_religion.py` passes (298 tests).
 - Limit: this is equivalence between translation choices, not evidence of how people are named.
 - Not pushed to any other system. The export is in a public repository; see the earlier flag.
+
+## 2026-12-12 — Religion labels removed from identifiers (approved by the user)
+
+- **What changed (identifiers only):** dataset ids, node and edge ids, rule ids and file names that carried "christian" now say "given" (e.g. `given-names-2026.1`, `structure-vow-name`). Review records point to the renamed edges (checked: 74 of 74 resolve). Source kind "religious text" is now "translation". Prose describing sourced name history is unchanged.
+- **Kept on purpose:**
+  - The frozen benchmark still uses the internal slot label "christian" and the parameter `rec_christian_language_rate`. Renaming them would change the frozen files, so it needs a re-freeze, which is a separate decision. The build is internal (`build/`, not published).
+  - A token of the published CongoNames aggregate, "christian" (count 38,045), is kept as the source reports it.
+  - Bible translations stay as sources (provenance), not as labels on people.
+- **Check:** `tests/test_no_religion.py` now also scans keys and short strings for christian/islam/muslim/musulman/faith/religio, with the exceptions above listed in the test. 299 tests pass. Rebuilding the frozen benchmark still matches all 15 frozen hashes. Graph validator: no errors.
+- **Not done:** the public history still contains earlier labels, and tag `v0.1` points to the earlier commit. Rewriting public history or moving a published tag needs the user's decision.
