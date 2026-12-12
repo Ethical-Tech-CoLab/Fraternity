@@ -145,7 +145,7 @@ Approved by the user. Same protocol: first 1,000 test queries, frozen benchmark,
 
 - The leak favoured the methods differently, so the earlier ranking is not reliable. On dev, with neutral ties, CPIMS-style is best at @1, and the alignment score is below it.
 - The 5-level choice for Splink, the test confirmation of it, and the alignment score's "gain over the score" were all made with the leaking tie-break. They must be checked again with the neutral one.
-- Splink's m-by-labels variant (0.565 on dev) was measured with the leaking tie-break too; it must be measured again.
+- Splink's m-by-labels variant (0.565 on dev) was measured with the leaking tie-break too. Re-measured 12 Dec 2026 on dev: 0.520 without province, 0.587 with province (see RESEARCH_LOG, 12 Dec).
 
 
 ## Test split, corrected (7 Dec 2026, one approved run per method)

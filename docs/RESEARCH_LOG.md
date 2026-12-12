@@ -2507,3 +2507,15 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - **Backup:** a full mirror taken before the rewrite is kept outside the repository, in the user's home folder, for recovery.
 - **Limits:** clones, forks and caches made before the rewrite still hold the old history. Any other clone must be re-cloned or reset to `origin/main`.
 - **Kept on purpose:** the frozen benchmark's internal labels and the CongoNames token (see the entry above).
+
+## 2026-12-12 — Splink labelled-m variant re-measured on dev (neutral tie-break)
+
+- **Method:** m for the name levels estimated from same-person pairs in the train split (57,842 pairs; add-one smoothing; exact-match level first). u values stay as trained by random sampling. Code: `namebridge/src/namebridge/benchmark/splink_eval.py` (`--labelled-m`). Unit test: `tests/test_splink_labelled_m.py`.
+- **Dev, 1,000 queries, recall@1 / @5 / @10 / @20:**
+  - Trained m, name and sex, no province: 0.376 / 0.576 / 0.672 / 0.742 (reproduces the report).
+  - Labelled m, name and sex, no province: 0.520 / 0.678 / 0.723 / 0.747.
+  - Trained m, with province: 0.475 / 0.646 / 0.723 / 0.779 (reproduces the report).
+  - Labelled m, with province: 0.587 / 0.719 / 0.752 / 0.785. The province m stays trained (province is still low confidence).
+- **Reading:** the labelled m raises recall@1 by 0.14 without province and by 0.11 with it, close to the name and sex score on dev (0.598). The earlier 0.565 came from the leaking tie-break and is withdrawn.
+- **Not run on the test split.** The test split was used once per method; a new test run needs the user's approval.
+- The evaluation report (`EVALUATION_REPORT_v0.1_DRAFT.md`) §4 and §10 now state these numbers.
