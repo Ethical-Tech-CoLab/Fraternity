@@ -2557,3 +2557,11 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 ## 2026-12-12 — G10 closed (user report of the professor's Monday decision)
 
 - The user reports that on Monday 7 Dec the professor decided the age rule: an AI or intake estimate may be recorded, but it is always low confidence unless another confirmation (such as a document) supports it. Gate G10 is closed in `docs/TIMETABLE.md` on this basis. The written record is not yet in the repository; the brief asks that it be filed.
+
+## 2026-12-12 — Labelling corrected: alignment edges are `aligned`, not `statistical` (user decision)
+
+- **What:** 286 `historical_cognate_of` edges, and 399 crosspack forms, were labelled `statistical`. They come from count alignment with attested Bible translations (`align_bible_names.py`, `add_aligned_names.py`). They now carry basis `aligned`.
+- **Why a new value and not `generated`:** `generated` can only be `proposed` (DR-1.5), but 30 of these edges have investigator review (28 reviewed, 2 deprecated). A new reviewable value keeps those reviews valid. The schema now lists `aligned` beside `statistical`.
+- **Not changed:** the 3 `orthographic_variant_of` edges from the CongoNames profile (genuinely frequency-based), and the `generated` basis of morpheme and place edges.
+- **Checks:** 300 tests pass; graph validator reports no errors; benchmark rebuilt and all 15 frozen hashes still match; dev recall unchanged (0.593 / 0.674 / 0.704 / 0.747).
+- **Correction to earlier notes:** `CROSSCHECK_STATISTICAL_COGNATES_2026-12-12.md` said none of the 256 edges were reviewed. 30 were.

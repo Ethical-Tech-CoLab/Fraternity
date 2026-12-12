@@ -1,3 +1,5 @@
+> **Correction (12 Dec 2026):** these edges are not frequency-based. Their basis was relabelled from `statistical` to `aligned` (new value) on the user's decision. Two further corrections: (1) 30 of the 256 edges are already reviewed by the investigator (28 `reviewed`, 2 `deprecated`), not all `proposed` as stated below; they were checked here again, which does not change their review status. (2) The scope statement "none were excluded" is therefore wrong for those 30.
+
 # Cross-check of the 256 statistical cognate edges (12 Dec 2026)
 
 Web check of the `historical_cognate_of` edges with `confidence_basis: statistical` in `namebridge/data/graph/edges.jsonl`. Edges whose id appears in `namebridge/data/reviews/reviews.jsonl` were excluded (none were, so all 256 are in scope). All 256 have `review_status: proposed`. No file under `namebridge/data/` or `namebridge/src/` was changed, no `review_status` was changed, and nothing was committed.
