@@ -23,7 +23,9 @@ from pathlib import Path
 from namebridge.schema.case_graph import validate_case_record, validate_observed_name
 
 ROLES = {"public", "advocate", "caseworker"}
-PURPOSES = {"tracing", "family_restoration", "identification"}  # control 1: purpose limitation
+# control 1: purpose limitation. "identification" was removed: SCOPE §3 does not allow it, and §4 prohibits
+# identity checks against a person's will.
+PURPOSES = {"tracing", "family_restoration"}
 # Roles allowed to read protected cases by id (control 2). Everyone else gets a refusal.
 PROTECTED_READERS = {"caseworker"}
 ORDINARY_READERS = {"advocate", "caseworker"}
@@ -155,7 +157,8 @@ class CaseStore:
 
     def search(self, actor, folded_name):
         """Ordinary search. Protected cases are never returned, whatever the role."""
-        if actor["role"] not in ORDINARY_READERS:
+        # SCOPE §2 lists caseworkers as the searching role; advocates and families are not users of search.
+        if actor["role"] != "caseworker":
             self._log(actor, "search", None, None, "refused", "role may not search cases")
             raise AccessDenied("this role cannot search cases")
         today = _today(self.today)

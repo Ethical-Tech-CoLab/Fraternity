@@ -43,7 +43,8 @@ def store(tmp_path):
 
 def test_protected_case_never_in_ordinary_search(store):
     # A flagged synthetic case with the same name must not appear, for any role that can search.
-    assert store.search(ADVOCATE, "havyarimana") == ["c-ordinary"]
+    with pytest.raises(AccessDenied):  # SCOPE §2: advocates are not search users
+        store.search(ADVOCATE, "havyarimana")
     assert store.search(CASEWORKER, "havyarimana") == ["c-ordinary"]
 
 
@@ -194,3 +195,11 @@ def test_reviewer_sees_only_the_minimum_and_sensitive_fields_open_one_by_one(tmp
 def test_read_returns_the_minimum_view_only(store):
     c = store.read(CASEWORKER, "c-ordinary", "family_restoration")
     assert "names" in c and "contacts" not in c and "observed_names" not in c
+
+
+def test_identification_purpose_is_refused(store):
+    # SCOPE §3 does not allow "identification"; §4 prohibits identity checks against a person's will.
+    from namebridge.access import PURPOSES
+    assert "identification" not in PURPOSES
+    with pytest.raises(AccessDenied):
+        store.read(CASEWORKER, "c-ordinary", "identification")

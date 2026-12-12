@@ -241,7 +241,7 @@ Malawi.
 
 **Open questions / next steps (deferred — not contacting UNHCR for now):** request the year-by-year resettlement
 series by destination from UNHCR Malawi or the Regional Bureau for
-Southern Africa (rsarbdima@unhcr.org is the dashboard contact); the
+Southern Africa (the dashboard contact listed in the source); the
 exact 2023 departure figure is still missing.
 
 ## 2026-10-05 — Full refresh of the Dzaleka document and cluster re-scoring
