@@ -156,6 +156,17 @@ This section lists what was done after 9 Nov, so the rest of this file can stay 
   - Review of the 74 sampled edges (investigator): 67 reviewed, 7 deprecated, recorded in `data/reviews/reviews.jsonl` on 7 Dec. Cross-check of the same edges with web sources in `CROSSCHECK_74_EDGES.md` and `SPELLING_VARIANTS_74_EDGES.md`.
   - Continuous integration fixed: the research extra is installed in the GitHub workflow.
 
+### Week 9 progress (12 Dec 2026)
+
+- ✔ Release v0.1 approved and tagged (`v0.1`), 503 name edges as they are (67 reviewed, 7 deprecated, 429 proposed).
+- ✔ Muslim-name spelling variants published without a religion label (user decision).
+- ✔ Given-name export: 38 forms in 9 groups, attested in two or more translations (user approved the rule).
+- ✔ Religion labels removed from identifiers; public history rewritten (backup kept outside the repository); guard test extended.
+- ✔ Splink labelled-m variant re-measured on dev with the neutral tie-break (0.520 / 0.587 at recall@1) and run once on test (0.537, approved by the user).
+- ◐ Evaluation report: draft being finalised (dev numbers being reproduced; caveats stated).
+- ◐ Cross-check of the remaining name edges against web sources (`docs/CROSSCHECK_REMAINING_EDGES.md`).
+- Open with others: professor (13 same-name pairs; written G10 confirmation); user (re-freeze decision for internal labels; notify the other contributor of the history rewrite).
+
 ### Still open
 - Look-alike province rule and the 13 same-name pairs (professor).
 - Release v0.1: investigator approval of the 503 edges and the tag (user).
@@ -208,7 +219,7 @@ Deferred "should have" items (§12): passport VIZ/MRZ field mapping, OCR-confide
 | 6 | 23–27 Nov | 2. Linkage MVP | Synthetic benchmark (light week: Thanksgiving) | Gold set of matches, non-matches and families | — |
 | 7 | 30 Nov–4 Dec | 2. Linkage MVP | Preserve-first ingestion; transliteration; blocking; deterministic and CPIMS+-style baselines | Baseline results on the benchmark | — |
 | 8 | 7–11 Dec | 2. Linkage MVP | Splink model plus graph features; calibration; evaluation | Results for every option tested | — |
-| 9 | 14–18 Dec | 2. Linkage MVP | Explanation view; evaluation report; release v0.1 (graph included, G9); CPIMS+ synonym export | Phase 2 exit: offline results, no live decisions | — |
+| 9 | 14–18 Dec | 2. Linkage MVP | Explanation view; evaluation report; release v0.1 (graph included, G9); CPIMS+ synonym export | Phase 2 exit: offline results, no live decisions | ◐ 12 Dec: v0.1 released and tagged; given-name export done (38 forms); history rewritten to remove religion labels; labelled-m Splink run once on test; report finalisation and cross-checks in progress |
 
 ## Week by week
 
