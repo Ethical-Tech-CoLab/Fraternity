@@ -194,7 +194,7 @@ applicable_languages: [BCP-47]
 applicable_regions: [ISO-3166 or custom cultural region]
 time_period: optional interval
 confidence: 0.0-1.0
-confidence_basis: attested | statistical | expert | generated | disputed
+confidence_basis: attested | statistical | aligned | expert | generated | disputed
 reversible: true | false | unknown
 review_status: proposed | reviewed | deprecated
 reviewer_role: linguist | community_expert | investigator | data_steward
