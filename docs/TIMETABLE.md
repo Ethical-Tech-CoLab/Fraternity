@@ -18,7 +18,7 @@ If you choose to go ahead anyway, record it as an **override** in `RESEARCH_LOG.
 | **G1** ⛔ | Approve the phase 0 scope (`SCOPE.md`): purpose, users, prohibited uses. This is week 1's "done when" | Professor | **All of phase 1** (week 3 onward) | Mon 2 Nov | **Closed 28 Oct (professor): approved.** `SCOPE.md` approved as of 28 Oct, including the reworded §4 |
 | **G2** ⛔ | Governments and law enforcement are not users (`SCOPE.md` §2) | Professor | Week 3 role model in the case schema; week 7 access controls | Mon 2 Nov | **Closed 28 Oct (professor): agreed.** Governments and law enforcement are not users |
 | **G3** ⛔ | Does NYU's IRB need to confirm the aggregate use of public name lists (CongoNames, NESA, the UN list)? Analysis in `IRB_DETERMINATION.md`: **likely Not Human Subjects Research** (public, not private, no interaction). The professor chooses **A** (self-determine, recorded in the log), **B** (email the HRPP; recommended) or **C** (formal NHSR via Cayuse) | Professor (→ HRPP if B or C) | Week 4: **downloading or processing any real name list**, and the naming profiles | Mon 9 Nov (B needs a few days; C about 1–2 weeks) | **Closed 28 Oct (professor): option A.** NYU IRB review is not needed; the work is not human subjects research (`IRB_DETERMINATION.md`, Decision). Week 4 may download and process the public lists under `DATA_RULES.md` DR-1 |
-| **G4** ⚠ | Error costs and targets (`BENCHMARK_PROTOCOL.md` §7). Default: the ratios decided by the user on 26 Oct | Professor | Week 6: benchmark size (26,000 is derived from them) and generation; week 8 thresholds | Mon 23 Nov | **Resolved by the user (3 Dec 2026): the 26 Oct ratios are kept as the final decision. Professor's approval is no longer a pending item for this project.** Detail: `RESEARCH_LOG.md`, 23 Nov 2026 |
+| **G4** ⚠ | Error costs and targets (`BENCHMARK_PROTOCOL.md` §7). Default: the ratios decided by the user on 26 Oct | Professor | Week 6: benchmark size (31,200 people, the frozen size, is derived from them) and generation; week 8 thresholds | Mon 23 Nov | **Resolved by the user (3 Dec 2026): the 26 Oct ratios are kept as the final decision. Professor's approval is no longer a pending item for this project.** Detail: `RESEARCH_LOG.md`, 23 Nov 2026 |
 | **G5** ⚠ | `NAME_CHANGE.md` rule 5 (reworded 28 Oct): tracing people who changed names is supported with safety layers; searches to expose them, including alleged perpetrators, are not. Also: a restricted name-change layer, yes or no. Default: the rule as reworded, no restricted layer | Professor | Week 7 protected-person routing; final wording of `SCOPE.md` §4 | Mon 30 Nov | **Closed 28 Oct (professor):** (1) alleged perpetrators, **option A** (never searched for); (2) the restricted name-change layer: **yes, with conditions**: built only after a sourced pattern set, the week 7 access controls, and a legal check (religion is sensitive data; `DPIA.md` (c)) |
 | **G6** ⚠ | A source for Burundian names (data dependency, not an approval) | Us | Week 4 `bi-kirundi` pack and Burundi profile | Mon 9 Nov | **Closed 28 Oct (user):** NESA name elements weighted by CENI 2025 frequencies (ethnicity column dropped on read), plus sourced Kirundi spelling rules; Forebears aggregates as a cross-check only; social-media data refused (`RESEARCH_LOG.md`). Downloads still wait for G3 |
 | **G7** ⚠ | **Commercial use** (opened by the user 28 Oct): (a) who owns NameBridge: student, professor, NYU? NYU IP policy §4.7: students generally own coursework, unless the work is an NYU research project or program; (b) the licence for future releases: Apache-2.0 and CC BY 4.0 already allow anyone to use and sell the published versions, and that cannot be withdrawn; (c) terms of any deal | Professor (a, c); NYU Technology Opportunities & Ventures if NYU may own it (a); user (b) | Any sale or licence deal; any change of licence; outside contributions (they would need a contributor agreement to keep relicensing possible) | Before the first public graph release (week 5, 16–20 Nov) | **Closed 28 Oct (professor and user):** NameBridge stays **open source** (Apache-2.0 code, CC BY 4.0 data); no intention to sell, because the work is humanitarian. Licences may be offered to organisations where useful. Ownership (a): no owner needs to be named, because NameBridge is open source (agreed 28 Oct) |
@@ -152,7 +152,7 @@ This section lists what was done after 9 Nov, so the rest of this file can stay 
   - Spelling-tolerant blocking with token-first ranking (`fuzzy.py`, `spelling_eval.py`). Letter tolerance tested at 0, 1, 2 and 3 letters; 2 letters chosen, as the investigator decided.
 - **Week 9 (explain and publish):**
   - Evaluation report draft `EVALUATION_REPORT_v0.1_DRAFT.md`.
-  - Release note draft `RELEASE_NOTE_v0.1_DRAFT.md`. The 503 name edges are held for more review; the tag is not created.
+  - Release note draft `RELEASE_NOTE_v0.1_DRAFT.md`. Superseded 12 Dec: the 503 name edges were released as they are, and tag `v0.1` was created.
   - Review of the 74 sampled edges (investigator): 67 reviewed, 7 deprecated, recorded in `data/reviews/reviews.jsonl` on 7 Dec. Cross-check of the same edges with web sources in `CROSSCHECK_74_EDGES.md` and `SPELLING_VARIANTS_74_EDGES.md`.
   - Continuous integration fixed: the research extra is installed in the GitHub workflow.
 
@@ -163,15 +163,15 @@ This section lists what was done after 9 Nov, so the rest of this file can stay 
 - ✔ Given-name export: 38 forms in 9 groups, attested in two or more translations (user approved the rule).
 - ✔ Religion labels removed from identifiers; public history rewritten (backup kept outside the repository); guard test extended.
 - ✔ Splink labelled-m variant re-measured on dev with the neutral tie-break (0.520 / 0.587 at recall@1) and run once on test (0.537, approved by the user).
-- ◐ Evaluation report: draft being finalised (dev numbers being reproduced; caveats stated).
+- ✔ Evaluation report final (12 Dec): dev numbers reproduced; caveats stated.
 - ◐ Cross-check of the remaining name edges against web sources (`docs/CROSSCHECK_REMAINING_EDGES.md`), 12 Dec: 115 of 429 checked: 60 supports, 48 partly, 7 not found, 0 contradicts. Second pass, same day: the 58 attested cognates checked (`docs/CROSSCHECK_ATTESTED_COGNATES_2026-12-12.md`): 24 supports, 17 partly, 17 not found, 0 contradicts. 256 statistical cognates not yet checked. Points for the reviewer are listed in the files.
 - Open with others: professor (13 same-name pairs; written G10 confirmation); user (re-freeze decision for internal labels; notify the other contributor of the history rewrite).
 
 ### Still open
 - Look-alike province rule and the 13 same-name pairs (professor).
-- Release v0.1: investigator approval of the 503 edges and the tag (user).
+- ✔ Release v0.1 done 12 Dec (tag `v0.1`; 503 edges as they are, the user's decision).
 - Final decision to publish Muslim names (user).
-- Cross-check of the remaining edges not yet searched (about 26; optional).
+- Cross-check of the remaining edges: 173 of 429 checked (115 + 58); 256 statistical cognates not checked (optional).
 - Real ear-written names to test the sound comparison fairly (no data this semester).
 
 ## Assumptions

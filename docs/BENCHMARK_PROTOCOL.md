@@ -21,7 +21,7 @@ Every result is labelled **preliminary (synthetic only)**. A decisive benchmark 
 
 ### 2.1 People and families
 
-- **Size (v0.1): about 26,000 invented people in about 8,700 families**, observed in about **78,000 records** (about 3 per person, spread unevenly across sources).
+- **Size (v0.1): about 31,200 invented people in about 8,900 families**, observed in about **89,000 records** (about 3 per person, spread unevenly across sources). The earlier 26,000 figure was the first derivation (26 Oct); the frozen size is 31,200 (`data/benchmark/FREEZE.json`).
   - The size is **derived from the targets in §7, not chosen**. `namebridge/src/namebridge/benchmark/sample_size.py` computes the minimum: **25,300**, rounded up.
   - The binding constraint is the minors' confirmation precision (≥ 0.999). Even with one false match, the 95% bound needs 4,742 true pairs of minors in the test set. That is multiplied by a design effect of 1.6, because records cluster in families.
   - The six key slices (3 origins × child or adult) each need about 1,471 pairs to detect a 1.5× gap in missed matches.

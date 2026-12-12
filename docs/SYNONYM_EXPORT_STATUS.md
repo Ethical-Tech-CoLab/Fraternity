@@ -1,6 +1,6 @@
 # CPIMS+ synonym export: status (7 Dec 2026)
 
-Week 9 item: export high-confidence, attested variants as search synonym lists. **Not exported yet.** Three reasons, all found while checking the data.
+Week 9 item: export high-confidence, attested variants as search synonym lists. **Update 12 Dec 2026: exported.** 38 forms in 9 groups, attested in two or more independent translations, confidence 0.8, no religion label (user-approved rule); see `namebridge/data/exports/given-name-equivalents-2026.1.json`. The analysis below is the 7 Dec status, kept for the record.
 
 ## 1. No entry meets "high-confidence attested" today
 - `namebridge/data/variants/attested-variants-2026.1.json` has 15 relations.
@@ -16,6 +16,6 @@ Week 9 item: export high-confidence, attested variants as search synonym lists. 
 ## 3. An export leaves the project
 The CPIMS+ companion service is planned after the semester, and it needs an agency. A synonym list sent to any outside system is outward-facing. It needs the user's confirmation for each export, and no list is sent without it.
 
-## Next step (needs the user)
-- Decide whether the 113 cross-language given-name concepts may be exported without the religion label, with a per-form confidence added from their sources.
-- Or accept that the export is empty for now, and the item moves to after the semester.
+## Next step (done 12 Dec)
+- Done: export written 12 Dec under the approved rule.
+- Remaining: the CPIMS+ companion service after the semester; any export that leaves the project still needs the user's confirmation.

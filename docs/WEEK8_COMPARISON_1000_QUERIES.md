@@ -92,7 +92,7 @@ Test on dev (1,000 queries, same protocol):
 | --- | --- | --- | --- |
 | EM for m (adopted at the moment; 5 levels) | 0.426 | 0.594 | 0.693 |
 | Term-frequency adjustment on the name (EM) | 0.313 | 0.394 | 0.466 |
-| m estimated from labelled train pairs (5 levels) | **0.565** | **0.684** | **0.726** |
+| m estimated from labelled train pairs (5 levels) | 0.565 (withdrawn: leaking tie-break; re-measured 12 Dec: 0.520 / 0.587) | 0.684 | 0.726 |
 
 - The term-frequency result is a warning: it makes the Splink run worse, so it is not adopted.
 - The labelled-m result is close to the score on dev (0.594 at @1). It is not yet a result on test.

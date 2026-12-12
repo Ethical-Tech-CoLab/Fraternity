@@ -15,6 +15,13 @@ Design: [`../docs/CONCEPT-IDEA.md`](../docs/CONCEPT-IDEA.md). Plan:
     graph, CPIMS+ ingestion allowlist, language-pack template (week 3);
     plain-language version in `../docs/SCHEMA.md`
   - `similarity.py` — Jaro-Winkler on folded forms
+  - `benchmark/` — synthetic world, records, queries, realism checks, baselines
+    (Jaro-Winkler, CPIMS-style, score, alignment, Splink), human-check tools
+  - `graph_api.py`, `review.py`, `packs.py`, `crosspack.py`, `variants.py`,
+    `places.py`, `normalize.py`, `sound.py`, `fuzzy.py`, `decision.py`,
+    `access.py`, `corrections.py`, `case_view.py` — graph access and review,
+    language packs, cross-language and variant data, place changes, matching,
+    access control and the read-only pair view
 - `tests/` — the regression suite: every change must pass it before it is
   committed
 - `data/` — the public name graph and language packs (CC BY 4.0)

@@ -2477,16 +2477,16 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 
 ## 2026-12-12 — Week 9 decisions (user) and release v0.1
 
-- **Release v0.1:** approved by the user. The 503 name-relationship edges are released as they are: 67 reviewed, 7 deprecated, 429 proposed (counts stated in `RELEASE_NOTE_v0.1_DRAFT.md`). Tag `v0.1`. Graph validator: no errors. Tests: 298 pass.
+- **Release v0.1:** approved by the user. The 503 name-relationship edges are released as they are: 67 reviewed, 7 deprecated, 429 proposed (counts stated in `RELEASE_NOTE_v0.1_DRAFT.md`). Tag `v0.1`. Graph validator: no errors. Tests: 300 pass.
 - **Muslim-name spelling variants:** published as spelling variants only, with no religion label (guard test passes).
-- **Christian given-name export:** decided "without the religion label", but **not done**. The 113 concepts still lack per-form confidence, and the export rule requires high-confidence attested forms. Open with the user; see `SYNONYM_EXPORT_STATUS.md`.
+- **Christian given-name export:** decided "without the religion label", but **not done** at the time of writing. Superseded: the export was written later on 12 Dec (commit 8463c8d, see below). Open with the user; see `SYNONYM_EXPORT_STATUS.md`.
 - **Flag:** the repository `Ethical-Tech-CoLab/Fraternity` is public. Files already pushed are visible to anyone.
 
 ## 2026-12-12 — Given-name export (approved by the user)
 
 - File: `namebridge/data/exports/given-name-equivalents-2026.1.json`. The rule and the form counts are in the file itself.
 - Rule (approved by the user, 12 Dec): a form is exported only if attested in at least two independent translations (variants of one translation merged). Confidence 0.8. 9 concept groups, 38 forms. The other 586 forms are not exported.
-- Neutral: no religion label, no concept descriptions, no translation names; concepts are numbered `given-NNN`. The guard test `tests/test_no_religion.py` passes (298 tests).
+- Neutral: no religion label, no concept descriptions, no translation names; concepts are numbered `given-NNN`. The guard test `tests/test_no_religion.py` passes (300 tests).
 - Limit: this is equivalence between translation choices, not evidence of how people are named.
 - Not pushed to any other system. The export is in a public repository; see the earlier flag.
 
@@ -2497,7 +2497,7 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
   - The frozen benchmark still uses the internal slot label "christian" and the parameter `rec_christian_language_rate`. Renaming them would change the frozen files, so it needs a re-freeze, which is a separate decision. The build is internal (`build/`, not published).
   - A token of the published CongoNames aggregate, "christian" (count 38,045), is kept as the source reports it.
   - Bible translations stay as sources (provenance), not as labels on people.
-- **Check:** `tests/test_no_religion.py` now also scans keys and short strings for christian/islam/muslim/musulman/faith/religio, with the exceptions above listed in the test. 299 tests pass. Rebuilding the frozen benchmark still matches all 15 frozen hashes. Graph validator: no errors.
+- **Check:** `tests/test_no_religion.py` now also scans keys and short strings for christian/islam/muslim/musulman/faith/religio, with the exceptions above listed in the test. 300 tests pass. Rebuilding the frozen benchmark still matches all 15 frozen hashes. Graph validator: no errors.
 - **Not done:** the public history still contains earlier labels, and tag `v0.1` points to the earlier commit. Rewriting public history or moving a published tag needs the user's decision.
 
 ## 2026-12-12 — History rewrite (approved by the user)

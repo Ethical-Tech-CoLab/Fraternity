@@ -1,4 +1,4 @@
-# NameBridge v0.1 — release note (DRAFT, 7 Dec 2026)
+# NameBridge v0.1 — release note (12 Dec 2026)
 
 Released as tag `v0.1` on 12 Dec 2026, approved by the user. Synthetic data only; not for use on real cases (SCOPE.md §4).
 
@@ -7,7 +7,7 @@ Released as tag `v0.1` on 12 Dec 2026, approved by the user. Synthetic data only
 - **Language packs** (`data/packs/`): Kinyarwanda, Kirundi, Congolese Swahili and Lingala. Each rule has a source; the strict IPA check passes for new entries, with 33 older entries listed as known problems for the pack authors.
 - **Benchmark generator and frozen benchmark**: seed 20261124 (`data/benchmark/FREEZE.json`). Rebuilding from the same commit gives identical file hashes. Nine realism checks pass.
 - **Matching code**: name-only baseline, sound comparison, probabilistic name-and-sex score (`score.py`), access controls with an audit log, decision corrections, and a read-only pair view.
-- **Tests**: 298, all passing (12 Dec 2026).
+- **Tests**: 300, all passing (12 Dec 2026).
 
 ## What the graph counts mean (required by CONCEPT-IDEA §10)
 - **Name-relationship edges: 503.** Of these, 446 are `historical_cognate_of`, 42 `contains_morpheme`, 12 `not_equivalent_to`, 3 `orthographic_variant_of`.
@@ -18,14 +18,14 @@ Released as tag `v0.1` on 12 Dec 2026, approved by the user. Synthetic data only
 
 ## Limits to state
 - Benchmark results are on synthetic data. Sound results are partly circular (see the evaluation draft).
-- Name-only retrieval reaches recall@20 0.789 on dev; the probabilistic name-and-sex score 0.796; adding a sound feature does not change recall@20 (0.796). Target for retrieval is 0.95.
+- On the 1,000 dev queries (evaluation report §4): name-only (Jaro-Winkler) recall@20 0.747; name-and-sex score 0.751; CPIMS-style Double Metaphone 0.804. Sound does not change recall@20. Target for retrieval is 0.95; no method meets it.
 - Birth year is treated as exact in the benchmark; age is not used in any score (G10 open).
 - Look-alike pairs are reported as a separate stratum, not counted as right or wrong, until the professor decides the province rule (see `DECISIONS_OPEN.md`).
 - No religion data is captured or shown (user decision, 3 Dec 2026).
 - Muslim-name spelling variants (e.g. Hassan / Hasani) are published as spelling variants only, with no religion label (user decision, 12 Dec 2026). The guard test `tests/test_no_religion.py` checks this.
-- Christian given-name equivalents are not in v0.1; their export is pending (see below).
+- Given-name equivalents (38 forms in 9 groups, two-translation rule) are exported separately, 12 Dec (see below).
 
 ## Decisions (user, 12 Dec 2026)
 1. Release v0.1 now: the 503 name-relationship edges are released as they are, with the count and review status stated above. Tag `v0.1`.
 2. Muslim-name spelling variants: published, without a religion label.
-3. Christian given-name export: decided "export without the religion label". Not yet done: per-form confidence is still missing for the 113 concepts (see `SYNONYM_EXPORT_STATUS.md`).
+3. Given-name export: done 12 Dec under the approved rule (see `SYNONYM_EXPORT_STATUS.md`).

@@ -3,10 +3,10 @@
 Status: final for the week 9 report (12 Dec 2026). Dev numbers reproduced on 12 Dec; test numbers as in §4b; the labelled-m Splink variant was run once on test (approved). Synthetic data only (SCOPE.md §4). Not for use on real cases. Numbers are from the frozen benchmark (seed 20261124, `data/benchmark/FREEZE.json`) and the logs cited.
 
 ## 1. Summary
-- On synthetic data, matching by name alone finds the right person in the top 20 for about 75–81% of queries. The best method tested (CPIMS-style, Double Metaphone) reaches 81% at 20. The target for retrieval is 95% (BENCHMARK_PROTOCOL §7). **No method meets the target.**
+- On synthetic data, matching by name alone finds the right person in the top 20 for about 75–80% of queries. The best method tested (CPIMS-style, Double Metaphone) reaches 80% at 20. The target for retrieval is 95% (BENCHMARK_PROTOCOL §7). **No method meets the target.**
 - The name-and-sex probabilistic score and the Splink model do not beat the Double Metaphone baseline.
 - Sound comparison does not beat spelling.
-- A human check on 300 pairs (the user as reviewer, with aids on screen) agrees well on ordinary pairs (same person 96%, relatives 100%) and poorly on look-alike pairs (25%), and worst on look-alikes with the same name (1 of 13).
+- A human check on 300 pairs (the user as reviewer, with aids on screen) agrees well on ordinary pairs (same person 95%, relatives 100%) and poorly on look-alike pairs (25%), and worst on look-alikes with the same name (1 of 13).
 
 ## 2. Data
 - Synthetic world: 31,200 invented people, about 8,900 families, 88,000 records with written errors, 18,000 queries (`benchmark/world.py`, `records.py`, `queries.py`).
@@ -72,7 +72,7 @@ CPIMS-style beats the name and sex score at recall@1 (+0.039, +0.013 to +0.065; 
 
 ## 5. Human check (redone set)
 - 300 dev pairs, reviewed by the user with aids on screen (name similar, country, age ranges overlap, sex same). Answers and key are local; comparison summarised in `RESEARCH_LOG.md`, 7 Dec 2026.
-- Agreement when a decision was given: same person 96% (104/110); relatives 100% (50/50); request vs record 93%; shared element 79%; look-alike pairs 25% (14 of 57 decided).
+- Agreement when a decision was given: same person 95% (104/110); relatives 100% (50/50); request vs record 93%; shared element 79%; look-alike pairs 25% (14 of 57 decided).
 - Look-alike pairs with the same name (13): 11 answered "same person", 1 "different", 1 unsure.
 - Province differed in 59 of 60 look-alike pairs. Because the aids and the province field do not separate the hard cases, the report treats look-alikes as a separate stratum, **not verifiable from the record**, not counted as right or wrong in the headline numbers (`DECISIONS_OPEN.md`).
 
@@ -96,12 +96,12 @@ Reading, for the investigator and the professor:
 - Pair view: read-only page with minimum fields, decisions and status (`case_view.py`).
 - IPA check for pack sound fields: 33 old problems listed for the pack authors (`ipa.py`).
 - No religion data captured or shown (test fails if a label returns).
-- 285+ tests passing in CI.
+- 300 tests passing (`pytest -q`).
 
 ## 7. Limits to state in the report
 - **Synthetic data only.** Names and records are generated from profiles and pack rules.
-- **Birth year and age.** Treated as exact in the benchmark; estimated ages are low confidence and rise only with proof (professor's answer, as reported by the user, 7 Dec 2026). No score uses age.
-- **Retrieval target not met.** Best recall@20 is 0.81 against 0.95.
+- **Birth year and age.** Treated as exact in the benchmark; estimated ages are low confidence and rise only with proof (the student's rule; the professor's written answer is not yet filed, gate G10 open). No score uses age.
+- **Retrieval target not met.** Best recall@20 is 0.80 (0.804) against 0.95.
 - **Look-alike pairs.** Not verifiable from the record; the same-name cases are the weakest point.
 - **Sound.** Partly circular on this benchmark; a fair test needs ear-written names, which the project does not have this semester.
 - **Aids in review.** The human check was done with the aids visible; agreement measures judgement with those aids.
@@ -110,7 +110,7 @@ Reading, for the investigator and the professor:
 
 ## 8. Decisions still open
 - Province rule for look-alike pairs (professor): which difference counts, whether to build a region table, and whether error-flagged records are excluded.
-- Whether to keep the 503 edges unreviewed in v0.1, or wait for the investigator review of the 74-edge sample (user).
+- None on the 503 edges: released 12 Dec as they are (user).
 
 ## 9. Reproducibility
 - Benchmark rebuilt from commit `b9a6e82` gives the frozen hashes (15 of 15). Checked again on 7 Dec 2026 after a text redaction in one profile (no change to the frozen files).
