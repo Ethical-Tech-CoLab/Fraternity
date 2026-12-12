@@ -1,0 +1,244 @@
+{
+ "dataset_id": "given-name-equivalents-2026.1",
+ "version": "0.1.0",
+ "confidence": 0.8,
+ "rule": "A form is included only if attested in at least two independent translations (variants of one translation merged). Included forms have confidence 0.8. Equivalence of translation choices, not evidence of how people are named. No religion label (user decision, 3 Dec 2026).",
+ "license": "CC BY 4.0",
+ "groups": [
+  {
+   "concept": "given-001",
+   "forms": [
+    {
+     "text": "John",
+     "lang": "en",
+     "translation_count": 2
+    },
+    {
+     "text": "Jean",
+     "lang": "fr",
+     "translation_count": 2
+    },
+    {
+     "text": "Yoane",
+     "lang": "ln",
+     "translation_count": 2
+    },
+    {
+     "text": "Yohane",
+     "lang": "ny",
+     "translation_count": 3
+    },
+    {
+     "text": "Yohana",
+     "lang": "rw",
+     "translation_count": 2
+    },
+    {
+     "text": "Yohana",
+     "lang": "sw",
+     "translation_count": 2
+    }
+   ]
+  },
+  {
+   "concept": "given-002",
+   "forms": [
+    {
+     "text": "Matthew",
+     "lang": "en",
+     "translation_count": 2
+    },
+    {
+     "text": "Matthieu",
+     "lang": "fr",
+     "translation_count": 2
+    },
+    {
+     "text": "Matayo",
+     "lang": "ln",
+     "translation_count": 2
+    },
+    {
+     "text": "Mateyu",
+     "lang": "ny",
+     "translation_count": 2
+    },
+    {
+     "text": "Matayo",
+     "lang": "rw",
+     "translation_count": 2
+    },
+    {
+     "text": "Mathayo",
+     "lang": "sw",
+     "translation_count": 2
+    }
+   ]
+  },
+  {
+   "concept": "given-003",
+   "forms": [
+    {
+     "text": "Mark",
+     "lang": "en",
+     "translation_count": 2
+    },
+    {
+     "text": "Marc",
+     "lang": "fr",
+     "translation_count": 2
+    },
+    {
+     "text": "Malako",
+     "lang": "ln",
+     "translation_count": 2
+    },
+    {
+     "text": "Marko",
+     "lang": "ny",
+     "translation_count": 2
+    },
+    {
+     "text": "Mariko",
+     "lang": "rw",
+     "translation_count": 2
+    },
+    {
+     "text": "Marko",
+     "lang": "sw",
+     "translation_count": 2
+    }
+   ]
+  },
+  {
+   "concept": "given-004",
+   "forms": [
+    {
+     "text": "Luke",
+     "lang": "en",
+     "translation_count": 2
+    },
+    {
+     "text": "Luc",
+     "lang": "fr",
+     "translation_count": 2
+    },
+    {
+     "text": "Luka",
+     "lang": "ln",
+     "translation_count": 2
+    },
+    {
+     "text": "Luka",
+     "lang": "ny",
+     "translation_count": 2
+    },
+    {
+     "text": "Luka",
+     "lang": "sw",
+     "translation_count": 2
+    }
+   ]
+  },
+  {
+   "concept": "given-005",
+   "forms": [
+    {
+     "text": "Peter",
+     "lang": "en",
+     "translation_count": 2
+    },
+    {
+     "text": "Pierre",
+     "lang": "fr",
+     "translation_count": 2
+    },
+    {
+     "text": "Petelo",
+     "lang": "ln",
+     "translation_count": 2
+    },
+    {
+     "text": "Petro",
+     "lang": "ny",
+     "translation_count": 2
+    },
+    {
+     "text": "Petero",
+     "lang": "rw",
+     "translation_count": 2
+    },
+    {
+     "text": "Petro",
+     "lang": "sw",
+     "translation_count": 2
+    }
+   ]
+  },
+  {
+   "concept": "given-006",
+   "forms": [
+    {
+     "text": "Jacques",
+     "lang": "fr",
+     "translation_count": 2
+    },
+    {
+     "text": "Yakobo",
+     "lang": "ny",
+     "translation_count": 2
+    },
+    {
+     "text": "Yakobo",
+     "lang": "sw",
+     "translation_count": 2
+    }
+   ]
+  },
+  {
+   "concept": "given-008",
+   "forms": [
+    {
+     "text": "Jude",
+     "lang": "fr",
+     "translation_count": 2
+    },
+    {
+     "text": "Yuda",
+     "lang": "ny",
+     "translation_count": 2
+    },
+    {
+     "text": "Yuda",
+     "lang": "rw",
+     "translation_count": 2
+    },
+    {
+     "text": "Yuda",
+     "lang": "sw",
+     "translation_count": 2
+    }
+   ]
+  },
+  {
+   "concept": "given-009",
+   "forms": [
+    {
+     "text": "Mary",
+     "lang": "en",
+     "translation_count": 2
+    }
+   ]
+  },
+  {
+   "concept": "given-010",
+   "forms": [
+    {
+     "text": "Joseph",
+     "lang": "en",
+     "translation_count": 2
+    }
+   ]
+  }
+ ]
+}

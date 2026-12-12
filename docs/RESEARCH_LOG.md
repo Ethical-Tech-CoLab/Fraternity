@@ -2481,3 +2481,11 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - **Muslim-name spelling variants:** published as spelling variants only, with no religion label (guard test passes).
 - **Christian given-name export:** decided "without the religion label", but **not done**. The 113 concepts still lack per-form confidence, and the export rule requires high-confidence attested forms. Open with the user; see `SYNONYM_EXPORT_STATUS.md`.
 - **Flag:** the repository `Ethical-Tech-CoLab/Fraternity` is public. Files already pushed are visible to anyone.
+
+## 2026-12-12 — Given-name export (approved by the user)
+
+- File: `namebridge/data/exports/given-name-equivalents-2026.1.json`. The rule and the form counts are in the file itself.
+- Rule (approved by the user, 12 Dec): a form is exported only if attested in at least two independent translations (variants of one translation merged). Confidence 0.8. 9 concept groups, 38 forms. The other 586 forms are not exported.
+- Neutral: no religion label, no concept descriptions, no translation names; concepts are numbered `given-NNN`. The guard test `tests/test_no_religion.py` passes (298 tests).
+- Limit: this is equivalence between translation choices, not evidence of how people are named.
+- Not pushed to any other system. The export is in a public repository; see the earlier flag.
