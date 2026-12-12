@@ -2519,3 +2519,11 @@ Same 1,000 dev queries: 2 letters recall@1 0.658, @20 0.823; 3 letters 0.659, @2
 - **Reading:** the labelled m raises recall@1 by 0.14 without province and by 0.11 with it, close to the name and sex score on dev (0.598). The earlier 0.565 came from the leaking tie-break and is withdrawn.
 - **Not run on the test split.** The test split was used once per method; a new test run needs the user's approval.
 - The evaluation report (`EVALUATION_REPORT_v0.1_DRAFT.md`) §4 and §10 now state these numbers.
+
+## 2026-12-12 — Labelled-m Splink on the held-out test split (one run, approved by the user)
+
+- Run once, name and sex, no province, labelled m for the name levels, first 1,000 test queries with a findable answer.
+- Result: recall@1 0.537 (95% Wilson 0.506–0.568); @5 0.675; @10 0.723 (0.694–0.750); @20 0.759.
+- Compared with the test table in the evaluation report: CPIMS-style 0.625, name and sex score 0.586, trained-m Splink 0.422. The labelled-m variant sits between the trained-m Splink and the score at @1, and its interval overlaps the score's.
+- Province was not run on test, as the report already states (low-confidence field).
+- The test split has now been used once for this variant. No further test runs are planned without a new approval.

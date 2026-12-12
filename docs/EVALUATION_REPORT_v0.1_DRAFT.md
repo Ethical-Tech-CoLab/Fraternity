@@ -51,12 +51,14 @@ Note: the earlier CPIMS value of 0.641 in `COMPARISON_SAME_QUERIES_2026-12-07.md
 | Name and sex score | 0.586 (0.555-0.616) | 0.675 | 0.717 (0.688-0.744) |
 | Alignment score (new) | 0.597 (0.566-0.627) | 0.683 | 0.721 (0.692-0.748) |
 | Splink, name and sex, 5 levels | 0.422 (0.392-0.453) | 0.580 | 0.679 (0.649-0.707) |
+| Splink, name and sex, m from labelled train pairs (run once, 12 Dec 2026) | 0.537 (0.506-0.568) | 0.675 | 0.723 (0.694-0.750) |
 
 Test split, corrected neutral tie-break, one run per method (7 Dec 2026, approved by the user). Same protocol: first 1,000 test queries with a findable answer. 95% Wilson intervals; they do not account for pairing.
 
 - CPIMS-style is highest at @1, @5 and @10. Its @1 interval (0.595-0.654) overlaps the name and sex score's; at @10 it does not overlap the name-only method's.
 - The alignment score is above the name and sex score at @1 (0.597 against 0.586) and at @10 (0.721 against 0.717); the differences are inside the intervals. It is below the CPIMS-style method at @1 and @5.
-- Splink is clearly below the others at @1. Its variant with labelled m was re-measured on dev on 12 Dec 2026 with the neutral tie-break: 0.520 at @1 without province and 0.587 with province, close to the name and sex score (0.598 on dev). It was not run on the test split; the earlier 0.565 came from the leaking tie-break and is withdrawn.
+- The labelled-m variant (run once on test, 12 Dec 2026, approved by the user) reaches 0.537 at @1, still below the CPIMS-style method (0.625) and the name and sex score (0.586), and above the trained-m Splink (0.422). Its intervals overlap the score's at @1.
+- Splink is clearly below the others at @1 when its m is trained. Its variant with labelled m was re-measured on dev on 12 Dec 2026 with the neutral tie-break: 0.520 at @1 without province and 0.587 with province, close to the name and sex score (0.598 on dev). It was not run on the test split; the earlier 0.565 came from the leaking tie-break and is withdrawn.
 - Province is a low-confidence field and is not reported on test.
 
 ### Paired comparison, CPIMS-style vs name and sex score (dev, 7 Dec 2026)
