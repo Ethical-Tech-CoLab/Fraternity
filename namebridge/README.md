@@ -32,7 +32,7 @@ Design: [`../docs/CONCEPT-IDEA.md`](../docs/CONCEPT-IDEA.md). Plan:
 cd namebridge
 python3 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip   # Python 3.9's bundled pip can't do editable installs
-.venv/bin/pip install -e '.[dev]'
+.venv/bin/pip install -e '.[dev,research]'
 .venv/bin/pytest
 ```
 
@@ -48,7 +48,7 @@ Load the packs into the graph (re-run after changing a pack):
 ```sh
 .venv/bin/python -m namebridge.packs data/packs/*.json
 .venv/bin/python -m namebridge.crosspack data/crosspack/*.json
-.venv/bin/python -m namebridge.places data/places/*.json
+.venv/bin/python -m namebridge.places data/places/places-2026.1.json
 .venv/bin/python -m namebridge.variants data/variants/*.json
 ```
 

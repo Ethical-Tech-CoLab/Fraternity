@@ -626,10 +626,10 @@ The plan's next steps split into two paths. They need different things, so take 
 
 ## 10. Known issues and traps
 
-**1. Two README commands do not work as written (verified 12 Dec 2026).**
-- `python -m namebridge.places data/places/*.json` fails with exit status 1. The glob also matches `data/places/province_centres.json`, which is a centres file, not a places dataset. Run `python -m namebridge.places data/places/places-2026.1.json` instead. That exits 0.
-- `python scripts/build_source_register.py data/register/sources.json` fails with `KeyError: 'sources'`. The script reads every JSON in `data/places/`, and `province_centres.json` has no `sources` key. The fix is to skip that file. It is not fixed yet. Until then, the register must be edited by hand.
-- I did not edit the README or the script. Fix them when you start, and record the fix in `RESEARCH_LOG.md`.
+**1. Two README commands did not work as written (found 12 Dec 2026; fixed the same day).**
+- Fixed: the README now runs `python -m namebridge.places data/places/places-2026.1.json`. The glob matched `province_centres.json`, a centres file, which is not a places dataset.
+- Fixed: `scripts/build_source_register.py` now skips any dataset without a `sources` key, such as `province_centres.json`. Run it with an output path, for example `python scripts/build_source_register.py data/register/sources.json`.
+- Install: the README now says `pip install -e '.[dev,research]'`. `.[dev]` alone leaves two collection errors, because the Splink and CPIMS tests need the `research` extra.
 
 **2. The public history was rewritten on 12 Dec 2026.**
 - Religion-label identifiers were replaced in every commit (`git-filter-repo`). The log records 306 commits on `main` after the rewrite; the local `main` has 324 commits at handover, because later commits were added the same day. The tag `v0.1` was moved to the rewritten commit. The user approved both (`docs/RESEARCH_LOG.md`, 12 Dec).

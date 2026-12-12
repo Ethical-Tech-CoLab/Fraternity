@@ -132,9 +132,55 @@ def false_candidates(build, split="dev", limit=1000):
     return out
 
 
+def family_bootstrap(build, split="dev", limit=1000, reps=2000, seed=20261124):
+    """95% percentile intervals by resampling FAMILIES (BENCHMARK_PROTOCOL §5), not queries (audit item 2)."""
+    import random
+    build = Path(build)
+    gold_q = {q["query_id"]: q for q in _read(build / "gold" / "queries.jsonl")}
+    gold_r = {r["record_id"]: r for r in _read(build / "gold" / "records.jsonl")}
+    public_q = {q["query_id"]: q for q in _read(build / "public" / "queries.jsonl")}
+    public_r = _read(build / "public" / "records.jsonl")
+    people = {p["id"]: p for p in _read(build / "people.jsonl")}
+    dev_records = [(r["record_id"], gold_r[r["record_id"]]["person"], r["name"]) for r in public_r
+                   if gold_r[r["record_id"]]["split"] == split and gold_r[r["record_id"]]["searchable"]]
+    person_records = defaultdict(set)
+    for rid, person, _ in dev_records:
+        person_records[person].add(rid)
+    index = build_index(dev_records)
+    queries = [qid for qid, g in sorted(gold_q.items())
+               if g.get("split") == split and g["expected"] == "found" and g["sought_person"] in person_records][:limit]
+    per_query = []  # (family, hit@1, hit@10, hit@20)
+    for qid in queries:
+        sought = gold_q[qid]["sought_person"]
+        top = rank(public_q[qid]["sought"]["name"], dev_records, index, k=max(KS))
+        fam = people[sought]["family"]
+        per_query.append((fam, *[bool(person_records[sought] & set(top[:k])) for k in KS]))
+    families = sorted({f for f, *_ in per_query})
+    by_family = defaultdict(list)
+    for row in per_query:
+        by_family[row[0]].append(row[1:])
+    rng = random.Random(seed)
+    boots = {k: [] for k in KS}
+    for _ in range(reps):
+        sample = [rng.choice(families) for _ in families]
+        rows = [r for f in sample for r in by_family[f]]
+        n = len(rows)
+        for j, k in enumerate(KS):
+            boots[k].append(sum(r[j] for r in rows) / n)
+    out = {"queries": len(per_query), "families": len(families), "reps": reps, "recall_at": {}}
+    for j, k in enumerate(KS):
+        vals = sorted(boots[k]); lo, hi = vals[int(0.025 * reps)], vals[int(0.975 * reps) - 1]
+        point = sum(r[j] for _, *r in per_query) / len(per_query)
+        out["recall_at"][f"@{k}"] = {"point": round(point, 4), "ci95_family_bootstrap": [round(lo, 4), round(hi, 4)]}
+    out["uses"] = "dev split; name-only Jaro-Winkler; percentile bootstrap over families"
+    return out
+
+
 def main(argv):
     opt = lambda flag, default=None: argv[argv.index(flag) + 1] if flag in argv else default
-    if "--false-candidates" in argv:
+    if "--family-bootstrap" in argv:
+        result = family_bootstrap(opt("--build", "build/benchmark"), opt("--split", "dev"), int(opt("--limit", 1000)))
+    elif "--false-candidates" in argv:
         result = false_candidates(opt("--build", "build/benchmark"), opt("--split", "dev"), int(opt("--limit", 1000)))
     else:
         result = evaluate(opt("--build", "build/benchmark"), int(opt("--limit", 1000)), opt("--split", "dev"))

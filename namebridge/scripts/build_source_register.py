@@ -42,6 +42,8 @@ entries = defaultdict(lambda: {"datasets": set()})
 for folder in ("places", "crosspack", "variants"):
     for path in sorted((DATA / folder).glob("*.json")):
         d = json.loads(path.read_text(encoding="utf-8"))
+        if "sources" not in d:  # e.g. province_centres.json: a centres file, not a source-bearing dataset
+            continue
         for sid, s in d["sources"].items():
             e = entries[s["url"]]
             e.update({"url": s["url"], "name": s["name"], "language": s.get("language")})
