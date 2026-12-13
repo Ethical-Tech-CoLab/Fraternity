@@ -21,8 +21,15 @@ def _tokens(name):
 NOTICE = "Unconfirmed lead for a human cross-check. Not an identification. Do not contact or disclose from this list."
 
 
-def shortlist(query_name, records, k=DEFAULT_K):
+BONUS_WEIGHT = 0.05  # order only: a confidence bonus can move a candidate up, never remove one
+
+
+def shortlist(query_name, records, k=DEFAULT_K, claim_weights=None):
     """records: iterable of (record_id, name). Returns up to k leads, best first, with a fixed notice.
+
+    claim_weights: optional {record_id: weight in [0, 1]} from the confidence register (confidence.py).
+    It adds a small bonus to the ORDER only. It never removes a candidate, and without it the
+    ranking is exactly the name-only ranking.
 
     Ties are broken with the neutral hash, never with the record id (the 7 Dec leak).
     """
@@ -32,13 +39,14 @@ def shortlist(query_name, records, k=DEFAULT_K):
     qtoks = _tokens(query_name)
     # Only records sharing a token with the query are candidates, as in the baseline. Without this gate,
     # near-miss records with no shared token can push the true record out of the top k (0.711 vs 0.747).
-    scored = [(jaro_winkler(q, fold(name)), neutral(query_name, rid), rid)
+    weights = claim_weights or {}
+    scored = [(jaro_winkler(q, fold(name)) + BONUS_WEIGHT * weights.get(rid, 0.0), neutral(query_name, rid), rid)
               for rid, name in records if qtoks & _tokens(name)]
     scored.sort(key=lambda s: (-s[0], s[1]))
     return {
         "status": "unconfirmed_lead",
         "notice": NOTICE,
         "k": k,
-        "leads": [{"rank": i + 1, "record_id": rid, "name_score": round(score, 4)}
+        "leads": [{"rank": i + 1, "record_id": rid, "order_score": round(score, 4)}
                   for i, (score, _, rid) in enumerate(scored[:k])],
     }
