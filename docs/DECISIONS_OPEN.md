@@ -36,3 +36,6 @@ The province rule will not go to the professor as a decision. Instead, every pro
 
 ### ~~"When in doubt, stop" — is this the rule for every match decision?~~
 *Resolved by the user (23 Nov 2026) and implemented in `namebridge/src/namebridge/decision.py`, with tests (`tests/test_decision.py`). Any status other than strong evidence stops for a person; a child is never confirmed on names alone. Thresholds are set by the caller.*
+
+### Confidence register (decided by the user, 13 Dec 2026)
+*Each claim about a case (name, region of origin, age, relationship) carries a level: low, medium or high. Self-stated and model-estimated claims start low. Only an independent evidence reference raises a level, and the evidence stays outside the tool. A level can fall when evidence is contested. Levels change only the order of the internal shortlist, never remove a candidate. The requester sees levels, not values or references. Synthetic data only this semester.* Implemented: `namebridge/src/namebridge/confidence.py`, 6 tests.
