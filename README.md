@@ -1,5 +1,7 @@
 # Fraternity
 
+**Live demo (synthetic data only):** https://ethical-tech-colab.github.io/NameBridge/
+
 Broad, comparative situation research across protracted refugee/displacement
 crises — building the evidence base to find high-leverage intervention
 opportunities before narrowing down to any one of them.
