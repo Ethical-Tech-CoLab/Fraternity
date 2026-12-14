@@ -1,4 +1,4 @@
-# Fraternity
+# NameBridge
 
 **Live demo (synthetic data only):** https://ethical-tech-colab.github.io/NameBridge/
 
